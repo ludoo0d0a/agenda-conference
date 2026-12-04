@@ -8,6 +8,7 @@
   "timezone": "Europe/London",
   "dates": ["2026-12-10", "2026-12-11"],
   "website": "https://london.droidcon.com/",
+  "logoUrl": "/logos/droidcon-icon.png",
   "sessionizeEndpoint": "quzwtqk1",
   "companyQuestionId": 131548,
   "jobTitleQuestionId": 131550

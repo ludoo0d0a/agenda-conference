@@ -205,6 +205,19 @@ export function ConfigPanel({
                   onChange={(event) => onUpdateConference({ website: event.target.value })}
                 />
               </Field>
+              <Field label="Logo URL">
+                <input
+                  className={inputClass}
+                  inputMode="url"
+                  placeholder="/logos/icon.png"
+                  value={conference.logoUrl ?? ''}
+                  onChange={(event) =>
+                    onUpdateConference({
+                      logoUrl: event.target.value.trim() || undefined,
+                    })
+                  }
+                />
+              </Field>
               <Field label="Venue">
                 <input
                   className={inputClass}

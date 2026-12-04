@@ -116,6 +116,7 @@ export default function App() {
       <main className="mx-auto max-w-6xl">
         <Filters
           conferenceName={conference.shortName}
+          conferenceLogoUrl={conference.logoUrl}
           query={query}
           onQueryChange={setQuery}
           day={day}

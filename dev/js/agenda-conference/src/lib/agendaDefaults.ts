@@ -16,6 +16,7 @@ export function buildDefaultAgenda(): Agenda {
     timezone: config.timezone,
     dates: [...config.dates],
     website: config.website,
+    logoUrl: config.logoUrl ?? agenda.conference?.logoUrl,
     source:
       agenda.conference?.source ||
       `https://sessionize.com/api/v2/${config.sessionizeEndpoint}/view/All`,

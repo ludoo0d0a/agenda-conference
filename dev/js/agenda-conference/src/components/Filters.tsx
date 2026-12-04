@@ -1,5 +1,6 @@
 type Props = {
   conferenceName: string
+  conferenceLogoUrl?: string
   query: string
   onQueryChange: (value: string) => void
   day: string | 'all'
@@ -17,6 +18,7 @@ type Props = {
 
 export function Filters({
   conferenceName,
+  conferenceLogoUrl,
   query,
   onQueryChange,
   day,
@@ -38,9 +40,21 @@ export function Filters({
         style={{ paddingTop: 'max(0.35rem, env(safe-area-inset-top))' }}
       >
         <div className="mx-auto max-w-6xl space-y-2 px-3 pb-2.5 sm:px-6 lg:px-8">
-          <h1 className="font-display truncate pt-1 text-xl leading-tight font-bold text-ink sm:text-2xl">
-            {conferenceName}
-          </h1>
+          <div className="flex min-w-0 items-center gap-2.5 pt-1">
+            {conferenceLogoUrl ? (
+              <img
+                src={conferenceLogoUrl}
+                alt=""
+                width={40}
+                height={40}
+                className="size-9 shrink-0 rounded-lg object-contain sm:size-10"
+                decoding="async"
+              />
+            ) : null}
+            <h1 className="font-display min-w-0 truncate text-xl leading-tight font-bold text-ink sm:text-2xl">
+              {conferenceName}
+            </h1>
+          </div>
 
           <label className="relative block min-w-0">
             <span className="sr-only">Search sessions</span>

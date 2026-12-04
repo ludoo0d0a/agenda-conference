@@ -36,6 +36,7 @@ export type Conference = {
   timezone: string
   dates: string[]
   website: string
+  logoUrl?: string
   source: string
   sessionizeEndpoint?: string
 }
@@ -58,6 +59,7 @@ export type ConferenceConfig = {
   timezone: string
   dates: string[]
   website: string
+  logoUrl?: string
   sessionizeEndpoint: string
   companyQuestionId?: number
   jobTitleQuestionId?: number

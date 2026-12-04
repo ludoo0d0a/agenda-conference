@@ -113,6 +113,7 @@ const agenda = {
     timezone: config.timezone,
     dates: config.dates,
     website: config.website,
+    ...(config.logoUrl ? { logoUrl: config.logoUrl } : {}),
     source,
     sessionizeEndpoint: endpoint,
   },
