@@ -25,7 +25,6 @@ chmod +x scripts/push-to-github.sh
 Change place, dates, and speakers in:
 
 - `dev/js/agenda-conference/src/config/conference.json`
-- `dev/js/agenda-conference/src/data/agenda.json`
-- or the in-app **Configure** panel
+- `dev/js/agenda-conference/src/data/droidcon-london-2026.json`
 
 Details: [`dev/js/agenda-conference/README.md`](dev/js/agenda-conference/README.md).
