@@ -15,6 +15,7 @@ export type Speaker = {
   isTopSpeaker?: boolean
   websiteProfileUrl?: string
   websiteSlug?: string
+  websiteSessions?: Array<{ id: string; title?: string }>
 }
 
 export type Session = {

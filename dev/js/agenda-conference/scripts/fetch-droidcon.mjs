@@ -8,6 +8,11 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import {
+  mapLinks,
+  parseWebsiteSpeaker,
+  sessionIdsFromSessionize,
+} from './lib/website-speaker.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const configPath = path.join(root, 'src/config/conference.json')
@@ -42,48 +47,6 @@ function titleOf(speaker, jobTitleQuestionId) {
     }
   }
   return String(speaker.jobTitle || speaker.tagLine || '').trim()
-}
-
-function mapLinks(links) {
-  return (links || [])
-    .map((link) => ({
-      title: String(link.title || link.linkType || 'Link').trim(),
-      url: String(link.url || '').trim(),
-    }))
-    .filter((link) => link.url)
-}
-
-function parseWebsiteSpeaker(html) {
-  const match = html.match(
-    /<script type="application\/json" id="wix-warmup-data">([\s\S]*?)<\/script>/,
-  )
-  if (!match) return null
-  const data = JSON.parse(match[1])
-  const records =
-    data?.appsWarmupData?.dataBinding?.dataStore?.recordsByCollectionId
-      ?.droidcon_new26_Speakers ?? {}
-  const row = Object.values(records)[0]
-  if (!row) return null
-  const profilePath = row['link-droidcon-new26-speakers-fullName']
-  const websiteProfileUrl =
-    typeof profilePath === 'string' && profilePath.startsWith('/')
-      ? `${WEBSITE}${profilePath}`
-      : null
-  return {
-    sessionizeId: row.id,
-    websiteProfileUrl,
-    websiteSlug: websiteProfileUrl?.split('/').pop() ?? null,
-    bio: String(row.bio || '').trim() || undefined,
-    company: String(row.company || '').trim(),
-    jobTitle: String(row.jobTitle || '').trim(),
-    tagLine: String(row.tagLine || '').trim() || undefined,
-    photo: row.profilePicture || null,
-    links: mapLinks(row.links),
-    isTopSpeaker: Boolean(row.isTopSpeaker),
-    categories: row.categories ?? row.category ?? undefined,
-    questionAnswers: row.questionAnswers ?? undefined,
-    sessionizeSessionIds: (row.sessions || []).map((session) => session.id).filter(Boolean),
-  }
 }
 
 async function fetchText(url) {
@@ -146,9 +109,9 @@ const websiteErrors = []
 await mapPool(profileUrls, CONCURRENCY, async (url) => {
   try {
     const html = await fetchText(url)
-    const parsed = parseWebsiteSpeaker(html)
+    const parsed = parseWebsiteSpeaker(html, url)
     if (parsed?.sessionizeId) {
-      websiteBySessionizeId.set(parsed.sessionizeId, { ...parsed, websiteProfileUrl: url })
+      websiteBySessionizeId.set(parsed.sessionizeId, parsed)
     }
   } catch (error) {
     websiteErrors.push({ url, error: error instanceof Error ? error.message : String(error) })
@@ -184,7 +147,12 @@ function buildSpeaker(sessionizeSpeaker) {
     websiteSlug: website?.websiteSlug,
     categories: website?.categories,
     questionAnswers: sessionizeSpeaker.questionAnswers ?? website?.questionAnswers,
-    sessionIds: (sessionizeSpeaker.sessions || []).map((session) => String(session.id)),
+    websiteSessions: website?.websiteSessions?.length ? website.websiteSessions : undefined,
+    sessionIds: (() => {
+      const ids = sessionIdsFromSessionize(sessionizeSpeaker.sessions)
+      if (ids.length) return ids
+      return (website?.websiteSessions || []).map((session) => session.id).filter(Boolean)
+    })(),
   }
 }
 

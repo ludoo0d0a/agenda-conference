@@ -1,6 +1,6 @@
 {
   "meta": {
-    "fetchedAt": "2026-12-04T17:26:47.382Z",
+    "fetchedAt": "2026-12-04T17:28:59.563Z",
     "conferenceId": "droidcon-london-2026",
     "website": "https://london.droidcon.com/",
     "sessionize": {
@@ -456,8 +456,14 @@
           "answerValue": "Co-founder"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1326652",
+          "title": "Where Did the Time Go? Debugging Android Performance with Traces"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1326652"
       ]
     },
     {
@@ -488,8 +494,14 @@
           "answerValue": "Founding Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1378959",
+          "title": "Running simulators for millions of agents"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1378959"
       ]
     },
     {
@@ -524,8 +536,14 @@
           "answerValue": "Staff Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1326035",
+          "title": "Divide and Conquer configuration time of your build with Isolated Projects"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1326035"
       ]
     },
     {
@@ -556,8 +574,14 @@
           "answerValue": "Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1327282",
+          "title": "A Foray into Formal Verification"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1327282"
       ]
     },
     {
@@ -592,8 +616,14 @@
           "answerValue": "Staff Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1253610",
+          "title": "What ExoPlayer Doesn't Tell You: Lessons from Reddit's Full Video Rewrite"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1253610"
       ]
     },
     {
@@ -624,8 +654,14 @@
           "answerValue": "AI/Android Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1326072",
+          "title": "The Future of Code Review in an AI-Native Engineering Team"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1326072"
       ]
     },
     {
@@ -656,8 +692,14 @@
           "answerValue": "Developer Advocate"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1342326",
+          "title": "Workshop: Build an agentic commerce solution"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1342326"
       ]
     },
     {
@@ -692,8 +734,14 @@
           "answerValue": "Mobile Manager"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1268461",
+          "title": "The Dark Corners of Kotlin Multiplatform"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1268461"
       ]
     },
     {
@@ -728,8 +776,14 @@
           "answerValue": "Head of Android"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1369406",
+          "title": "Making a Compose Multiplatform Migration Measurable"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1369406"
       ]
     },
     {
@@ -760,8 +814,14 @@
           "answerValue": "Android Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1243237",
+          "title": "Degrease your Android app: stripping bloat for low-end devices"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1243237"
       ]
     },
     {
@@ -787,8 +847,14 @@
           "answerValue": "Mobile App Security Expert"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1355975",
+          "title": "You're Using AI to Build Apps. Malware Authors Are Using AI to Break Them."
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1355975"
       ]
     },
     {
@@ -819,8 +885,14 @@
           "answerValue": "Developer Advocate"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1333994",
+          "title": "Teaching agents to pay: A developer's guide"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1333994"
       ]
     },
     {
@@ -851,8 +923,14 @@
           "answerValue": "Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1327222",
+          "title": "Make your agent speak native UI with the Jetpack Compose A2UI Renderer"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1327222"
       ]
     },
     {
@@ -883,8 +961,14 @@
           "answerValue": "Senior Android Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1267571",
+          "title": "Complex Flows on Android: Explicit State Machines under MVI"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1267571"
       ]
     },
     {
@@ -915,8 +999,14 @@
           "answerValue": "DevRel Evangelist"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1326283",
+          "title": "Android Hardware Attestation: How it Works and How it Fails"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1326283"
       ]
     },
     {
@@ -951,8 +1041,14 @@
           "answerValue": "Staff Solutions Architect"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1320007",
+          "title": "Remote Build Cache for Geeks"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1320007"
       ]
     },
     {
@@ -983,8 +1079,14 @@
           "answerValue": "Senior Staff Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1286394",
+          "title": "Just One More Cache"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1286394"
       ]
     },
     {
@@ -1019,8 +1121,14 @@
           "answerValue": "Principal Mobile Engineer "
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1238623",
+          "title": "The Lord of Collection Functions - The Fellowship of Kotlin"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1238623"
       ]
     },
     {
@@ -1051,8 +1159,14 @@
           "answerValue": "Senior Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1312415",
+          "title": "You Had Me at (Encrypted) Hello: ECH support in Android 17"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1312415"
       ]
     },
     {
@@ -1083,8 +1197,14 @@
           "answerValue": "Professional Coach and Principal Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1375412",
+          "title": "Beyond Productivity Gains: Addressing AI-Driven Exhaustion in Tech Teams"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1375412"
       ]
     },
     {
@@ -1115,8 +1235,14 @@
           "answerValue": "Developer relation engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1336042",
+          "title": "Building the Modern Wrist: What’s Next for Wear OS"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1336042"
       ]
     },
     {
@@ -1151,8 +1277,14 @@
           "answerValue": "Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1305466",
+          "title": "A (N)ode to Modifiers: The Imperative Side of Declarative Compose"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1305466"
       ]
     },
     {
@@ -1183,8 +1315,14 @@
           "answerValue": "Partner Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1397258",
+          "title": "Hands-on Building: Android experiences for AI glasses from Meta and Meta Quest"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1397258"
       ]
     },
     {
@@ -1215,8 +1353,14 @@
           "answerValue": "Head of Software Engineering"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1376284",
+          "title": "Bridging the Leadership Gap"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1376284"
       ]
     },
     {
@@ -1251,8 +1395,14 @@
           "answerValue": "Mobile security Expert"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1239201",
+          "title": "ANOM: The Android That Took Down 1,000 Criminals"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1239201"
       ]
     },
     {
@@ -1278,8 +1428,14 @@
           "answerValue": "Partner Engineer, Wearables"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1397258",
+          "title": "Hands-on Building: Android experiences for AI glasses from Meta and Meta Quest"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1397258"
       ]
     },
     {
@@ -1305,8 +1461,14 @@
           "answerValue": "Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1396526",
+          "title": "Beyond the phone: building for AI glasses and VR glasses from Meta with Android"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1396526"
       ]
     },
     {
@@ -1337,8 +1499,14 @@
           "answerValue": "Partner Engineer, Wearables"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1397258",
+          "title": "Hands-on Building: Android experiences for AI glasses from Meta and Meta Quest"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1397258"
       ]
     },
     {
@@ -1364,8 +1532,14 @@
           "answerValue": "Developer Relations Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1335420",
+          "title": "Building the Next Dimension: Crafting Android XR Experiences with Jetpack XR"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1335420"
       ]
     },
     {
@@ -1400,8 +1574,14 @@
           "answerValue": "Mobile Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1325915",
+          "title": "“Can’t Reproduce”: Reconstructing an Android Bug After the Screenshot"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1325915"
       ]
     },
     {
@@ -1427,8 +1607,14 @@
           "answerValue": "Android Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1327025",
+          "title": "Locales aren’t languages: learnings from building a hyper localised app"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1327025"
       ]
     },
     {
@@ -1463,8 +1649,14 @@
           "answerValue": "Senior Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1326995",
+          "title": "JSON at 25: Still Bloated, Still Here"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1326995"
       ]
     },
     {
@@ -1499,9 +1691,15 @@
           "answerValue": "Boss"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1280855",
+          "title": "I know where you are..."
+        }
+      ],
       "sessionIds": [
-        "undefined",
-        "undefined"
+        "1280855",
+        "1322464"
       ]
     },
     {
@@ -1527,8 +1725,14 @@
           "answerValue": "Customer Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1363424",
+          "title": "Using Antigravity in Android Studio to rebuild a Web App for Android to use Gemini Nano"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1363424"
       ]
     },
     {
@@ -1559,9 +1763,19 @@
           "answerValue": "Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1314264",
+          "title": "Composing in the background in Instagram"
+        },
+        {
+          "id": "1313576",
+          "title": "From Trace to Fix: Framework-Aware AI for Android UI Performance"
+        }
+      ],
       "sessionIds": [
-        "undefined",
-        "undefined"
+        "1314264",
+        "1313576"
       ]
     },
     {
@@ -1592,8 +1806,14 @@
           "answerValue": "Senior Mobile Developer - Freelance"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1308906",
+          "title": "AI assistants are everywhere. Let’s make them accessible."
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1308906"
       ]
     },
     {
@@ -1624,8 +1844,14 @@
           "answerValue": "Staff Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1321386",
+          "title": "Stop Building the Whole App"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1321386"
       ]
     },
     {
@@ -1656,8 +1882,14 @@
           "answerValue": "Staff Android Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1325069",
+          "title": "Supercharged WebView Observability: Or what happens when Android and Frontend engineers talk"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1325069"
       ]
     },
     {
@@ -1688,8 +1920,14 @@
           "answerValue": "Field CTO"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1374768",
+          "title": "Protecting the Mobile LLM Gateway from Prompt Injection & Model Jailbreaking"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1374768"
       ]
     },
     {
@@ -1724,8 +1962,14 @@
           "answerValue": "Fractional Technology Executive"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1374015",
+          "title": "Congratulations, It Stopped Working"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1374015"
       ]
     },
     {
@@ -1760,9 +2004,15 @@
           "answerValue": "Consultant "
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1372477",
+          "title": "The Tool Won't Decide For You: Why AI Won't Fix What's Actually Broken"
+        }
+      ],
       "sessionIds": [
-        "undefined",
-        "undefined"
+        "1372477",
+        "1322464"
       ]
     },
     {
@@ -1797,8 +2047,14 @@
           "answerValue": "Staff Android Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1323843",
+          "title": "Context, Binder IPC, Zygote - The Android Internals Deep Dive"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1323843"
       ]
     },
     {
@@ -1833,8 +2089,14 @@
           "answerValue": "Android Developer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1300965",
+          "title": "Real-Time Audio on Android: Networking Lessons from Building Calls"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1300965"
       ]
     },
     {
@@ -1869,8 +2131,14 @@
           "answerValue": "Senior Developer Advocate"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1321162",
+          "title": "Compose Hot Reload for Android"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1321162"
       ]
     },
     {
@@ -1905,9 +2173,15 @@
           "answerValue": "Student"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1271154",
+          "title": "I Put Android in Charge of My Fish Tank (What Could Go Wrong?)"
+        }
+      ],
       "sessionIds": [
-        "undefined",
-        "undefined"
+        "1322464",
+        "1271154"
       ]
     },
     {
@@ -1942,9 +2216,15 @@
           "answerValue": "Staff Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1321255",
+          "title": "From Author to Architect: The New Shape of Software Engineering"
+        }
+      ],
       "sessionIds": [
-        "undefined",
-        "undefined"
+        "1321255",
+        "1322464"
       ]
     },
     {
@@ -1975,8 +2255,14 @@
           "answerValue": "CTO Coach"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1375412",
+          "title": "Beyond Productivity Gains: Addressing AI-Driven Exhaustion in Tech Teams"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1375412"
       ]
     },
     {
@@ -2007,8 +2293,14 @@
           "answerValue": "Developer Relations Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1338862",
+          "title": "Unlock agentic capabilities on Android"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1338862"
       ]
     },
     {
@@ -2034,8 +2326,14 @@
           "answerValue": "Partner Engineer, Devices Platforms"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1397258",
+          "title": "Hands-on Building: Android experiences for AI glasses from Meta and Meta Quest"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1397258"
       ]
     },
     {
@@ -2070,8 +2368,14 @@
           "answerValue": "Developer Relations Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1335432",
+          "title": "Navigating the AI Tooling Landscape in Android"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1335432"
       ]
     },
     {
@@ -2102,8 +2406,14 @@
           "answerValue": "Lead Android Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1275347",
+          "title": "Yet Another Performance Talk: Where AI Can Help"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1275347"
       ]
     },
     {
@@ -2134,8 +2444,14 @@
           "answerValue": "Developer Experience Researcher"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1336918",
+          "title": "Towards more Magic: What we have learned from research about Generative UI experiences on Android"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1336918"
       ]
     },
     {
@@ -2166,8 +2482,14 @@
           "answerValue": "Software Engineer "
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1321046",
+          "title": "Agents that Teach: Standardizing onboarding with agent-powered codelabs"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1321046"
       ]
     },
     {
@@ -2198,8 +2520,14 @@
           "answerValue": "Head of Mobile"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1323843",
+          "title": "Context, Binder IPC, Zygote - The Android Internals Deep Dive"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1323843"
       ]
     },
     {
@@ -2230,8 +2558,14 @@
           "answerValue": "Staff Android Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1252708",
+          "title": "No More Passwords: How I Got Passkeys Working (Without Losing My Mind)"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1252708"
       ]
     },
     {
@@ -2266,8 +2600,14 @@
           "answerValue": "Senior Staff Mobile Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1243237",
+          "title": "Degrease your Android app: stripping bloat for low-end devices"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1243237"
       ]
     },
     {
@@ -2302,8 +2642,14 @@
           "answerValue": "Principal Android Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1322957",
+          "title": "Do we still need Android Studio?"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1322957"
       ]
     },
     {
@@ -2334,9 +2680,19 @@
           "answerValue": "Developer Relations Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1302291",
+          "title": "Building a cooking assistant with Firebase AI Logic"
+        },
+        {
+          "id": "1302294",
+          "title": "Building AI apps with the Google ecosystem"
+        }
+      ],
       "sessionIds": [
-        "undefined",
-        "undefined"
+        "1302291",
+        "1302294"
       ]
     },
     {
@@ -2371,8 +2727,14 @@
           "answerValue": "Developer Advocate"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1271038",
+          "title": "What's New in Compose Multiplatform: Better Shared UI for iOS and Beyond"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1271038"
       ]
     },
     {
@@ -2403,8 +2765,14 @@
           "answerValue": "Staff Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1326072",
+          "title": "The Future of Code Review in an AI-Native Engineering Team"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1326072"
       ]
     },
     {
@@ -2439,8 +2807,14 @@
           "answerValue": "Founder"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1371044",
+          "title": "See It, Say It, Sort It: A Proactiveness Framework for Managers"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1371044"
       ]
     },
     {
@@ -2475,8 +2849,14 @@
           "answerValue": "Head of Engineering"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1325069",
+          "title": "Supercharged WebView Observability: Or what happens when Android and Frontend engineers talk"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1325069"
       ]
     },
     {
@@ -2511,8 +2891,18 @@
           "answerValue": "Staff Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1322464",
+          "title": "Is a career in Mobile Development still an option in 2026?"
+        },
+        {
+          "id": "1322471",
+          "title": "Code Is Cheap, Review Is Not"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1322471"
       ]
     },
     {
@@ -2547,8 +2937,14 @@
           "answerValue": "Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1335351",
+          "title": "Edge AI in Action: Building Real-Time Vision Solutions for Enterprise Android Devices"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1335351"
       ]
     },
     {
@@ -2579,9 +2975,19 @@
           "answerValue": "Developer Advocate"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1355953",
+          "title": "What does it actually take to vibe-code a RASP?"
+        },
+        {
+          "id": "1383019",
+          "title": "Workshop: Learn how to evaluate RASP security"
+        }
+      ],
       "sessionIds": [
-        "undefined",
-        "undefined"
+        "1355953",
+        "1383019"
       ]
     },
     {
@@ -2616,8 +3022,14 @@
           "answerValue": "Associate Director"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1374666",
+          "title": "What could possibly go wrong?"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1374666"
       ]
     },
     {
@@ -2648,8 +3060,14 @@
           "answerValue": "Lead Developer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1265294",
+          "title": "Between Hype and Hate: AI Without Deskilling the Team"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1265294"
       ]
     },
     {
@@ -2680,8 +3098,14 @@
           "answerValue": "Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1313576",
+          "title": "From Trace to Fix: Framework-Aware AI for Android UI Performance"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1313576"
       ]
     },
     {
@@ -2712,8 +3136,14 @@
           "answerValue": "Technology Advocate"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1314423",
+          "title": "Hack for good: Accessibility testing with a Flipper Zero"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1314423"
       ]
     },
     {
@@ -2739,8 +3169,14 @@
           "answerValue": "Firebase DevRel"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1364735",
+          "title": "Smart Security, Sane Launches: Production Hardening with AI Assistance"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1364735"
       ]
     },
     {
@@ -2775,8 +3211,14 @@
           "answerValue": "Staff Software Engineer at Google"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1302048",
+          "title": "It’s Not Magic, It’s Damn Cool Algorithms"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1302048"
       ]
     },
     {
@@ -2811,8 +3253,14 @@
           "answerValue": "Founder"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1326779",
+          "title": "Building my own Android launcher (and rediscovering Android basics along the way)"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1326779"
       ]
     },
     {
@@ -2843,8 +3291,14 @@
           "answerValue": "Developer Relations Engineer, Android XR"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1335420",
+          "title": "Building the Next Dimension: Crafting Android XR Experiences with Jetpack XR"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1335420"
       ]
     },
     {
@@ -2879,8 +3333,14 @@
           "answerValue": "Developer Advocate"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1271038",
+          "title": "What's New in Compose Multiplatform: Better Shared UI for iOS and Beyond"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1271038"
       ]
     },
     {
@@ -2915,8 +3375,14 @@
           "answerValue": "Staff UX Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1322294",
+          "title": "Smooth entrance: a new text rabbit hole"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1322294"
       ]
     },
     {
@@ -2951,8 +3417,14 @@
           "answerValue": "Android Developer Relations Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1335432",
+          "title": "Navigating the AI Tooling Landscape in Android"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1335432"
       ]
     },
     {
@@ -2987,8 +3459,14 @@
           "answerValue": "Staff Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1327285",
+          "title": "Engineering Culture in the AI Era: Moving Faster Without Shipping Slop"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1327285"
       ]
     },
     {
@@ -3019,8 +3497,14 @@
           "answerValue": "Head of Platforms"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1374847",
+          "title": "The Hidden Game of Engineering Leadership: Shift from an IC to Senior Leader"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1374847"
       ]
     },
     {
@@ -3055,8 +3539,14 @@
           "answerValue": "Staff Mobile Developer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1331934",
+          "title": "Advanced Kotlin Native Integration"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1331934"
       ]
     },
     {
@@ -3087,8 +3577,14 @@
           "answerValue": "Principal Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1375165",
+          "title": "From Hero to Multiplier: Paths Beyond Senior"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1375165"
       ]
     },
     {
@@ -3123,9 +3619,19 @@
           "answerValue": "CTO"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1276572",
+          "title": "Strangers in our own repos: staying an architect in the age of synthetic code"
+        },
+        {
+          "id": "1280403",
+          "title": "Recreating 80s Amiga chiptunes in modern Android"
+        }
+      ],
       "sessionIds": [
-        "undefined",
-        "undefined"
+        "1276572",
+        "1280403"
       ]
     },
     {
@@ -3160,8 +3666,14 @@
           "answerValue": "Android DevRel"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1335354",
+          "title": "Insights into how AI generates code from Android Bench"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1335354"
       ]
     },
     {
@@ -3196,8 +3708,14 @@
           "answerValue": "Build Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1278911",
+          "title": "Dependency analysis for all: Adventures in static analysis"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1278911"
       ]
     },
     {
@@ -3228,8 +3746,14 @@
           "answerValue": "Software Engineer - Meta VR"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1396526",
+          "title": "Beyond the phone: building for AI glasses and VR glasses from Meta with Android"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1396526"
       ]
     },
     {
@@ -3264,8 +3788,14 @@
           "answerValue": "Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1327186",
+          "title": "Rewrite, Refactor, or Reagent? Controlled Large-Scale Migrations for the Best of Both Worlds"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1327186"
       ]
     },
     {
@@ -3296,8 +3826,14 @@
           "answerValue": "Senior Software Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1338862",
+          "title": "Unlock agentic capabilities on Android"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1338862"
       ]
     },
     {
@@ -3328,8 +3864,14 @@
           "answerValue": "Senior Engineer"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1319445",
+          "title": "Bring your own phones to Gradle Managed Devices"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1319445"
       ]
     },
     {
@@ -3355,8 +3897,14 @@
           "answerValue": "Metro Conductor"
         }
       ],
+      "websiteSessions": [
+        {
+          "id": "1339330",
+          "title": "Metro’s Next Stops"
+        }
+      ],
       "sessionIds": [
-        "undefined"
+        "1339330"
       ]
     }
   ],
@@ -3405,9 +3953,15 @@
               "answerValue": "Staff Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1321255",
+              "title": "From Author to Architect: The New Shape of Software Engineering"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1321255",
+            "1322464"
           ]
         }
       ],
@@ -3466,8 +4020,14 @@
               "answerValue": "Staff UX Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1322294",
+              "title": "Smooth entrance: a new text rabbit hole"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1322294"
           ]
         }
       ],
@@ -3524,8 +4084,14 @@
               "answerValue": "Senior Developer Advocate"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1321162",
+              "title": "Compose Hot Reload for Android"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1321162"
           ]
         }
       ],
@@ -3585,8 +4151,14 @@
               "answerValue": "Staff Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1326035",
+              "title": "Divide and Conquer configuration time of your build with Isolated Projects"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1326035"
           ]
         }
       ],
@@ -3641,8 +4213,14 @@
               "answerValue": "Field CTO"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1374768",
+              "title": "Protecting the Mobile LLM Gateway from Prompt Injection & Model Jailbreaking"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1374768"
           ]
         }
       ],
@@ -3693,9 +4271,19 @@
               "answerValue": "Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1314264",
+              "title": "Composing in the background in Instagram"
+            },
+            {
+              "id": "1313576",
+              "title": "From Trace to Fix: Framework-Aware AI for Android UI Performance"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1314264",
+            "1313576"
           ]
         }
       ],
@@ -3751,8 +4339,14 @@
               "answerValue": "Staff Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1327285",
+              "title": "Engineering Culture in the AI Era: Moving Faster Without Shipping Slop"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1327285"
           ]
         }
       ],
@@ -3807,8 +4401,14 @@
               "answerValue": "DevRel Evangelist"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1326283",
+              "title": "Android Hardware Attestation: How it Works and How it Fails"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1326283"
           ]
         }
       ],
@@ -3861,9 +4461,19 @@
               "answerValue": "Developer Relations Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1302291",
+              "title": "Building a cooking assistant with Firebase AI Logic"
+            },
+            {
+              "id": "1302294",
+              "title": "Building AI apps with the Google ecosystem"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1302291",
+            "1302294"
           ]
         }
       ],
@@ -3922,8 +4532,14 @@
               "answerValue": "Senior Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1326995",
+              "title": "JSON at 25: Still Bloated, Still Here"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1326995"
           ]
         }
       ],
@@ -3971,8 +4587,14 @@
               "answerValue": "Mobile App Security Expert"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1355975",
+              "title": "You're Using AI to Build Apps. Malware Authors Are Using AI to Break Them."
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1355975"
           ]
         }
       ],
@@ -4030,9 +4652,19 @@
               "answerValue": "CTO"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1276572",
+              "title": "Strangers in our own repos: staying an architect in the age of synthetic code"
+            },
+            {
+              "id": "1280403",
+              "title": "Recreating 80s Amiga chiptunes in modern Android"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1276572",
+            "1280403"
           ]
         }
       ],
@@ -4089,8 +4721,14 @@
               "answerValue": "Professional Coach and Principal Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1375412",
+              "title": "Beyond Productivity Gains: Addressing AI-Driven Exhaustion in Tech Teams"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1375412"
           ]
         },
         {
@@ -4121,8 +4759,14 @@
               "answerValue": "CTO Coach"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1375412",
+              "title": "Beyond Productivity Gains: Addressing AI-Driven Exhaustion in Tech Teams"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1375412"
           ]
         }
       ],
@@ -4174,8 +4818,14 @@
               "answerValue": "Developer Advocate"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1333994",
+              "title": "Teaching agents to pay: A developer's guide"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1333994"
           ]
         }
       ],
@@ -4227,8 +4877,14 @@
               "answerValue": "Developer Relations Engineer, Android XR"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1335420",
+              "title": "Building the Next Dimension: Crafting Android XR Experiences with Jetpack XR"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1335420"
           ]
         },
         {
@@ -4254,8 +4910,14 @@
               "answerValue": "Developer Relations Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1335420",
+              "title": "Building the Next Dimension: Crafting Android XR Experiences with Jetpack XR"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1335420"
           ]
         }
       ],
@@ -4313,8 +4975,14 @@
               "answerValue": "Co-founder"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1326652",
+              "title": "Where Did the Time Go? Debugging Android Performance with Traces"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1326652"
           ]
         }
       ],
@@ -4371,8 +5039,14 @@
               "answerValue": "Mobile Manager"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1268461",
+              "title": "The Dark Corners of Kotlin Multiplatform"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1268461"
           ]
         }
       ],
@@ -4425,9 +5099,19 @@
               "answerValue": "Developer Advocate"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1355953",
+              "title": "What does it actually take to vibe-code a RASP?"
+            },
+            {
+              "id": "1383019",
+              "title": "Workshop: Learn how to evaluate RASP security"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1355953",
+            "1383019"
           ]
         }
       ],
@@ -4483,8 +5167,14 @@
               "answerValue": "Senior Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1312415",
+              "title": "You Had Me at (Encrypted) Hello: ECH support in Android 17"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1312415"
           ]
         }
       ],
@@ -4542,8 +5232,14 @@
               "answerValue": "Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1327186",
+              "title": "Rewrite, Refactor, or Reagent? Controlled Large-Scale Migrations for the Best of Both Worlds"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1327186"
           ]
         }
       ],
@@ -4601,8 +5297,14 @@
               "answerValue": "Senior Staff Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1286394",
+              "title": "Just One More Cache"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1286394"
           ]
         }
       ],
@@ -4657,8 +5359,14 @@
               "answerValue": "Developer Advocate"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1342326",
+              "title": "Workshop: Build an agentic commerce solution"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1342326"
           ]
         }
       ],
@@ -4709,8 +5417,14 @@
               "answerValue": "Lead Android Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1275347",
+              "title": "Yet Another Performance Talk: Where AI Can Help"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1275347"
           ]
         }
       ],
@@ -4764,8 +5478,14 @@
               "answerValue": "Principal Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1375165",
+              "title": "From Hero to Multiplier: Paths Beyond Senior"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1375165"
           ]
         }
       ],
@@ -4824,8 +5544,14 @@
               "answerValue": "Developer Advocate"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1271038",
+              "title": "What's New in Compose Multiplatform: Better Shared UI for iOS and Beyond"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1271038"
           ]
         },
         {
@@ -4860,8 +5586,14 @@
               "answerValue": "Developer Advocate"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1271038",
+              "title": "What's New in Compose Multiplatform: Better Shared UI for iOS and Beyond"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1271038"
           ]
         }
       ],
@@ -4925,8 +5657,14 @@
               "answerValue": "Android Developer Relations Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1335432",
+              "title": "Navigating the AI Tooling Landscape in Android"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1335432"
           ]
         },
         {
@@ -4961,8 +5699,14 @@
               "answerValue": "Developer Relations Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1335432",
+              "title": "Navigating the AI Tooling Landscape in Android"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1335432"
           ]
         }
       ],
@@ -5020,8 +5764,14 @@
               "answerValue": "Staff Solutions Architect"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1320007",
+              "title": "Remote Build Cache for Geeks"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1320007"
           ]
         }
       ],
@@ -5078,8 +5828,14 @@
               "answerValue": "Software Engineer - Meta VR"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1396526",
+              "title": "Beyond the phone: building for AI glasses and VR glasses from Meta with Android"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1396526"
           ]
         },
         {
@@ -5105,8 +5861,14 @@
               "answerValue": "Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1396526",
+              "title": "Beyond the phone: building for AI glasses and VR glasses from Meta with Android"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1396526"
           ]
         }
       ],
@@ -5163,8 +5925,14 @@
               "answerValue": "Head of Software Engineering"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1376284",
+              "title": "Bridging the Leadership Gap"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1376284"
           ]
         }
       ],
@@ -5223,9 +5991,15 @@
               "answerValue": "Boss"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1280855",
+              "title": "I know where you are..."
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1280855",
+            "1322464"
           ]
         }
       ],
@@ -5272,8 +6046,14 @@
               "answerValue": "Metro Conductor"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1339330",
+              "title": "Metro’s Next Stops"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1339330"
           ]
         }
       ],
@@ -5335,8 +6115,14 @@
               "answerValue": "Build Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1278911",
+              "title": "Dependency analysis for all: Adventures in static analysis"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1278911"
           ]
         }
       ],
@@ -5387,8 +6173,14 @@
               "answerValue": "Partner Engineer, Wearables"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1397258",
+              "title": "Hands-on Building: Android experiences for AI glasses from Meta and Meta Quest"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1397258"
           ]
         },
         {
@@ -5419,8 +6211,14 @@
               "answerValue": "Partner Engineer, Wearables"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1397258",
+              "title": "Hands-on Building: Android experiences for AI glasses from Meta and Meta Quest"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1397258"
           ]
         },
         {
@@ -5451,8 +6249,14 @@
               "answerValue": "Partner Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1397258",
+              "title": "Hands-on Building: Android experiences for AI glasses from Meta and Meta Quest"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1397258"
           ]
         },
         {
@@ -5478,8 +6282,14 @@
               "answerValue": "Partner Engineer, Devices Platforms"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1397258",
+              "title": "Hands-on Building: Android experiences for AI glasses from Meta and Meta Quest"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1397258"
           ]
         }
       ],
@@ -5536,8 +6346,14 @@
               "answerValue": "Mobile Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1325915",
+              "title": "“Can’t Reproduce”: Reconstructing an Android Bug After the Screenshot"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1325915"
           ]
         }
       ],
@@ -5597,9 +6413,15 @@
               "answerValue": "Consultant "
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1372477",
+              "title": "The Tool Won't Decide For You: Why AI Won't Fix What's Actually Broken"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1372477",
+            "1322464"
           ]
         }
       ],
@@ -5654,8 +6476,14 @@
               "answerValue": "Staff Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1253610",
+              "title": "What ExoPlayer Doesn't Tell You: Lessons from Reddit's Full Video Rewrite"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1253610"
           ]
         }
       ],
@@ -5714,8 +6542,14 @@
               "answerValue": "Principal Mobile Engineer "
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1238623",
+              "title": "The Lord of Collection Functions - The Fellowship of Kotlin"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1238623"
           ]
         }
       ],
@@ -5776,8 +6610,14 @@
               "answerValue": "Founder"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1326779",
+              "title": "Building my own Android launcher (and rediscovering Android basics along the way)"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1326779"
           ]
         }
       ],
@@ -5833,8 +6673,14 @@
               "answerValue": "Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1327222",
+              "title": "Make your agent speak native UI with the Jetpack Compose A2UI Renderer"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1327222"
           ]
         }
       ],
@@ -5894,8 +6740,14 @@
               "answerValue": "Fractional Technology Executive"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1374015",
+              "title": "Congratulations, It Stopped Working"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1374015"
           ]
         }
       ],
@@ -5953,9 +6805,15 @@
               "answerValue": "Boss"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1280855",
+              "title": "I know where you are..."
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1280855",
+            "1322464"
           ]
         },
         {
@@ -5990,9 +6848,15 @@
               "answerValue": "Consultant "
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1372477",
+              "title": "The Tool Won't Decide For You: Why AI Won't Fix What's Actually Broken"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1372477",
+            "1322464"
           ]
         },
         {
@@ -6027,9 +6891,15 @@
               "answerValue": "Student"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1271154",
+              "title": "I Put Android in Charge of My Fish Tank (What Could Go Wrong?)"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1322464",
+            "1271154"
           ]
         },
         {
@@ -6064,9 +6934,15 @@
               "answerValue": "Staff Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1321255",
+              "title": "From Author to Architect: The New Shape of Software Engineering"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1321255",
+            "1322464"
           ]
         }
       ],
@@ -6122,9 +6998,19 @@
               "answerValue": "CTO"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1276572",
+              "title": "Strangers in our own repos: staying an architect in the age of synthetic code"
+            },
+            {
+              "id": "1280403",
+              "title": "Recreating 80s Amiga chiptunes in modern Android"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1276572",
+            "1280403"
           ]
         }
       ],
@@ -6183,8 +7069,14 @@
               "answerValue": "Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1305466",
+              "title": "A (N)ode to Modifiers: The Imperative Side of Declarative Compose"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1305466"
           ]
         }
       ],
@@ -6241,8 +7133,14 @@
               "answerValue": "Mobile security Expert"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1239201",
+              "title": "ANOM: The Android That Took Down 1,000 Criminals"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1239201"
           ]
         }
       ],
@@ -6291,8 +7189,14 @@
               "answerValue": "Android Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1327025",
+              "title": "Locales aren’t languages: learnings from building a hyper localised app"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1327025"
           ]
         }
       ],
@@ -6348,8 +7252,14 @@
               "answerValue": "Principal Android Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1322957",
+              "title": "Do we still need Android Studio?"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1322957"
           ]
         }
       ],
@@ -6401,8 +7311,14 @@
               "answerValue": "Lead Developer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1265294",
+              "title": "Between Hype and Hate: AI Without Deskilling the Team"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1265294"
           ]
         }
       ],
@@ -6454,8 +7370,14 @@
               "answerValue": "Developer relation engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1336042",
+              "title": "Building the Modern Wrist: What’s Next for Wear OS"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1336042"
           ]
         }
       ],
@@ -6514,8 +7436,14 @@
               "answerValue": "Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1335351",
+              "title": "Edge AI in Action: Building Real-Time Vision Solutions for Enterprise Android Devices"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1335351"
           ]
         }
       ],
@@ -6567,8 +7495,14 @@
               "answerValue": "Developer Experience Researcher"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1336918",
+              "title": "Towards more Magic: What we have learned from research about Generative UI experiences on Android"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1336918"
           ]
         }
       ],
@@ -6622,9 +7556,19 @@
               "answerValue": "Developer Advocate"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1355953",
+              "title": "What does it actually take to vibe-code a RASP?"
+            },
+            {
+              "id": "1383019",
+              "title": "Workshop: Learn how to evaluate RASP security"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1355953",
+            "1383019"
           ]
         }
       ],
@@ -6683,8 +7627,14 @@
               "answerValue": "Head of Engineering"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1325069",
+              "title": "Supercharged WebView Observability: Or what happens when Android and Frontend engineers talk"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1325069"
           ]
         },
         {
@@ -6715,8 +7665,14 @@
               "answerValue": "Staff Android Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1325069",
+              "title": "Supercharged WebView Observability: Or what happens when Android and Frontend engineers talk"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1325069"
           ]
         }
       ],
@@ -6774,8 +7730,14 @@
               "answerValue": "Android Developer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1300965",
+              "title": "Real-Time Audio on Android: Networking Lessons from Building Calls"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1300965"
           ]
         }
       ],
@@ -6833,8 +7795,14 @@
               "answerValue": "Staff Software Engineer at Google"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1302048",
+              "title": "It’s Not Magic, It’s Damn Cool Algorithms"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1302048"
           ]
         }
       ],
@@ -6890,8 +7858,14 @@
               "answerValue": "Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1313576",
+              "title": "From Trace to Fix: Framework-Aware AI for Android UI Performance"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1313576"
           ]
         },
         {
@@ -6922,9 +7896,19 @@
               "answerValue": "Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1314264",
+              "title": "Composing in the background in Instagram"
+            },
+            {
+              "id": "1313576",
+              "title": "From Trace to Fix: Framework-Aware AI for Android UI Performance"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1314264",
+            "1313576"
           ]
         }
       ],
@@ -6983,8 +7967,14 @@
               "answerValue": "Head of Android"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1369406",
+              "title": "Making a Compose Multiplatform Migration Measurable"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1369406"
           ]
         }
       ],
@@ -7040,8 +8030,14 @@
               "answerValue": "Staff Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1326072",
+              "title": "The Future of Code Review in an AI-Native Engineering Team"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1326072"
           ]
         },
         {
@@ -7072,8 +8068,14 @@
               "answerValue": "AI/Android Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1326072",
+              "title": "The Future of Code Review in an AI-Native Engineering Team"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1326072"
           ]
         }
       ],
@@ -7127,8 +8129,14 @@
               "answerValue": "Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1327282",
+              "title": "A Foray into Formal Verification"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1327282"
           ]
         }
       ],
@@ -7186,8 +8194,14 @@
               "answerValue": "Android DevRel"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1335354",
+              "title": "Insights into how AI generates code from Android Bench"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1335354"
           ]
         }
       ],
@@ -7241,8 +8255,14 @@
               "answerValue": "Software Engineer "
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1321046",
+              "title": "Agents that Teach: Standardizing onboarding with agent-powered codelabs"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1321046"
           ]
         }
       ],
@@ -7297,8 +8317,14 @@
               "answerValue": "Staff Android Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1252708",
+              "title": "No More Passwords: How I Got Passkeys Working (Without Losing My Mind)"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1252708"
           ]
         }
       ],
@@ -7352,8 +8378,14 @@
               "answerValue": "Head of Platforms"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1374847",
+              "title": "The Hidden Game of Engineering Leadership: Shift from an IC to Senior Leader"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1374847"
           ]
         }
       ],
@@ -7399,8 +8431,14 @@
               "answerValue": "Customer Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1363424",
+              "title": "Using Antigravity in Android Studio to rebuild a Web App for Android to use Gemini Nano"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1363424"
           ]
         }
       ],
@@ -7457,8 +8495,14 @@
               "answerValue": "Developer Relations Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1338862",
+              "title": "Unlock agentic capabilities on Android"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1338862"
           ]
         },
         {
@@ -7489,8 +8533,14 @@
               "answerValue": "Senior Software Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1338862",
+              "title": "Unlock agentic capabilities on Android"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1338862"
           ]
         }
       ],
@@ -7541,8 +8591,14 @@
               "answerValue": "Senior Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1319445",
+              "title": "Bring your own phones to Gradle Managed Devices"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1319445"
           ]
         }
       ],
@@ -7598,9 +8654,19 @@
               "answerValue": "Developer Relations Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1302291",
+              "title": "Building a cooking assistant with Firebase AI Logic"
+            },
+            {
+              "id": "1302294",
+              "title": "Building AI apps with the Google ecosystem"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1302291",
+            "1302294"
           ]
         }
       ],
@@ -7654,8 +8720,14 @@
               "answerValue": "Technology Advocate"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1314423",
+              "title": "Hack for good: Accessibility testing with a Flipper Zero"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1314423"
           ]
         }
       ],
@@ -7714,8 +8786,18 @@
               "answerValue": "Staff Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1322464",
+              "title": "Is a career in Mobile Development still an option in 2026?"
+            },
+            {
+              "id": "1322471",
+              "title": "Code Is Cheap, Review Is Not"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1322471"
           ]
         }
       ],
@@ -7764,8 +8846,14 @@
               "answerValue": "Firebase DevRel"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1364735",
+              "title": "Smart Security, Sane Launches: Production Hardening with AI Assistance"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1364735"
           ]
         }
       ],
@@ -7824,8 +8912,14 @@
               "answerValue": "Senior Android Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1267571",
+              "title": "Complex Flows on Android: Explicit State Machines under MVI"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1267571"
           ]
         }
       ],
@@ -7878,8 +8972,14 @@
               "answerValue": "Senior Mobile Developer - Freelance"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1308906",
+              "title": "AI assistants are everywhere. Let’s make them accessible."
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1308906"
           ]
         }
       ],
@@ -7934,8 +9034,14 @@
               "answerValue": "Staff Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1321386",
+              "title": "Stop Building the Whole App"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1321386"
           ]
         }
       ],
@@ -7997,8 +9103,14 @@
               "answerValue": "Staff Android Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1323843",
+              "title": "Context, Binder IPC, Zygote - The Android Internals Deep Dive"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1323843"
           ]
         },
         {
@@ -8029,8 +9141,14 @@
               "answerValue": "Head of Mobile"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1323843",
+              "title": "Context, Binder IPC, Zygote - The Android Internals Deep Dive"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1323843"
           ]
         }
       ],
@@ -8086,8 +9204,14 @@
               "answerValue": "Founder"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1371044",
+              "title": "See It, Say It, Sort It: A Proactiveness Framework for Managers"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1371044"
           ]
         }
       ],
@@ -8146,8 +9270,14 @@
               "answerValue": "Senior Staff Mobile Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1243237",
+              "title": "Degrease your Android app: stripping bloat for low-end devices"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1243237"
           ]
         },
         {
@@ -8178,8 +9308,14 @@
               "answerValue": "Android Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1243237",
+              "title": "Degrease your Android app: stripping bloat for low-end devices"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1243237"
           ]
         }
       ],
@@ -8235,8 +9371,14 @@
               "answerValue": "Staff Mobile Developer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1331934",
+              "title": "Advanced Kotlin Native Integration"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1331934"
           ]
         }
       ],
@@ -8291,8 +9433,14 @@
               "answerValue": "Founding Engineer"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1378959",
+              "title": "Running simulators for millions of agents"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1378959"
           ]
         }
       ],
@@ -8353,9 +9501,15 @@
               "answerValue": "Student"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1271154",
+              "title": "I Put Android in Charge of My Fish Tank (What Could Go Wrong?)"
+            }
+          ],
           "sessionIds": [
-            "undefined",
-            "undefined"
+            "1322464",
+            "1271154"
           ]
         }
       ],
@@ -8422,8 +9576,14 @@
               "answerValue": "Associate Director"
             }
           ],
+          "websiteSessions": [
+            {
+              "id": "1374666",
+              "title": "What could possibly go wrong?"
+            }
+          ],
           "sessionIds": [
-            "undefined"
+            "1374666"
           ]
         }
       ],

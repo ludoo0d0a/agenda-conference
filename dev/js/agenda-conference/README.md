@@ -42,6 +42,13 @@ npm run fetch-droidcon
 
 (`npm run fetch-agenda` runs the same script.)
 
+Fetch one speaker from a [droidcon profile URL](https://london.droidcon.com/droidcon-new26-speakers/connor-hack) (Wix CMS embedded in the page):
+
+```bash
+npm run fetch-website-speaker -- https://london.droidcon.com/droidcon-new26-speakers/connor-hack
+npm run fetch-website-speaker -- connor-hack
+```
+
 ### 2. In the browser
 
 Open **Configure** in the header:
