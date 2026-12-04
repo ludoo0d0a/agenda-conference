@@ -24,6 +24,7 @@ export function filterSessions(
     query: string
     day: string | 'all'
     room: string | 'all'
+    track: string | 'all'
     favoritesOnly: boolean
     favoriteIds: Set<string>
     hideService: boolean
@@ -38,6 +39,7 @@ export function filterSessions(
     }
     if (opts.day !== 'all' && dayKey(session.startsAt) !== opts.day) return false
     if (opts.room !== 'all' && session.room !== opts.room) return false
+    if (opts.track !== 'all' && !session.tracks.includes(opts.track)) return false
     if (opts.favoritesOnly && !opts.favoriteIds.has(session.id)) return false
     return matchesQuery(session, opts.query)
   })

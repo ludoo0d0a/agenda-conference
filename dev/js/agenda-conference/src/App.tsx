@@ -30,6 +30,7 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [day, setDay] = useState<string | 'all'>('all')
   const [room, setRoom] = useState<string | 'all'>('all')
+  const [track, setTrack] = useState<string | 'all'>('all')
   const [view, setView] = useState<ViewMode>('timeline')
   const [configOpen, setConfigOpen] = useState(false)
   const [nowMs, setNowMs] = useState(() => Date.now())
@@ -49,7 +50,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
-  }, [view, day, room])
+  }, [view, day, room, track])
 
   const sessionDays = useMemo(
     () =>
@@ -69,12 +70,13 @@ export default function App() {
       query,
       day,
       room,
+      track,
       favoritesOnly: view === 'favorites',
       favoriteIds,
       hideService: false,
       nowMs,
     }),
-    [query, day, room, view, favoriteIds, nowMs],
+    [query, day, room, track, view, favoriteIds, nowMs],
   )
 
   const filtered = useMemo(
@@ -125,6 +127,8 @@ export default function App() {
           room={room}
           rooms={rooms}
           onRoomChange={setRoom}
+          track={track}
+          onTrackChange={setTrack}
           resultCount={filtered.length}
           liveMode={liveMode}
           showPastSessions={showPastSessions}
@@ -141,6 +145,8 @@ export default function App() {
             isFavorite={isFavorite}
             onToggleFavorite={toggleFavorite}
             liveMode={liveMode}
+            activeTrack={track}
+            onTrackFilter={(name) => setTrack((current) => (current === name ? 'all' : name))}
           />
         </div>
       </main>

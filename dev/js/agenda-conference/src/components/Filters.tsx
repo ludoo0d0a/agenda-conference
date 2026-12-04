@@ -9,6 +9,8 @@ type Props = {
   room: string | 'all'
   rooms: string[]
   onRoomChange: (value: string | 'all') => void
+  track: string | 'all'
+  onTrackChange: (value: string | 'all') => void
   resultCount: number
   liveMode?: boolean
   showPastSessions?: boolean
@@ -27,6 +29,8 @@ export function Filters({
   room,
   rooms,
   onRoomChange,
+  track,
+  onTrackChange,
   resultCount,
   liveMode = false,
   showPastSessions = false,
@@ -104,6 +108,14 @@ export function Filters({
             </Chip>
           ))}
         </div>
+
+        {track !== 'all' && (
+          <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <Chip active onClick={() => onTrackChange('all')}>
+              {`${track} ×`}
+            </Chip>
+          </div>
+        )}
 
         <div className="flex items-center gap-2">
           <label className="relative min-w-0 flex-1">

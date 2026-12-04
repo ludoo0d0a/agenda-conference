@@ -12,6 +12,8 @@ type Props = {
   isFavorite: (id: string) => boolean
   onToggleFavorite: (id: string) => void
   liveMode?: boolean
+  activeTrack?: string | 'all'
+  onTrackFilter?: (track: string) => void
 }
 
 function sessionFlags(session: Session, nowMs: number) {
@@ -28,6 +30,8 @@ export function AgendaViews({
   isFavorite,
   onToggleFavorite,
   liveMode = false,
+  activeTrack = 'all',
+  onTrackFilter,
 }: Props) {
   if (sessions.length === 0) {
     return (
@@ -36,7 +40,7 @@ export function AgendaViews({
         <p className="mt-2 text-sm text-ink/55">
           {liveMode
             ? 'No current or upcoming talks with these filters. Try showing past sessions.'
-            : 'Try another room, day, or clear search. Favorites stay on this device.'}
+            : 'Try another room, day, track, or clear search. Favorites stay on this device.'}
         </p>
       </div>
     )
@@ -54,6 +58,8 @@ export function AgendaViews({
         showTime={showTime}
         past={past}
         live={live}
+        activeTrack={activeTrack}
+        onTrackFilter={onTrackFilter}
       />
     )
   }

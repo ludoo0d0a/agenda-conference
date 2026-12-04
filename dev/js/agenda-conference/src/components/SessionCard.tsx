@@ -11,6 +11,8 @@ type Props = {
   showTime?: boolean
   past?: boolean
   live?: boolean
+  activeTrack?: string | 'all'
+  onTrackFilter?: (track: string) => void
 }
 
 export function SessionCard({
@@ -21,6 +23,8 @@ export function SessionCard({
   showTime = true,
   past = false,
   live = false,
+  activeTrack = 'all',
+  onTrackFilter,
 }: Props) {
   const [expanded, setExpanded] = useState(false)
   const mins = durationMinutes(session.startsAt, session.endsAt)
@@ -122,18 +126,37 @@ export function SessionCard({
 
           {session.tracks.length > 0 && (
             <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {session.tracks.map((track) => (
-                <span
-                  key={track}
-                  className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${
-                    past
-                      ? 'border-line/60 bg-mist/80 text-ink/40'
-                      : 'border-line bg-paper text-ink/65'
-                  }`}
-                >
-                  {track}
-                </span>
-              ))}
+              {session.tracks.map((track) => {
+                const selected = activeTrack === track
+                const chipClass = selected
+                  ? 'bg-ink text-leaf border-ink'
+                  : past
+                    ? 'border-line/60 bg-mist/80 text-ink/40'
+                    : 'border-line bg-paper text-ink/65 active:border-leaf-deep/50'
+
+                if (onTrackFilter) {
+                  return (
+                    <button
+                      key={track}
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        onTrackFilter(track)
+                      }}
+                      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${chipClass}`}
+                      aria-pressed={selected}
+                    >
+                      {track}
+                    </button>
+                  )
+                }
+
+                return (
+                  <span key={track} className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${chipClass}`}>
+                    {track}
+                  </span>
+                )
+              })}
             </div>
           )}
 
