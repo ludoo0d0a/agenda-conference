@@ -1,37 +1,47 @@
 import conferenceConfig from '../config/conference.json' with { type: 'json' }
-import bundledAgenda from '../data/agenda.json' with { type: 'json' }
-import type { Agenda, Conference, ConferenceConfig } from '../types'
+import bundled from '../data/droidcon-london-2026.json' with { type: 'json' }
+import type { Agenda, Conference, ConferenceConfig, Speaker, Session } from '../types'
 
 const config = conferenceConfig as ConferenceConfig
-const agenda = bundledAgenda as Agenda
+
+type DroidconBundle = {
+  meta: { sessionize: { views: { all: string } } }
+  conference: Omit<Conference, 'source'>
+  rooms: Agenda['rooms']
+  speakers: Speaker[]
+  sessions: Array<
+    Session & {
+      speakerIds?: string[]
+      description: string
+    }
+  >
+}
+
+const bundle = bundled as DroidconBundle
 
 export function buildDefaultAgenda(): Agenda {
+  const sessionizeAll = bundle.meta?.sessionize?.views?.all
+
   const conference: Conference = {
-    id: config.id,
-    name: config.name,
-    shortName: config.shortName,
-    tagline: config.tagline,
-    venue: config.venue,
-    city: config.city,
-    timezone: config.timezone,
-    dates: [...config.dates],
-    website: config.website,
-    logoUrl: config.logoUrl ?? agenda.conference?.logoUrl,
-    source:
-      agenda.conference?.source ||
-      `https://sessionize.com/api/v2/${config.sessionizeEndpoint}/view/All`,
-    sessionizeEndpoint: config.sessionizeEndpoint,
+    ...bundle.conference,
+    logoUrl: bundle.conference.logoUrl ?? config.logoUrl,
+    source: sessionizeAll || `https://sessionize.com/api/v2/${config.sessionizeEndpoint}/view/All`,
+    sessionizeEndpoint: bundle.conference.sessionizeEndpoint ?? config.sessionizeEndpoint,
   }
 
   return {
     conference,
-    rooms: agenda.rooms.map((room) => ({ ...room })),
-    speakers: (agenda.speakers || []).map((speaker) => ({ ...speaker })),
-    sessions: agenda.sessions.map((session) => ({
-      ...session,
-      speakers: session.speakers.map((speaker) => ({ ...speaker })),
-      tracks: [...session.tracks],
-    })),
+    rooms: bundle.rooms.map((room) => ({ ...room })),
+    speakers: bundle.speakers.map((speaker) => ({ ...speaker })),
+    sessions: bundle.sessions.map((session) => {
+      const { speakerIds: _ignored, ...rest } = session
+      return {
+        ...rest,
+        description: rest.description.slice(0, 800),
+        speakers: rest.speakers.map((speaker) => ({ ...speaker })),
+        tracks: [...rest.tracks],
+      }
+    }),
   }
 }
 
@@ -44,3 +54,4 @@ export function favoritesKeyFor(conferenceId: string): string {
 }
 
 export { config as bundledConferenceConfig }
+export { bundle as droidconBundle }

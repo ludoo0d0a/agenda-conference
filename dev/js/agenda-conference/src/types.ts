@@ -11,6 +11,10 @@ export type Speaker = {
   photo: string | null
   bio?: string
   links?: SpeakerLink[]
+  tagLine?: string
+  isTopSpeaker?: boolean
+  websiteProfileUrl?: string
+  websiteSlug?: string
 }
 
 export type Session = {

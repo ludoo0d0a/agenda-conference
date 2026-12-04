@@ -32,15 +32,15 @@ npm run preview
 Edit:
 
 - `src/config/conference.json` — id, name, venue, city, dates, timezone, website, Sessionize endpoint
-- `src/data/agenda.json` — rooms, sessions, speakers
+- `src/data/droidcon-london-2026.json` — single bundle: conference, rooms, sessions, speakers (Sessionize + droidcon website profiles)
 
-Then refresh the Sessionize dump (optional):
+Refresh from Sessionize and [london.droidcon.com](https://london.droidcon.com) speaker pages:
 
 ```bash
-npm run fetch-agenda
-# or
-npm run fetch-agenda -- --endpoint YOUR_SESSIONIZE_ID
+npm run fetch-droidcon
 ```
+
+(`npm run fetch-agenda` runs the same script.)
 
 ### 2. In the browser
 

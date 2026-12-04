@@ -113,9 +113,21 @@ export function SpeakerDetailSheet({
             <p className="text-sm leading-relaxed whitespace-pre-line text-ink/70">{bio}</p>
           )}
 
-          {speaker.links && speaker.links.length > 0 && (
+          {(speaker.websiteProfileUrl || (speaker.links && speaker.links.length > 0)) && (
             <ul className={`flex flex-wrap gap-2 ${bio ? 'mt-4' : ''}`}>
-              {speaker.links.map((link) => (
+              {speaker.websiteProfileUrl && (
+                <li>
+                  <a
+                    href={speaker.websiteProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-9 items-center rounded-full border border-line bg-white px-3.5 text-sm font-medium text-leaf-deep underline-offset-2 hover:underline"
+                  >
+                    droidcon profile
+                  </a>
+                </li>
+              )}
+              {(speaker.links ?? []).map((link) => (
                 <li key={link.url}>
                   <a
                     href={link.url}

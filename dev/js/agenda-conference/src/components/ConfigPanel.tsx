@@ -355,7 +355,8 @@ export function ConfigPanel({
             <div className="space-y-4">
               <p className="text-sm leading-relaxed text-ink/60">
                 Bundle defaults: <code className="rounded bg-mist px-1.5 py-0.5 text-xs">conference.json</code>{' '}
-                + <code className="rounded bg-mist px-1.5 py-0.5 text-xs">agenda.json</code>. Browser edits
+                + <code className="rounded bg-mist px-1.5 py-0.5 text-xs">droidcon-london-2026.json</code>
+                . Browser edits
                 override them here until you export or reset.
               </p>
 
