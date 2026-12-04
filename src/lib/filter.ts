@@ -22,9 +22,9 @@ export function filterSessions(
   sessions: Session[],
   opts: {
     query: string
-    day: string | 'all'
-    room: string | 'all'
-    track: string | 'all'
+    days: string[]
+    rooms: string[]
+    tracks: string[]
     favoritesOnly: boolean
     favoriteIds: Set<string>
     hideService: boolean
@@ -37,9 +37,14 @@ export function filterSessions(
     if (opts.hidePast && opts.nowMs !== undefined) {
       if (new Date(session.endsAt).getTime() < opts.nowMs) return false
     }
-    if (opts.day !== 'all' && dayKey(session.startsAt) !== opts.day) return false
-    if (opts.room !== 'all' && session.room !== opts.room) return false
-    if (opts.track !== 'all' && !session.tracks.includes(opts.track)) return false
+    if (opts.days.length > 0 && !opts.days.includes(dayKey(session.startsAt))) return false
+    if (opts.rooms.length > 0 && !opts.rooms.includes(session.room)) return false
+    if (
+      opts.tracks.length > 0 &&
+      !session.tracks.some((track) => opts.tracks.includes(track))
+    ) {
+      return false
+    }
     if (opts.favoritesOnly && !opts.favoriteIds.has(session.id)) return false
     return matchesQuery(session, opts.query)
   })

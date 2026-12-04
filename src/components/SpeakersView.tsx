@@ -126,16 +126,12 @@ export function SpeakersView({
                           </button>
                         ) : null}
                         {groupBy === 'company' && skills.length > 0 ? (
-                          <div className="mt-2 ml-[3.75rem] flex flex-wrap gap-1.5 sm:ml-[4.25rem]">
+                          <div className="mt-1.5 ml-[3.75rem] flex flex-wrap gap-1 sm:ml-[4.25rem]">
                             {skills.slice(0, 3).map((skill) => (
-                              <Chip key={skill} variant="tag">
-                                {skill}
-                              </Chip>
+                              <Chip key={skill}>{skill}</Chip>
                             ))}
                             {skills.length > 3 ? (
-                              <Chip variant="tag" disabled>
-                                {`+${skills.length - 3}`}
-                              </Chip>
+                              <Chip disabled>{`+${skills.length - 3}`}</Chip>
                             ) : null}
                           </div>
                         ) : null}

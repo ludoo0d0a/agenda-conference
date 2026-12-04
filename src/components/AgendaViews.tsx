@@ -12,7 +12,7 @@ type Props = {
   isFavorite: (id: string) => boolean
   onToggleFavorite: (id: string) => void
   liveMode?: boolean
-  activeTrack?: string | 'all'
+  activeTracks?: string[]
   onTrackFilter?: (track: string) => void
   onSpeakerSelect?: (speakerId: string) => void
 }
@@ -31,7 +31,7 @@ export function AgendaViews({
   isFavorite,
   onToggleFavorite,
   liveMode = false,
-  activeTrack = 'all',
+  activeTracks = [],
   onTrackFilter,
   onSpeakerSelect,
 }: Props) {
@@ -60,7 +60,7 @@ export function AgendaViews({
         showTime={showTime}
         past={past}
         live={live}
-        activeTrack={activeTrack}
+        activeTracks={activeTracks}
         onTrackFilter={onTrackFilter}
         onSpeakerSelect={onSpeakerSelect}
       />

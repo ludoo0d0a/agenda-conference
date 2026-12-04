@@ -140,16 +140,12 @@ export function CompanyDetailSheet({
                           </span>
                         ) : null}
                         {skills.length > 0 ? (
-                          <span className="mt-2 flex flex-wrap gap-1.5">
+                          <span className="mt-1.5 flex flex-wrap gap-1">
                             {skills.slice(0, 3).map((skill) => (
-                              <Chip key={skill} variant="tag">
-                                {skill}
-                              </Chip>
+                              <Chip key={skill}>{skill}</Chip>
                             ))}
                             {skills.length > 3 ? (
-                              <Chip variant="tag" disabled>
-                                {`+${skills.length - 3}`}
-                              </Chip>
+                              <Chip disabled>{`+${skills.length - 3}`}</Chip>
                             ) : null}
                           </span>
                         ) : null}

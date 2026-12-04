@@ -49,15 +49,18 @@ function AgendaApp() {
   const params = useParams<{ speakerId?: string; companyKey?: string }>()
   const {
     query,
-    day,
-    room,
-    track,
+    days: selectedDays,
+    rooms: selectedRooms,
+    tracks: selectedTracks,
     speakerGroupBy,
     showPastSessions,
     setQuery,
-    setDay,
-    setRoom,
-    setTrack,
+    clearDays,
+    clearRooms,
+    clearTracks,
+    toggleDay,
+    toggleRoom,
+    toggleTrack,
     setSpeakerGroupBy,
     toggleShowPast,
   } = useAgendaSearchParams()
@@ -82,7 +85,15 @@ function AgendaApp() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
-  }, [view, day, room, track, speakerGroupBy, speakerId, companyKey])
+  }, [
+    view,
+    selectedDays.join(','),
+    selectedRooms.join(','),
+    selectedTracks.join(','),
+    speakerGroupBy,
+    speakerId,
+    companyKey,
+  ])
 
   const sessionDays = useMemo(
     () =>
@@ -100,15 +111,15 @@ function AgendaApp() {
   const filterBase = useMemo(
     () => ({
       query,
-      day,
-      room,
-      track,
+      days: selectedDays,
+      rooms: selectedRooms,
+      tracks: selectedTracks,
       favoritesOnly: view === 'favorites',
       favoriteIds,
       hideService: false,
       nowMs,
     }),
-    [query, day, room, track, view, favoriteIds, nowMs],
+    [query, selectedDays, selectedRooms, selectedTracks, view, favoriteIds, nowMs],
   )
 
   const filtered = useMemo(
@@ -127,7 +138,7 @@ function AgendaApp() {
     ).length
   }, [agenda.sessions, filterBase, liveMode, showPastSessions, nowMs])
 
-  const days = useMemo(() => {
+  const dayOptions = useMemo(() => {
     const keys = [...new Set(agenda.sessions.map((session) => session.startsAt.slice(0, 10)))]
       .filter(Boolean)
       .sort()
@@ -175,7 +186,7 @@ function AgendaApp() {
     [agenda, companyKey],
   )
 
-  const rooms = useMemo(
+  const roomOptions = useMemo(
     () =>
       [...new Set(agenda.sessions.map((session) => session.room))]
         .filter(Boolean)
@@ -200,21 +211,24 @@ function AgendaApp() {
   }
 
   return (
-    <div className="min-h-dvh pb-[calc(5rem+env(safe-area-inset-bottom))]">
-      <main className="mx-auto max-w-6xl">
+    <div className="min-h-dvh overflow-x-clip pb-[calc(5rem+env(safe-area-inset-bottom))]">
+      <main className="mx-auto w-full max-w-6xl min-w-0">
         <Filters
           conferenceName={conference.shortName}
           conferenceLogoUrl={conference.logoUrl}
           query={query}
           onQueryChange={setQuery}
-          day={day}
-          days={days}
-          onDayChange={setDay}
-          room={room}
-          rooms={rooms}
-          onRoomChange={setRoom}
-          track={track}
-          onTrackChange={setTrack}
+          selectedDays={selectedDays}
+          days={dayOptions}
+          onClearDays={clearDays}
+          onToggleDay={toggleDay}
+          selectedRooms={selectedRooms}
+          rooms={roomOptions}
+          onClearRooms={clearRooms}
+          onToggleRoom={toggleRoom}
+          selectedTracks={selectedTracks}
+          onClearTracks={clearTracks}
+          onToggleTrack={toggleTrack}
           resultCount={speakersMode ? filteredSpeakers.length : filtered.length}
           speakersMode={speakersMode}
           liveMode={liveMode}
@@ -243,8 +257,8 @@ function AgendaApp() {
               isFavorite={isFavorite}
               onToggleFavorite={toggleFavorite}
               liveMode={liveMode}
-              activeTrack={track}
-              onTrackFilter={(name) => setTrack(track === name ? 'all' : name)}
+              activeTracks={selectedTracks}
+              onTrackFilter={toggleTrack}
               onSpeakerSelect={openSpeaker}
             />
           )}

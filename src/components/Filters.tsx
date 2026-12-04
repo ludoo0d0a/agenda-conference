@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { VIEW_PATHS } from '../lib/routes'
 import { Chip, ChipRow } from './Chip'
 
 type Props = {
@@ -5,14 +7,17 @@ type Props = {
   conferenceLogoUrl?: string
   query: string
   onQueryChange: (value: string) => void
-  day: string | 'all'
+  selectedDays: string[]
   days: Array<{ key: string; label: string }>
-  onDayChange: (value: string | 'all') => void
-  room: string | 'all'
+  onClearDays: () => void
+  onToggleDay: (value: string) => void
+  selectedRooms: string[]
   rooms: string[]
-  onRoomChange: (value: string | 'all') => void
-  track: string | 'all'
-  onTrackChange: (value: string | 'all') => void
+  onClearRooms: () => void
+  onToggleRoom: (value: string) => void
+  selectedTracks: string[]
+  onClearTracks: () => void
+  onToggleTrack: (value: string) => void
   resultCount: number
   speakersMode?: boolean
   liveMode?: boolean
@@ -26,14 +31,17 @@ export function Filters({
   conferenceLogoUrl,
   query,
   onQueryChange,
-  day,
+  selectedDays,
   days,
-  onDayChange,
-  room,
+  onClearDays,
+  onToggleDay,
+  selectedRooms,
   rooms,
-  onRoomChange,
-  track,
-  onTrackChange,
+  onClearRooms,
+  onToggleRoom,
+  selectedTracks,
+  onClearTracks,
+  onToggleTrack,
   resultCount,
   speakersMode = false,
   liveMode = false,
@@ -44,11 +52,15 @@ export function Filters({
   return (
     <>
       <header
-        className="sticky top-0 z-20 border-b border-line/70 bg-paper/95 backdrop-blur-xl"
+        className="sticky top-0 z-20 overflow-x-clip border-b border-line/70 bg-paper/95 backdrop-blur-xl"
         style={{ paddingTop: 'max(0.35rem, env(safe-area-inset-top))' }}
       >
-        <div className="mx-auto max-w-6xl space-y-2 px-3 pb-2.5 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-2.5 pt-1">
+        <div className="mx-auto w-full max-w-6xl min-w-0 space-y-2 px-3 pb-2.5 sm:px-6 lg:px-8">
+          <Link
+            to={VIEW_PATHS.timeline}
+            className="flex min-w-0 items-center gap-2.5 pt-1 rounded-lg outline-none transition active:opacity-80 focus-visible:ring-2 focus-visible:ring-leaf/40"
+            aria-label="Home"
+          >
             {conferenceLogoUrl ? (
               <img
                 src={conferenceLogoUrl}
@@ -62,7 +74,7 @@ export function Filters({
             <h1 className="font-display min-w-0 truncate text-xl leading-tight font-bold text-ink sm:text-2xl">
               {conferenceName}
             </h1>
-          </div>
+          </Link>
 
           <label className="relative block min-w-0">
             <span className="sr-only">{speakersMode ? 'Search speakers' : 'Search sessions'}</span>
@@ -86,10 +98,10 @@ export function Filters({
           </label>
 
           {!speakersMode && (
-            <div className="flex flex-col gap-2 pt-0.5">
+            <div className="flex flex-col gap-1.5 pt-0.5">
               {liveMode && onToggleShowPast && (pastHiddenCount > 0 || showPastSessions) && (
                 <ChipRow>
-                  <Chip active={showPastSessions} onClick={onToggleShowPast}>
+                  <Chip size="xs" active={showPastSessions} onClick={onToggleShowPast}>
                     {showPastSessions
                       ? 'Hide past sessions'
                       : `Show past (${pastHiddenCount})`}
@@ -98,46 +110,59 @@ export function Filters({
               )}
 
               <ChipRow>
-                <Chip active={day === 'all'} onClick={() => onDayChange('all')}>
+                <Chip size="xs" active={selectedDays.length === 0} onClick={onClearDays}>
                   All days
                 </Chip>
                 {days.map((item) => (
                   <Chip
                     key={item.key}
-                    active={day === item.key}
-                    onClick={() => onDayChange(item.key)}
+                    size="xs"
+                    active={selectedDays.includes(item.key)}
+                    onClick={() => onToggleDay(item.key)}
                   >
                     {item.label}
                   </Chip>
                 ))}
               </ChipRow>
 
-              {track !== 'all' && (
+              {selectedTracks.length > 0 && (
                 <ChipRow>
-                  <Chip active onClick={() => onTrackChange('all')}>
-                    {`${track} ×`}
-                  </Chip>
+                  {selectedTracks.map((track) => (
+                    <Chip key={track} size="xs" active onClick={() => onToggleTrack(track)}>
+                      {`${track} ×`}
+                    </Chip>
+                  ))}
+                  {selectedTracks.length > 1 ? (
+                    <Chip size="xs" onClick={onClearTracks}>
+                      Clear tracks
+                    </Chip>
+                  ) : null}
                 </ChipRow>
               )}
 
               <div className="flex items-center gap-2 pb-0.5">
                 <div className="min-w-0 flex-1">
                   <ChipRow>
-                    <Chip active={room === 'all'} onClick={() => onRoomChange('all')}>
+                    <Chip
+                      size="xs"
+                      active={selectedRooms.length === 0}
+                      onClick={onClearRooms}
+                    >
                       All rooms
                     </Chip>
                     {rooms.map((name) => (
                       <Chip
                         key={name}
-                        active={room === name}
-                        onClick={() => onRoomChange(name)}
+                        size="xs"
+                        active={selectedRooms.includes(name)}
+                        onClick={() => onToggleRoom(name)}
                       >
                         {name}
                       </Chip>
                     ))}
                   </ChipRow>
                 </div>
-                <p className="flex min-h-11 shrink-0 items-center rounded-full border border-line bg-white px-3.5 text-sm font-medium text-ink/60">
+                <p className="flex min-h-5 shrink-0 items-center rounded-full border border-line bg-white px-1.5 text-[9px] font-medium leading-none text-ink/60">
                   <span className="font-semibold text-ink">{resultCount}</span>
                 </p>
               </div>

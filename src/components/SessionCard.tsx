@@ -12,7 +12,7 @@ type Props = {
   showTime?: boolean
   past?: boolean
   live?: boolean
-  activeTrack?: string | 'all'
+  activeTracks?: string[]
   onTrackFilter?: (track: string) => void
   onSpeakerSelect?: (speakerId: string) => void
 }
@@ -25,7 +25,7 @@ export function SessionCard({
   showTime = true,
   past = false,
   live = false,
-  activeTrack = 'all',
+  activeTracks = [],
   onTrackFilter,
   onSpeakerSelect,
 }: Props) {
@@ -41,7 +41,7 @@ export function SessionCard({
 
   return (
     <article
-      className={`relative rounded-2xl border p-3.5 shadow-[0_10px_30px_-24px_rgba(11,15,12,0.55)] sm:p-4 ${
+      className={`relative min-w-0 overflow-hidden rounded-2xl border p-3.5 shadow-[0_10px_30px_-24px_rgba(11,15,12,0.55)] sm:p-4 ${
         past
           ? 'border-line/60 bg-white/50 opacity-70'
           : live
@@ -66,18 +66,18 @@ export function SessionCard({
     >
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-ink/55 sm:text-xs">
+          <div className="mb-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] font-medium leading-none text-ink/55">
             {live && (
-              <span className="rounded-md bg-leaf-deep px-2 py-0.5 font-semibold text-white">
+              <span className="rounded-full bg-leaf-deep px-1.5 py-0.5 font-semibold text-white">
                 Now
               </span>
             )}
             {past && (
-              <span className="rounded-md bg-mist px-2 py-0.5 text-ink/45">Ended</span>
+              <span className="rounded-full bg-mist px-1.5 py-0.5 text-ink/45">Ended</span>
             )}
             {showTime && (
               <span
-                className={`rounded-md px-2 py-0.5 tabular-nums ${
+                className={`rounded-full px-1.5 py-0.5 tabular-nums ${
                   past ? 'bg-mist text-ink/45' : 'bg-ink text-leaf'
                 }`}
               >
@@ -88,7 +88,7 @@ export function SessionCard({
             <span aria-hidden="true">·</span>
             <span>{mins}m</span>
             {session.isPlenum && !past && (
-              <span className="rounded-md bg-mist px-2 py-0.5 text-leaf-deep">Keynote</span>
+              <span className="rounded-full bg-mist px-1.5 py-0.5 text-leaf-deep">Keynote</span>
             )}
           </div>
 
@@ -97,7 +97,7 @@ export function SessionCard({
               past ? 'text-ink/45' : 'text-ink'
             }`}
           >
-            <span className="min-w-0 flex-1">{session.title}</span>
+            <span className="min-w-0 flex-1 break-words">{session.title}</span>
             {canExpand ? (
               <svg
                 viewBox="0 0 24 24"
@@ -179,14 +179,14 @@ export function SessionCard({
           )}
 
           {session.tracks.length > 0 && (
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
+            <div className="mt-2 flex flex-wrap gap-1">
               {session.tracks.map((track) => {
-                const selected = activeTrack === track
+                const selected = activeTracks.includes(track)
                 if (onTrackFilter) {
                   return (
                     <Chip
                       key={track}
-                      variant="tag"
+                      size="xs"
                       active={selected}
                       disabled={past && !selected}
                       onClick={() => onTrackFilter(track)}
@@ -199,7 +199,7 @@ export function SessionCard({
                 return (
                   <Chip
                     key={track}
-                    variant="tag"
+                    size="xs"
                     active={selected}
                     disabled={past && !selected}
                   >
@@ -211,7 +211,7 @@ export function SessionCard({
           )}
 
           {canExpand && expanded && (
-            <p className="mt-2.5 text-sm leading-relaxed whitespace-pre-line text-ink/65">
+            <p className="mt-2.5 text-sm leading-relaxed break-words whitespace-pre-line text-ink/65">
               {description}
             </p>
           )}
