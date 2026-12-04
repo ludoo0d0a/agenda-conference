@@ -45,7 +45,7 @@ export function buildDefaultAgenda(): Agenda {
       const { speakerIds: _ignored, ...rest } = session
       return {
         ...rest,
-        description: rest.description.slice(0, 800),
+        description: rest.description,
         speakers: rest.speakers.map((speaker) => ({ ...speaker })),
         tracks: [...rest.tracks],
       }

@@ -1,9 +1,6 @@
+import { NavLink, useLocation } from 'react-router-dom'
+import { VIEW_PATHS, withSearch } from '../lib/routes'
 import type { ViewMode } from '../types'
-
-type Props = {
-  view: ViewMode
-  onViewChange: (view: ViewMode) => void
-}
 
 const items: Array<{ id: ViewMode; label: string; icon: 'time' | 'room' | 'people' | 'star' }> = [
   { id: 'timeline', label: 'Time', icon: 'time' },
@@ -68,7 +65,9 @@ function Icon({ name, active }: { name: 'time' | 'room' | 'people' | 'star'; act
   )
 }
 
-export function BottomNav({ view, onViewChange }: Props) {
+export function BottomNav({ view }: { view: ViewMode }) {
+  const location = useLocation()
+
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-paper/95 backdrop-blur-xl"
@@ -78,18 +77,18 @@ export function BottomNav({ view, onViewChange }: Props) {
       <div className="mx-auto grid max-w-6xl grid-cols-4 gap-1 px-2 pt-2">
         {items.map((item) => {
           const active = view === item.id
+          const to = withSearch(VIEW_PATHS[item.id], location.search)
           return (
-            <button
+            <NavLink
               key={item.id}
-              type="button"
-              onClick={() => onViewChange(item.id)}
+              to={to}
               className={`relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-[11px] font-semibold tracking-wide transition ${
                 active ? 'bg-ink text-leaf' : 'text-ink/55 active:bg-white'
               }`}
             >
               <Icon name={item.icon} active={active} />
               <span>{item.label}</span>
-            </button>
+            </NavLink>
           )
         })}
       </div>

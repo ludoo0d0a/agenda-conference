@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
-import { formatDayShort, formatRange } from '../lib/format'
 import { isLiveSession, isPastSession } from '../lib/liveSchedule'
+import { normalizeCompany } from '../lib/speakers'
 import type { Session, Speaker } from '../types'
-import { FavoriteButton } from './FavoriteButton'
+import { Chip } from './Chip'
+import { SessionCard } from './SessionCard'
 
 type Props = {
   open: boolean
@@ -13,6 +14,8 @@ type Props = {
   nowMs: number
   isFavorite: (id: string) => boolean
   onToggleFavorite: (id: string) => void
+  onCompanySelect?: (company: string) => void
+  onSpeakerSelect?: (speakerId: string) => void
 }
 
 export function SpeakerDetailSheet({
@@ -24,6 +27,8 @@ export function SpeakerDetailSheet({
   nowMs,
   isFavorite,
   onToggleFavorite,
+  onCompanySelect,
+  onSpeakerSelect,
 }: Props) {
   useEffect(() => {
     if (open) {
@@ -47,11 +52,11 @@ export function SpeakerDetailSheet({
 
   if (!open || !speaker) return null
 
-  const subtitle = [speaker.title, speaker.company].filter(Boolean).join(' · ')
+  const companyLabel = speaker.company ? normalizeCompany(speaker.company) : ''
   const bio = speaker.bio?.trim()
 
   return (
-    <div className="fixed inset-0 z-50 flex items-stretch justify-center sm:items-end sm:p-4 md:items-center">
+    <div className="fixed inset-0 z-[60] flex items-stretch justify-center sm:items-end sm:p-4 md:items-center">
       <button
         type="button"
         className="absolute inset-0 bg-ink/50 backdrop-blur-[2px]"
@@ -97,7 +102,27 @@ export function SpeakerDetailSheet({
             <h2 id="speaker-detail-title" className="font-display text-xl font-bold text-ink sm:text-2xl">
               {speaker.name}
             </h2>
-            {subtitle && <p className="mt-1 text-sm text-ink/60">{subtitle}</p>}
+            {(speaker.title || companyLabel) && (
+              <p className="mt-1 text-sm text-ink/60">
+                {speaker.title ? <span>{speaker.title}</span> : null}
+                {speaker.title && companyLabel ? (
+                  <span aria-hidden="true"> · </span>
+                ) : null}
+                {companyLabel ? (
+                  onCompanySelect ? (
+                    <button
+                      type="button"
+                      onClick={() => onCompanySelect(companyLabel)}
+                      className="font-medium text-leaf-deep underline-offset-2 hover:underline"
+                    >
+                      {companyLabel}
+                    </button>
+                  ) : (
+                    <span>{companyLabel}</span>
+                  )
+                ) : null}
+              </p>
+            )}
           </div>
           <button
             type="button"
@@ -109,40 +134,36 @@ export function SpeakerDetailSheet({
         </header>
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
-          {bio && (
-            <p className="text-sm leading-relaxed whitespace-pre-line text-ink/70">{bio}</p>
-          )}
+          {bio ? (
+            <section aria-labelledby="speaker-about-heading">
+              <h3
+                id="speaker-about-heading"
+                className="font-display text-lg font-bold text-ink"
+              >
+                About
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-ink/75">
+                {bio}
+              </p>
+            </section>
+          ) : null}
 
           {(speaker.websiteProfileUrl || (speaker.links && speaker.links.length > 0)) && (
-            <ul className={`flex flex-wrap gap-2 ${bio ? 'mt-4' : ''}`}>
+            <ul className={`flex flex-wrap gap-2 ${bio ? 'mt-5' : ''}`}>
               {speaker.websiteProfileUrl && (
                 <li>
-                  <a
-                    href={speaker.websiteProfileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-9 items-center rounded-full border border-line bg-white px-3.5 text-sm font-medium text-leaf-deep underline-offset-2 hover:underline"
-                  >
-                    droidcon profile
-                  </a>
+                  <Chip href={speaker.websiteProfileUrl}>droidcon profile</Chip>
                 </li>
               )}
               {(speaker.links ?? []).map((link) => (
                 <li key={link.url}>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-9 items-center rounded-full border border-line bg-white px-3.5 text-sm font-medium text-leaf-deep underline-offset-2 hover:underline"
-                  >
-                    {link.title}
-                  </a>
+                  <Chip href={link.url}>{link.title}</Chip>
                 </li>
               ))}
             </ul>
           )}
 
-          <section className={bio || speaker.links?.length ? 'mt-6' : ''}>
+          <section className={bio || speaker.websiteProfileUrl || speaker.links?.length ? 'mt-6' : ''}>
             <h3 className="font-display text-lg font-bold text-ink">
               Sessions
               <span className="ml-2 text-base font-medium text-ink/45">({sessions.length})</span>
@@ -150,54 +171,21 @@ export function SpeakerDetailSheet({
             {sessions.length === 0 ? (
               <p className="mt-2 text-sm text-ink/55">No sessions listed for this speaker.</p>
             ) : (
-              <ul className="mt-3 space-y-2">
+              <ul className="mt-3 space-y-2.5">
                 {sessions.map((session) => {
                   const past = isPastSession(session, nowMs)
                   const live = !past && isLiveSession(session, nowMs)
-                  const day = formatDayShort(session.startsAt, timezone)
-
                   return (
                     <li key={session.id}>
-                      <div
-                        className={`flex gap-2 rounded-2xl border p-3 ${
-                          live
-                            ? 'border-leaf-deep bg-white ring-2 ring-leaf/40'
-                            : past
-                              ? 'border-line/60 bg-white/50 opacity-80'
-                              : 'border-line bg-white'
-                        }`}
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-ink/55">
-                            {live && (
-                              <span className="rounded-md bg-leaf-deep px-1.5 py-0.5 font-semibold text-white">
-                                Now
-                              </span>
-                            )}
-                            {past && (
-                              <span className="rounded-md bg-mist px-1.5 py-0.5 text-ink/45">
-                                Ended
-                              </span>
-                            )}
-                            <span className="tabular-nums">{day}</span>
-                            <span aria-hidden="true">·</span>
-                            <span className="tabular-nums">
-                              {formatRange(session.startsAt, session.endsAt, timezone)}
-                            </span>
-                          </div>
-                          <p className="font-display text-base leading-snug font-bold text-ink">
-                            {session.title}
-                          </p>
-                          <p className="mt-0.5 truncate text-xs text-ink/50">{session.room}</p>
-                        </div>
-                        {!past && (
-                          <FavoriteButton
-                            active={isFavorite(session.id)}
-                            onToggle={() => onToggleFavorite(session.id)}
-                            label={session.title}
-                          />
-                        )}
-                      </div>
+                      <SessionCard
+                        session={session}
+                        timezone={timezone}
+                        favorite={isFavorite(session.id)}
+                        onToggleFavorite={() => onToggleFavorite(session.id)}
+                        past={past}
+                        live={live}
+                        onSpeakerSelect={onSpeakerSelect}
+                      />
                     </li>
                   )
                 })}

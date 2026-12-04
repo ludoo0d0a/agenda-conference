@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { durationMinutes, formatRange } from '../lib/format'
 import type { Session } from '../types'
+import { Chip } from './Chip'
 import { FavoriteButton } from './FavoriteButton'
 
 type Props = {
@@ -30,18 +31,38 @@ export function SessionCard({
 }: Props) {
   const [expanded, setExpanded] = useState(false)
   const mins = durationMinutes(session.startsAt, session.endsAt)
-  const hasDescription = Boolean(session.description) && !past
+  const description = session.description?.trim() || ''
+  const canExpand = description.length > 0
+
+  const toggleExpanded = () => {
+    if (!canExpand) return
+    setExpanded((value) => !value)
+  }
 
   return (
     <article
-      className={`relative overflow-hidden rounded-2xl border p-3.5 shadow-[0_10px_30px_-24px_rgba(11,15,12,0.55)] sm:p-4 ${
+      className={`relative rounded-2xl border p-3.5 shadow-[0_10px_30px_-24px_rgba(11,15,12,0.55)] sm:p-4 ${
         past
           ? 'border-line/60 bg-white/50 opacity-70'
           : live
             ? 'border-leaf-deep bg-white ring-2 ring-leaf/45'
             : 'border-line/80 bg-white/90 active:border-leaf-deep/50'
-      }`}
+      } ${canExpand ? 'cursor-pointer' : ''}`}
       aria-disabled={past || undefined}
+      onClick={canExpand ? toggleExpanded : undefined}
+      onKeyDown={
+        canExpand
+          ? (event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault()
+                toggleExpanded()
+              }
+            }
+          : undefined
+      }
+      role={canExpand ? 'button' : undefined}
+      tabIndex={canExpand ? 0 : undefined}
+      aria-expanded={canExpand ? expanded : undefined}
     >
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
@@ -71,14 +92,13 @@ export function SessionCard({
             )}
           </div>
 
-          {hasDescription ? (
-            <button
-              type="button"
-              className="font-display flex w-full items-start gap-2 text-left text-[1.05rem] leading-snug font-bold text-ink active:text-leaf-deep sm:text-lg"
-              onClick={() => setExpanded((value) => !value)}
-              aria-expanded={expanded}
-            >
-              <span className="min-w-0 flex-1">{session.title}</span>
+          <div
+            className={`font-display flex w-full items-start gap-2 text-left text-[1.05rem] leading-snug font-bold sm:text-lg ${
+              past ? 'text-ink/45' : 'text-ink'
+            }`}
+          >
+            <span className="min-w-0 flex-1">{session.title}</span>
+            {canExpand ? (
               <svg
                 viewBox="0 0 24 24"
                 className={`mt-0.5 size-5 shrink-0 text-ink/35 transition-transform ${expanded ? 'rotate-180' : ''}`}
@@ -93,16 +113,8 @@ export function SessionCard({
                   strokeLinejoin="round"
                 />
               </svg>
-            </button>
-          ) : (
-            <h3
-              className={`font-display text-[1.05rem] leading-snug font-bold sm:text-lg ${
-                past ? 'text-ink/45' : 'text-ink'
-              }`}
-            >
-              {session.title}
-            </h3>
-          )}
+            ) : null}
+          </div>
 
           {session.speakers.length > 0 && (
             <ul className="mt-2.5 space-y-1.5">
@@ -170,40 +182,34 @@ export function SessionCard({
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               {session.tracks.map((track) => {
                 const selected = activeTrack === track
-                const chipClass = selected
-                  ? 'bg-ink text-leaf border-ink'
-                  : past
-                    ? 'border-line/60 bg-mist/80 text-ink/40'
-                    : 'border-line bg-paper text-ink/65 active:border-leaf-deep/50'
-
                 if (onTrackFilter) {
                   return (
-                    <button
+                    <Chip
                       key={track}
-                      type="button"
-                      onClick={(event) => {
-                        event.stopPropagation()
-                        onTrackFilter(track)
-                      }}
-                      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${chipClass}`}
-                      aria-pressed={selected}
+                      size="sm"
+                      active={selected}
+                      disabled={past && !selected}
+                      onClick={() => onTrackFilter(track)}
+                      className="relative z-[1]"
                     >
                       {track}
-                    </button>
+                    </Chip>
                   )
                 }
 
                 return (
-                  <span key={track} className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${chipClass}`}>
+                  <Chip key={track} size="sm" active={selected} disabled={past && !selected}>
                     {track}
-                  </span>
+                  </Chip>
                 )
               })}
             </div>
           )}
 
-          {hasDescription && expanded && (
-            <p className="mt-2.5 text-sm leading-relaxed text-ink/65">{session.description}</p>
+          {canExpand && expanded && (
+            <p className="mt-2.5 text-sm leading-relaxed whitespace-pre-line text-ink/65">
+              {description}
+            </p>
           )}
         </div>
 

@@ -4,6 +4,7 @@ import {
   applySpeakerUpdate,
   collectSpeakers,
   createSpeakerId,
+  enrichAgendaSpeakers,
   removeSpeaker,
 } from '../lib/speakers'
 import type { Agenda, Conference, Speaker } from '../types'
@@ -34,25 +35,44 @@ function sameAgenda(a: Agenda, b: Agenda): boolean {
   return JSON.stringify(a) === JSON.stringify(b)
 }
 
+function hasAnySpeakerBio(agenda: Agenda): boolean {
+  return collectSpeakers(agenda).some((speaker) => Boolean(speaker.bio?.trim()))
+}
+
+/** Prefer the bundled agenda when localStorage is an old stripped copy without bios. */
+function loadInitialAgenda(defaults: Agenda): Agenda {
+  if (typeof window === 'undefined') return defaults
+  const stored = readStored(defaults.conference.id)
+  if (!stored) return defaults
+
+  // Older saves only kept id/name/company/title/photo — drop them for the fresh bundle.
+  if (hasAnySpeakerBio(defaults) && !hasAnySpeakerBio(stored)) {
+    localStorage.removeItem(storageKeyFor(defaults.conference.id))
+    return defaults
+  }
+
+  return enrichAgendaSpeakers(stored, defaults)
+}
+
 export function useAgendaStore() {
   const defaults = useMemo(() => buildDefaultAgenda(), [])
-  const [agenda, setAgenda] = useState<Agenda>(() => {
-    if (typeof window === 'undefined') return defaults
-    return readStored(defaults.conference.id) ?? defaults
-  })
+  const [agenda, setAgenda] = useState<Agenda>(() => loadInitialAgenda(defaults))
 
-  const dirty = useMemo(() => !sameAgenda(agenda, defaults), [agenda, defaults])
+  // Keep profile fields filled from the bundle even if in-memory state is stale.
+  const resolved = useMemo(() => enrichAgendaSpeakers(agenda, defaults), [agenda, defaults])
+
+  const dirty = useMemo(() => !sameAgenda(resolved, defaults), [resolved, defaults])
 
   useEffect(() => {
-    const key = storageKeyFor(agenda.conference.id)
-    if (sameAgenda(agenda, defaults)) {
+    const key = storageKeyFor(resolved.conference.id)
+    if (sameAgenda(resolved, defaults)) {
       localStorage.removeItem(key)
       return
     }
-    localStorage.setItem(key, JSON.stringify(agenda))
-  }, [agenda, defaults])
+    localStorage.setItem(key, JSON.stringify(resolved))
+  }, [resolved, defaults])
 
-  const speakers = useMemo(() => collectSpeakers(agenda), [agenda])
+  const speakers = useMemo(() => collectSpeakers(resolved), [resolved])
 
   const updateConference = useCallback((patch: Partial<Conference>) => {
     setAgenda((prev) => ({
@@ -73,6 +93,7 @@ export function useAgendaStore() {
       company: partial?.company ?? '',
       title: partial?.title ?? '',
       photo: partial?.photo ?? null,
+      bio: partial?.bio,
     }
     setAgenda((prev) => ({
       ...prev,
@@ -95,7 +116,7 @@ export function useAgendaStore() {
     setAgenda(buildDefaultAgenda())
   }, [agenda.conference.id, defaults.conference.id])
 
-  const exportJson = useCallback(() => JSON.stringify(agenda, null, 2), [agenda])
+  const exportJson = useCallback(() => JSON.stringify(resolved, null, 2), [resolved])
 
   const importJson = useCallback(
     (raw: string) => {
@@ -109,13 +130,13 @@ export function useAgendaStore() {
       if (!parsed.conference.id) {
         parsed.conference.id = defaults.conference.id
       }
-      setAgenda(parsed)
+      setAgenda(enrichAgendaSpeakers(parsed, defaults))
     },
-    [defaults.conference.id, defaults.conference.tagline],
+    [defaults],
   )
 
   return {
-    agenda,
+    agenda: resolved,
     speakers,
     dirty,
     updateConference,

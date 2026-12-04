@@ -114,9 +114,9 @@ export function AgendaViews({
             )}
 
             <div className="mb-2 flex items-center gap-2 md:hidden">
-              <p className="rounded-full bg-mist px-3 py-1 font-display text-sm font-bold text-leaf-deep tabular-nums">
+              <span className="inline-flex min-h-8 shrink-0 items-center rounded-full border border-ink bg-ink px-3.5 text-sm font-medium text-leaf tabular-nums">
                 {formatTime(group.start, timezone)}
-              </p>
+              </span>
               <div className="h-px flex-1 bg-line" />
             </div>
 

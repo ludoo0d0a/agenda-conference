@@ -1,3 +1,5 @@
+import { Chip, ChipRow } from './Chip'
+
 type Props = {
   conferenceName: string
   conferenceLogoUrl?: string
@@ -86,22 +88,16 @@ export function Filters({
           {!speakersMode && (
             <div className="flex flex-col gap-2 pt-0.5">
               {liveMode && onToggleShowPast && (pastHiddenCount > 0 || showPastSessions) && (
-                <button
-                  type="button"
-                  onClick={onToggleShowPast}
-                  className={`min-h-11 rounded-2xl border px-3.5 text-left text-sm font-medium transition ${
-                    showPastSessions
-                      ? 'border-leaf-deep bg-mist text-leaf-deep'
-                      : 'border-line bg-white text-ink/70 active:bg-mist'
-                  }`}
-                >
-                  {showPastSessions
-                    ? 'Hide past sessions'
-                    : `Show past sessions (${pastHiddenCount})`}
-                </button>
+                <ChipRow>
+                  <Chip active={showPastSessions} onClick={onToggleShowPast}>
+                    {showPastSessions
+                      ? 'Hide past sessions'
+                      : `Show past (${pastHiddenCount})`}
+                  </Chip>
+                </ChipRow>
               )}
 
-              <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <ChipRow>
                 <Chip active={day === 'all'} onClick={() => onDayChange('all')}>
                   All days
                 </Chip>
@@ -114,43 +110,34 @@ export function Filters({
                     {item.label}
                   </Chip>
                 ))}
-              </div>
+              </ChipRow>
 
               {track !== 'all' && (
-                <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <ChipRow>
                   <Chip active onClick={() => onTrackChange('all')}>
                     {`${track} ×`}
                   </Chip>
-                </div>
+                </ChipRow>
               )}
 
               <div className="flex items-center gap-2 pb-0.5">
-                <label className="relative min-w-0 flex-1">
-                  <span className="sr-only">Filter by room</span>
-                  <select
-                    value={room}
-                    onChange={(event) => onRoomChange(event.target.value as string | 'all')}
-                    className="min-h-11 w-full appearance-none rounded-2xl border border-line bg-white px-3.5 pr-10 text-base outline-none focus:border-leaf-deep"
-                  >
-                    <option value="all">All rooms</option>
+                <div className="min-w-0 flex-1">
+                  <ChipRow>
+                    <Chip active={room === 'all'} onClick={() => onRoomChange('all')}>
+                      All rooms
+                    </Chip>
                     {rooms.map((name) => (
-                      <option key={name} value={name}>
+                      <Chip
+                        key={name}
+                        active={room === name}
+                        onClick={() => onRoomChange(name)}
+                      >
                         {name}
-                      </option>
+                      </Chip>
                     ))}
-                  </select>
-                  <span className="pointer-events-none absolute inset-y-0 right-3 grid place-items-center text-ink/40">
-                    <svg viewBox="0 0 24 24" className="size-4" fill="none" aria-hidden="true">
-                      <path
-                        d="m6 9 6 6 6-6"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                </label>
-                <p className="flex min-h-11 shrink-0 items-center rounded-2xl border border-line bg-white px-3 text-sm text-ink/60">
+                  </ChipRow>
+                </div>
+                <p className="flex min-h-11 shrink-0 items-center rounded-full border border-line bg-white px-3.5 text-sm font-medium text-ink/60">
                   <span className="font-semibold text-ink">{resultCount}</span>
                 </p>
               </div>
@@ -159,29 +146,5 @@ export function Filters({
         </div>
       </header>
     </>
-  )
-}
-
-function Chip({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean
-  onClick: () => void
-  children: string
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`min-h-11 shrink-0 rounded-full px-3.5 text-sm font-medium whitespace-nowrap transition ${
-        active
-          ? 'bg-ink text-leaf'
-          : 'border border-line bg-white text-ink/70 active:bg-mist'
-      }`}
-    >
-      {children}
-    </button>
   )
 }

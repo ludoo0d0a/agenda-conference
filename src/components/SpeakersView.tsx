@@ -1,4 +1,5 @@
 import type { Speaker, SpeakerGroupBy } from '../types'
+import { Chip, ChipRow } from './Chip'
 
 type Props = {
   groups: Array<{ key: string; label: string; speakers: Speaker[] }>
@@ -6,6 +7,7 @@ type Props = {
   onGroupByChange: (value: SpeakerGroupBy) => void
   speakerCount: number
   onSpeakerSelect: (speakerId: string) => void
+  onCompanySelect?: (company: string) => void
   skillsById: Map<string, string[]>
 }
 
@@ -24,19 +26,20 @@ export function SpeakersView({
   onGroupByChange,
   speakerCount,
   onSpeakerSelect,
+  onCompanySelect,
   skillsById,
 }: Props) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <GroupChip active={groupBy === 'company'} onClick={() => onGroupByChange('company')}>
+        <ChipRow>
+          <Chip active={groupBy === 'company'} onClick={() => onGroupByChange('company')}>
             Company
-          </GroupChip>
-          <GroupChip active={groupBy === 'skills'} onClick={() => onGroupByChange('skills')}>
+          </Chip>
+          <Chip active={groupBy === 'skills'} onClick={() => onGroupByChange('skills')}>
             Skills
-          </GroupChip>
-        </div>
+          </Chip>
+        </ChipRow>
         <p className="text-sm text-ink/55">
           <span className="font-semibold text-ink">{speakerCount}</span> speakers
         </p>
@@ -60,68 +63,83 @@ export function SpeakersView({
                   <p className="text-[11px] font-semibold tracking-[0.16em] text-leaf-deep uppercase">
                     {groupBy === 'company' ? 'Company' : 'Skill'}
                   </p>
-                  <h2 className="font-display truncate text-xl font-bold text-ink sm:text-2xl">
-                    {group.label}
-                  </h2>
+                  {groupBy === 'company' && onCompanySelect ? (
+                    <button
+                      type="button"
+                      onClick={() => onCompanySelect(group.label)}
+                      className="font-display truncate text-left text-xl font-bold text-ink underline-offset-2 hover:text-leaf-deep hover:underline sm:text-2xl"
+                    >
+                      {group.label}
+                    </button>
+                  ) : (
+                    <h2 className="font-display truncate text-xl font-bold text-ink sm:text-2xl">
+                      {group.label}
+                    </h2>
+                  )}
                 </div>
                 <p className="shrink-0 text-sm text-ink/50">{group.speakers.length}</p>
               </header>
 
               <ul className="grid gap-2.5 sm:grid-cols-2">
                 {group.speakers.map((speaker) => {
-                  const subtitle = [speaker.title, groupBy === 'skills' ? speaker.company : null]
-                    .filter(Boolean)
-                    .join(' · ')
                   const skills = skillsById.get(speaker.id) ?? []
 
                   return (
                     <li key={`${group.key}-${speaker.id}`}>
-                      <button
-                        type="button"
-                        onClick={() => onSpeakerSelect(speaker.id)}
-                        className="flex w-full items-start gap-3 rounded-2xl border border-line/80 bg-white/90 p-3 text-left shadow-[0_10px_30px_-24px_rgba(11,15,12,0.55)] transition active:border-leaf-deep/50 sm:p-3.5"
-                      >
-                        {speaker.photo ? (
-                          <img
-                            src={speaker.photo}
-                            alt=""
-                            className="size-12 shrink-0 rounded-xl object-cover ring-2 ring-mist sm:size-14"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        ) : (
-                          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist font-display text-sm font-bold text-leaf-deep sm:size-14 sm:text-base">
-                            {initials(speaker.name)}
-                          </span>
-                        )}
-                        <span className="min-w-0 flex-1">
-                          <span className="font-display block text-base leading-snug font-bold text-ink sm:text-lg">
-                            {speaker.name}
-                          </span>
-                          {subtitle ? (
-                            <span className="mt-0.5 block truncate text-sm text-ink/55">
-                              {subtitle}
+                      <div className="rounded-2xl border border-line/80 bg-white/90 p-3 shadow-[0_10px_30px_-24px_rgba(11,15,12,0.55)] sm:p-3.5">
+                        <button
+                          type="button"
+                          onClick={() => onSpeakerSelect(speaker.id)}
+                          className="flex w-full items-start gap-3 text-left transition active:opacity-80"
+                        >
+                          {speaker.photo ? (
+                            <img
+                              src={speaker.photo}
+                              alt=""
+                              className="size-12 shrink-0 rounded-xl object-cover ring-2 ring-mist sm:size-14"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : (
+                            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mist font-display text-sm font-bold text-leaf-deep sm:size-14 sm:text-base">
+                              {initials(speaker.name)}
                             </span>
-                          ) : null}
-                          {groupBy === 'company' && skills.length > 0 ? (
-                            <span className="mt-2 flex flex-wrap gap-1.5">
-                              {skills.slice(0, 3).map((skill) => (
-                                <span
-                                  key={skill}
-                                  className="rounded-md bg-mist px-1.5 py-0.5 text-[11px] font-medium text-leaf-deep"
-                                >
-                                  {skill}
-                                </span>
-                              ))}
-                              {skills.length > 3 ? (
-                                <span className="rounded-md px-1.5 py-0.5 text-[11px] text-ink/40">
-                                  +{skills.length - 3}
-                                </span>
-                              ) : null}
+                          )}
+                          <span className="min-w-0 flex-1">
+                            <span className="font-display block text-base leading-snug font-bold text-ink sm:text-lg">
+                              {speaker.name}
                             </span>
-                          ) : null}
-                        </span>
-                      </button>
+                            {speaker.title ? (
+                              <span className="mt-0.5 block truncate text-sm text-ink/55">
+                                {speaker.title}
+                              </span>
+                            ) : null}
+                          </span>
+                        </button>
+                        {groupBy === 'skills' && speaker.company && onCompanySelect ? (
+                          <button
+                            type="button"
+                            onClick={() => onCompanySelect(speaker.company)}
+                            className="mt-2 ml-[3.75rem] text-sm font-medium text-leaf-deep underline-offset-2 hover:underline sm:ml-[4.25rem]"
+                          >
+                            {speaker.company}
+                          </button>
+                        ) : null}
+                        {groupBy === 'company' && skills.length > 0 ? (
+                          <div className="mt-2 ml-[3.75rem] flex flex-wrap gap-1.5 sm:ml-[4.25rem]">
+                            {skills.slice(0, 3).map((skill) => (
+                              <Chip key={skill} size="sm">
+                                {skill}
+                              </Chip>
+                            ))}
+                            {skills.length > 3 ? (
+                              <Chip size="sm" disabled>
+                                {`+${skills.length - 3}`}
+                              </Chip>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </div>
                     </li>
                   )
                 })}
@@ -131,29 +149,5 @@ export function SpeakersView({
         </div>
       )}
     </div>
-  )
-}
-
-function GroupChip({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean
-  onClick: () => void
-  children: string
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`min-h-11 shrink-0 rounded-full px-3.5 text-sm font-medium whitespace-nowrap transition ${
-        active
-          ? 'bg-ink text-leaf'
-          : 'border border-line bg-white text-ink/70 active:bg-mist'
-      }`}
-    >
-      {children}
-    </button>
   )
 }

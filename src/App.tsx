@@ -1,14 +1,33 @@
 import { useEffect, useMemo, useState } from 'react'
+import {
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+  useParams,
+} from 'react-router-dom'
 import { AgendaViews } from './components/AgendaViews'
 import { BottomNav } from './components/BottomNav'
+import { CompanyDetailSheet } from './components/CompanyDetailSheet'
 import { Filters } from './components/Filters'
 import { SpeakerDetailSheet } from './components/SpeakerDetailSheet'
 import { SpeakersView } from './components/SpeakersView'
+import { useAgendaSearchParams } from './hooks/useAgendaSearchParams'
 import { useAgendaStore } from './hooks/useAgendaStore'
 import { useFavorites } from './hooks/useFavorites'
 import { filterSessions } from './lib/filter'
 import { formatDayShort } from './lib/format'
 import { isConferenceDay, isPastSession } from './lib/liveSchedule'
+import {
+  companyPath,
+  parseCompanyParam,
+  parseSpeakerParam,
+  speakerPath,
+  viewFromPathname,
+  VIEW_PATHS,
+  withSearch,
+} from './lib/routes'
 import {
   collectSpeakers,
   groupSpeakers,
@@ -16,28 +35,41 @@ import {
   sessionsForSpeaker,
   skillsForSpeaker,
   speakerById,
+  speakersForCompany,
 } from './lib/speakers'
-import type { SpeakerGroupBy, ViewMode } from './types'
+import type { ViewMode } from './types'
 
 const LIVE_TICK_MS = 60_000
 
-export default function App() {
+function AgendaApp() {
   const { agenda } = useAgendaStore()
   const { favoriteIds, isFavorite, toggleFavorite } = useFavorites(agenda.conference.id)
+  const navigate = useNavigate()
+  const location = useLocation()
+  const params = useParams<{ speakerId?: string; companyKey?: string }>()
+  const {
+    query,
+    day,
+    room,
+    track,
+    speakerGroupBy,
+    showPastSessions,
+    setQuery,
+    setDay,
+    setRoom,
+    setTrack,
+    setSpeakerGroupBy,
+    toggleShowPast,
+  } = useAgendaSearchParams()
 
-  const [query, setQuery] = useState('')
-  const [day, setDay] = useState<string | 'all'>('all')
-  const [room, setRoom] = useState<string | 'all'>('all')
-  const [track, setTrack] = useState<string | 'all'>('all')
-  const [view, setView] = useState<ViewMode>('timeline')
-  const [speakerGroupBy, setSpeakerGroupBy] = useState<SpeakerGroupBy>('company')
-  const [speakerId, setSpeakerId] = useState<string | null>(null)
   const [nowMs, setNowMs] = useState(() => Date.now())
-  const [showPastSessions, setShowPastSessions] = useState(false)
 
   const { conference } = agenda
   const timezone = conference.timezone || 'UTC'
+  const view: ViewMode = viewFromPathname(location.pathname)
   const speakersMode = view === 'speakers'
+  const speakerId = parseSpeakerParam(params.speakerId)
+  const companyKey = parseCompanyParam(params.companyKey)
 
   useEffect(() => {
     document.title = `${conference.shortName} Agenda`
@@ -50,7 +82,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
-  }, [view, day, room, track, speakerGroupBy])
+  }, [view, day, room, track, speakerGroupBy, speakerId, companyKey])
 
   const sessionDays = useMemo(
     () =>
@@ -138,6 +170,11 @@ export default function App() {
     [agenda, speakerId],
   )
 
+  const companySpeakers = useMemo(
+    () => (companyKey ? speakersForCompany(agenda, companyKey) : []),
+    [agenda, companyKey],
+  )
+
   const rooms = useMemo(
     () =>
       [...new Set(agenda.sessions.map((session) => session.room))]
@@ -145,6 +182,22 @@ export default function App() {
         .sort((a, b) => a.localeCompare(b)),
     [agenda.sessions],
   )
+
+  const openSpeaker = (id: string) => {
+    navigate(withSearch(speakerPath(id), location.search))
+  }
+
+  const openCompany = (company: string) => {
+    navigate(withSearch(companyPath(company), location.search))
+  }
+
+  const closeSpeaker = () => {
+    navigate(withSearch(VIEW_PATHS.speakers, location.search), { replace: true })
+  }
+
+  const closeCompany = () => {
+    navigate(withSearch(VIEW_PATHS.speakers, location.search), { replace: true })
+  }
 
   return (
     <div className="min-h-dvh pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
@@ -167,7 +220,7 @@ export default function App() {
           liveMode={liveMode}
           showPastSessions={showPastSessions}
           pastHiddenCount={pastHiddenCount}
-          onToggleShowPast={() => setShowPastSessions((value) => !value)}
+          onToggleShowPast={toggleShowPast}
         />
 
         <div className="px-3 pt-3 pb-6 sm:px-6 sm:pt-4 lg:px-8">
@@ -177,7 +230,8 @@ export default function App() {
               groupBy={speakerGroupBy}
               onGroupByChange={setSpeakerGroupBy}
               speakerCount={filteredSpeakers.length}
-              onSpeakerSelect={setSpeakerId}
+              onSpeakerSelect={openSpeaker}
+              onCompanySelect={openCompany}
               skillsById={skillsById}
             />
           ) : (
@@ -190,8 +244,8 @@ export default function App() {
               onToggleFavorite={toggleFavorite}
               liveMode={liveMode}
               activeTrack={track}
-              onTrackFilter={(name) => setTrack((current) => (current === name ? 'all' : name))}
-              onSpeakerSelect={setSpeakerId}
+              onTrackFilter={(name) => setTrack(track === name ? 'all' : name)}
+              onSpeakerSelect={openSpeaker}
             />
           )}
         </div>
@@ -202,18 +256,44 @@ export default function App() {
         Times in {timezone} · Favorites on this device
       </footer>
 
-      <BottomNav view={view} onViewChange={setView} />
+      <BottomNav view={view} />
+
+      <CompanyDetailSheet
+        open={companyKey !== null}
+        onClose={closeCompany}
+        company={companyKey}
+        speakers={companySpeakers}
+        onSpeakerSelect={openSpeaker}
+        skillsById={skillsById}
+      />
 
       <SpeakerDetailSheet
         open={speakerId !== null && Boolean(selectedSpeaker)}
-        onClose={() => setSpeakerId(null)}
+        onClose={closeSpeaker}
         speaker={selectedSpeaker ?? null}
         sessions={speakerSessions}
         timezone={timezone}
         nowMs={nowMs}
         isFavorite={isFavorite}
         onToggleFavorite={toggleFavorite}
+        onCompanySelect={openCompany}
+        onSpeakerSelect={openSpeaker}
       />
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate to="/timeline" replace />} />
+      <Route path="/timeline" element={<AgendaApp />} />
+      <Route path="/rooms" element={<AgendaApp />} />
+      <Route path="/speakers" element={<AgendaApp />} />
+      <Route path="/speakers/:speakerId" element={<AgendaApp />} />
+      <Route path="/companies/:companyKey" element={<AgendaApp />} />
+      <Route path="/favorites" element={<AgendaApp />} />
+      <Route path="*" element={<Navigate to="/timeline" replace />} />
+    </Routes>
   )
 }

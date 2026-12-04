@@ -15,7 +15,7 @@ const NON_SKILL_TRACKS = new Set(
   ].map((value) => value.toLowerCase()),
 )
 
-function mergeSpeaker(existing: Speaker | undefined, next: Speaker): Speaker {
+export function mergeSpeaker(existing: Speaker | undefined, next: Speaker): Speaker {
   if (!existing) return { ...next }
   return {
     ...existing,
@@ -24,6 +24,7 @@ function mergeSpeaker(existing: Speaker | undefined, next: Speaker): Speaker {
     links: next.links?.length ? next.links : existing.links,
     websiteProfileUrl: next.websiteProfileUrl || existing.websiteProfileUrl,
     websiteSlug: next.websiteSlug || existing.websiteSlug,
+    websiteSessions: next.websiteSessions?.length ? next.websiteSessions : existing.websiteSessions,
     tagLine: next.tagLine || existing.tagLine,
     isTopSpeaker: next.isTopSpeaker ?? existing.isTopSpeaker,
     company: next.company || existing.company,
@@ -45,10 +46,51 @@ export function collectSpeakers(agenda: Agenda): Speaker[] {
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name))
 }
 
+/** Fill missing profile fields (bio, website URL, …) from a fresher default agenda. */
+export function enrichAgendaSpeakers(agenda: Agenda, defaults: Agenda): Agenda {
+  const defaultsById = new Map(
+    collectSpeakers(defaults).map((speaker) => [speaker.id, speaker] as const),
+  )
+  const defaultSessionsById = new Map(
+    defaults.sessions.map((session) => [session.id, session] as const),
+  )
+
+  const enrich = (speaker: Speaker) => {
+    const base = defaultsById.get(speaker.id)
+    return base ? mergeSpeaker(base, speaker) : speaker
+  }
+
+  return {
+    ...agenda,
+    speakers: (agenda.speakers || []).map(enrich),
+    sessions: agenda.sessions.map((session) => {
+      const bundled = defaultSessionsById.get(session.id)
+      const description =
+        bundled?.description &&
+        bundled.description.trim().length > (session.description?.trim().length ?? 0)
+          ? bundled.description
+          : session.description
+
+      return {
+        ...session,
+        description,
+        speakers: session.speakers.map(enrich),
+      }
+    }),
+  }
+}
+
 export function normalizeCompany(company: string | undefined): string {
   const value = company?.trim() || ''
   if (!value || value === '-' || value === '—' || value === '–') return 'Independent'
   return value
+}
+
+export function speakersForCompany(agenda: Agenda, company: string): Speaker[] {
+  const key = normalizeCompany(company)
+  return collectSpeakers(agenda).filter(
+    (speaker) => normalizeCompany(speaker.company) === key,
+  )
 }
 
 export function skillsForSpeaker(agenda: Agenda, speakerId: string): string[] {
