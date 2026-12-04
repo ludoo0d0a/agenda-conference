@@ -13,6 +13,7 @@ type Props = {
   live?: boolean
   activeTrack?: string | 'all'
   onTrackFilter?: (track: string) => void
+  onSpeakerSelect?: (speakerId: string) => void
 }
 
 export function SessionCard({
@@ -25,6 +26,7 @@ export function SessionCard({
   live = false,
   activeTrack = 'all',
   onTrackFilter,
+  onSpeakerSelect,
 }: Props) {
   const [expanded, setExpanded] = useState(false)
   const mins = durationMinutes(session.startsAt, session.endsAt)
@@ -90,37 +92,63 @@ export function SessionCard({
 
           {session.speakers.length > 0 && (
             <ul className="mt-2.5 space-y-1.5">
-              {session.speakers.map((speaker) => (
-                <li key={speaker.id} className="flex items-center gap-2.5">
-                  {speaker.photo ? (
-                    <img
-                      src={speaker.photo}
-                      alt=""
-                      className={`size-9 rounded-full object-cover ring-2 ring-mist sm:size-8 ${past ? 'grayscale' : ''}`}
-                      style={{ opacity: past ? 0.65 : 1 }}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <span className="grid size-9 place-items-center rounded-full bg-mist text-xs font-semibold text-leaf-deep sm:size-8">
-                      {speaker.name
-                        .split(' ')
-                        .map((part) => part[0])
-                        .slice(0, 2)
-                        .join('')}
-                    </span>
-                  )}
-                  <div className="min-w-0">
-                    <p
-                      className={`truncate text-sm font-semibold ${past ? 'text-ink/45' : 'text-ink'}`}
-                    >
-                      {speaker.name}
-                    </p>
-                    <p className="truncate text-xs text-ink/45">
-                      {[speaker.title, speaker.company].filter(Boolean).join(' · ')}
-                    </p>
-                  </div>
-                </li>
-              ))}
+              {session.speakers.map((speaker) => {
+                const meta = [speaker.title, speaker.company].filter(Boolean).join(' · ')
+                const inner = (
+                  <>
+                    {speaker.photo ? (
+                      <img
+                        src={speaker.photo}
+                        alt=""
+                        className={`size-9 rounded-full object-cover ring-2 ring-mist sm:size-8 ${past ? 'grayscale' : ''}`}
+                        style={{ opacity: past ? 0.65 : 1 }}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className="grid size-9 place-items-center rounded-full bg-mist text-xs font-semibold text-leaf-deep sm:size-8">
+                        {speaker.name
+                          .split(' ')
+                          .map((part) => part[0])
+                          .slice(0, 2)
+                          .join('')}
+                      </span>
+                    )}
+                    <div className="min-w-0 text-left">
+                      <p
+                        className={`truncate text-sm font-semibold ${past ? 'text-ink/45' : 'text-ink'}`}
+                      >
+                        {speaker.name}
+                      </p>
+                      {meta && <p className="truncate text-xs text-ink/45">{meta}</p>}
+                    </div>
+                  </>
+                )
+
+                if (onSpeakerSelect) {
+                  return (
+                    <li key={speaker.id}>
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          onSpeakerSelect(speaker.id)
+                        }}
+                        className={`flex w-full items-center gap-2.5 rounded-xl py-0.5 text-left transition ${
+                          past ? '' : 'active:bg-mist/80'
+                        }`}
+                      >
+                        {inner}
+                      </button>
+                    </li>
+                  )
+                }
+
+                return (
+                  <li key={speaker.id} className="flex items-center gap-2.5">
+                    {inner}
+                  </li>
+                )
+              })}
             </ul>
           )}
 

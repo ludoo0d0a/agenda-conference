@@ -1,16 +1,40 @@
-import type { Agenda, Speaker } from '../types'
+import type { Agenda, Session, Speaker } from '../types'
+
+function mergeSpeaker(existing: Speaker | undefined, next: Speaker): Speaker {
+  if (!existing) return { ...next }
+  return {
+    ...existing,
+    ...next,
+    bio: next.bio?.trim() || existing.bio,
+    links: next.links?.length ? next.links : existing.links,
+    company: next.company || existing.company,
+    title: next.title || existing.title,
+    photo: next.photo ?? existing.photo,
+  }
+}
 
 export function collectSpeakers(agenda: Agenda): Speaker[] {
   const map = new Map<string, Speaker>()
   for (const speaker of agenda.speakers || []) {
-    map.set(speaker.id, { ...speaker })
+    map.set(speaker.id, mergeSpeaker(undefined, speaker))
   }
   for (const session of agenda.sessions) {
     for (const speaker of session.speakers) {
-      map.set(speaker.id, { ...speaker })
+      map.set(speaker.id, mergeSpeaker(map.get(speaker.id), speaker))
     }
   }
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name))
+}
+
+export function speakerById(agenda: Agenda, speakerId: string): Speaker | undefined {
+  return collectSpeakers(agenda).find((speaker) => speaker.id === speakerId)
+}
+
+export function sessionsForSpeaker(agenda: Agenda, speakerId: string): Session[] {
+  return agenda.sessions
+    .filter((session) => session.speakers.some((speaker) => speaker.id === speakerId))
+    .slice()
+    .sort((a, b) => a.startsAt.localeCompare(b.startsAt) || a.title.localeCompare(b.title))
 }
 
 export function applySpeakerUpdate(agenda: Agenda, speaker: Speaker): Agenda {

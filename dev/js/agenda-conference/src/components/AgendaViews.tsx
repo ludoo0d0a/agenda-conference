@@ -14,6 +14,7 @@ type Props = {
   liveMode?: boolean
   activeTrack?: string | 'all'
   onTrackFilter?: (track: string) => void
+  onSpeakerSelect?: (speakerId: string) => void
 }
 
 function sessionFlags(session: Session, nowMs: number) {
@@ -32,6 +33,7 @@ export function AgendaViews({
   liveMode = false,
   activeTrack = 'all',
   onTrackFilter,
+  onSpeakerSelect,
 }: Props) {
   if (sessions.length === 0) {
     return (
@@ -60,6 +62,7 @@ export function AgendaViews({
         live={live}
         activeTrack={activeTrack}
         onTrackFilter={onTrackFilter}
+        onSpeakerSelect={onSpeakerSelect}
       />
     )
   }

@@ -3,9 +3,11 @@ import { AgendaViews } from './components/AgendaViews'
 import { BottomNav } from './components/BottomNav'
 import { ConfigPanel } from './components/ConfigPanel'
 import { Filters } from './components/Filters'
+import { SpeakerDetailSheet } from './components/SpeakerDetailSheet'
 import { useAgendaStore } from './hooks/useAgendaStore'
 import { useFavorites } from './hooks/useFavorites'
 import { filterSessions } from './lib/filter'
+import { sessionsForSpeaker, speakerById } from './lib/speakers'
 import { formatDayShort } from './lib/format'
 import { isConferenceDay, isPastSession } from './lib/liveSchedule'
 import type { ViewMode } from './types'
@@ -33,6 +35,7 @@ export default function App() {
   const [track, setTrack] = useState<string | 'all'>('all')
   const [view, setView] = useState<ViewMode>('timeline')
   const [configOpen, setConfigOpen] = useState(false)
+  const [speakerId, setSpeakerId] = useState<string | null>(null)
   const [nowMs, setNowMs] = useState(() => Date.now())
   const [showPastSessions, setShowPastSessions] = useState(false)
 
@@ -105,6 +108,16 @@ export default function App() {
     }))
   }, [agenda.sessions, timezone])
 
+  const selectedSpeaker = useMemo(
+    () => (speakerId ? speakerById(agenda, speakerId) : undefined),
+    [agenda, speakerId],
+  )
+
+  const speakerSessions = useMemo(
+    () => (speakerId ? sessionsForSpeaker(agenda, speakerId) : []),
+    [agenda, speakerId],
+  )
+
   const rooms = useMemo(
     () =>
       [...new Set(agenda.sessions.map((session) => session.room))]
@@ -147,6 +160,7 @@ export default function App() {
             liveMode={liveMode}
             activeTrack={track}
             onTrackFilter={(name) => setTrack((current) => (current === name ? 'all' : name))}
+            onSpeakerSelect={setSpeakerId}
           />
         </div>
       </main>
@@ -162,6 +176,17 @@ export default function App() {
         favoriteCount={count}
         onOpenConfig={() => setConfigOpen(true)}
         dirty={dirty}
+      />
+
+      <SpeakerDetailSheet
+        open={speakerId !== null && Boolean(selectedSpeaker)}
+        onClose={() => setSpeakerId(null)}
+        speaker={selectedSpeaker ?? null}
+        sessions={speakerSessions}
+        timezone={timezone}
+        nowMs={nowMs}
+        isFavorite={isFavorite}
+        onToggleFavorite={toggleFavorite}
       />
 
       <ConfigPanel

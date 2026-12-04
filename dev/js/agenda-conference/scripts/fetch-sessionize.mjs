@@ -93,6 +93,13 @@ const sessions = (payload.sessions || [])
         company: companyOf(speaker, config.companyQuestionId),
         title: titleOf(speaker, config.jobTitleQuestionId),
         photo: speaker.profilePicture || null,
+        bio: String(speaker.bio || '').trim() || undefined,
+        links: (speaker.links || [])
+          .map((link) => ({
+            title: String(link.title || link.linkType || 'Link').trim(),
+            url: String(link.url || '').trim(),
+          }))
+          .filter((link) => link.url),
       })),
     tracks: (session.categoryItems || [])
       .map((id) => categoryItems[id])

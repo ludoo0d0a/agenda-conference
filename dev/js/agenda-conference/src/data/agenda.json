@@ -68,7 +68,18 @@
           "name": "Joe Birch",
           "company": "Buffer",
           "title": "Staff Engineer",
-          "photo": "https://cdn.sessionize.com/image/a1ad-400o400o1-aWiixxL9d6jXujg7urAeXP.jpg"
+          "photo": "https://cdn.sessionize.com/image/a1ad-400o400o1-aWiixxL9d6jXujg7urAeXP.jpg",
+          "bio": "Hi, my names Joe. I’m an Android Engineer and Google Developer Expert for Android, Google Pay and Flutter based in Brighton, UK working as a Staff Engineer at Buffer. I’m passionate about coding and love creating robust, polished and exciting projects for mobile, the web, TV, wearables and I’ll probably be toying with whatever the new thing is at the time you’re reading this – I love to be constantly learning. I’m also a keen writer as I love to share my learnings and experiences with others.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/hitherejoe"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/j-birch/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -96,7 +107,18 @@
           "name": "Sebastiano Poggi",
           "company": "Google",
           "title": "Staff UX Engineer",
-          "photo": "https://cdn.sessionize.com/image/ff9e-400o400o1-BPpvfRRxNbAKepJruufHDH.jpg"
+          "photo": "https://cdn.sessionize.com/image/ff9e-400o400o1-BPpvfRRxNbAKepJruufHDH.jpg",
+          "bio": "Emerging from the foggy plains of northern Italy 🇮🇹 after working at a smartwatch startup, Sebastiano moved with his curls to London 🇬🇧 💂 to do great things at AKQA and then Novoda. After a few years at JetBrains, he's now joined Google and is in Italy once again 🇮🇹. He really wishes he had more time to write technical articles on his blog, but he's live coding on Twitch in the meantime on https://codewiththeitalians.it",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/seebrock3r"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/sebastianopoggi"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -122,7 +144,18 @@
           "name": "Jaewoong Eum",
           "company": "RevenueCat",
           "title": "Senior Developer Advocate",
-          "photo": "https://cdn.sessionize.com/image/5532-400o400o1-Sp9ErY3Nz63F1ZaJTpWuLT.png"
+          "photo": "https://cdn.sessionize.com/image/5532-400o400o1-Sp9ErY3Nz63F1ZaJTpWuLT.png",
+          "bio": "A Google Developer Expert (GDE) for Android and Firebase. He has created over 100 open-source libraries and projects, which collectively achieve more than 40 million downloads annually by developers worldwide. An author of the Manifest Android Interview book.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://x.com/github_skydoves"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/skydoves/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -151,7 +184,18 @@
           "name": "Alex Semin",
           "company": "Gradle",
           "title": "Staff Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/aceb-400o400o1-UDRpSP6rPaLSY66nm9t3x5.png"
+          "photo": "https://cdn.sessionize.com/image/aceb-400o400o1-UDRpSP6rPaLSY66nm9t3x5.png",
+          "bio": "Alex is an enthusiastic team leader and quality-focused developer with a passion for building tools and programming languages. With over 10 years of experience in software engineering, Alex is currently part of the Gradle Build Tool team. He focuses on aspects of scalability and adaptability of Gradle to builds of any size and shape. With the goal of putting \"soft\" back into software, he is committed to the life-long learning and greatly enjoys sharing his knowledge with others.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/alllexist"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/alllex/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -179,7 +223,14 @@
           "name": "Gil Hartman",
           "company": "Appdome",
           "title": "Field CTO",
-          "photo": "https://cdn.sessionize.com/image/ad77-400o400o1-UGdxBccjJjmZFT9jfTB7sh.png"
+          "photo": "https://cdn.sessionize.com/image/ad77-400o400o1-UGdxBccjJjmZFT9jfTB7sh.png",
+          "bio": "Gil Hartman is a founding engineer and Field CTO at Appdome, where he works with mobile brands and customers around the world to defend Android and iOS apps against fraud, bots, and attacks. He has helped many Android developers secure their apps, drawing on deep experience in app hardening, code obfuscation, and threat detection. Gil speaks on practical ways to protect Android apps against real-world attacks.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/gil-hartman/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -203,7 +254,14 @@
           "name": "Fábio Carballo",
           "company": "Meta",
           "title": "Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/6c93-400o400o1-XqsBQbxH3zu3rCR5g4JkMr.png"
+          "photo": "https://cdn.sessionize.com/image/6c93-400o400o1-XqsBQbxH3zu3rCR5g4JkMr.png",
+          "bio": "I have been building Android apps for over ten years, and for the last few I have been working my way down the stack into how UI frameworks actually work. Most of my time now goes into the internals of Litho and Jetpack Compose, and into the harder question underneath both: why a screen is slow, and how you prove it rather than guess.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "http://twitter.com/fabiocarballo"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -228,7 +286,18 @@
           "name": "Stelios Frantzeskakis",
           "company": "Perry Street Software",
           "title": "Staff Engineer",
-          "photo": "https://cdn.sessionize.com/image/1296-400o400o1-svfNazGU83DwfWLtTvt93P.jpg"
+          "photo": "https://cdn.sessionize.com/image/1296-400o400o1-svfNazGU83DwfWLtTvt93P.jpg",
+          "bio": "Stelios is a Staff Engineer at Perry Street Software, publisher of the LGBTQ+ dating apps SCRUFF and Jack'd, serving a community of over 40 million members worldwide.\r\n\r\nHe enjoys speaking at technical conferences and writing about architecture, testing, and developer experience.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://x.com/SteliosFran"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/steliosfran"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -256,7 +325,14 @@
           "name": "Arthur Bernier Jr.",
           "company": "Guardsquare",
           "title": "DevRel Evangelist",
-          "photo": "https://cdn.sessionize.com/image/0cc9-400o400o1-DFRXqhiJ5XWgy37vvU3ZBn.png"
+          "photo": "https://cdn.sessionize.com/image/0cc9-400o400o1-DFRXqhiJ5XWgy37vvU3ZBn.png",
+          "bio": "Arthur Bernier Jr. is a Developer Relations Engineer and Evangelist at Guardsquare, where he helps Android and iOS teams understand mobile app security and the attacks their apps actually face. Before Guardsquare he spent 15 years as a full-stack engineer, including as CTO of a VC-backed startup, and taught software engineering at General Assembly and Per Scholas. He is a U.S. Navy veteran and hosts the \"It's Deeper Than Code\" podcast, where he talks with engineers, founders and entrepreneurs about the parts of the job that don't show up in the codebase. Online he is known as Big Poppa Code.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://linkedin.com/in/bigpoppacode"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -282,7 +358,14 @@
           "name": "Marina Coelho",
           "company": "Google",
           "title": "Developer Relations Engineer",
-          "photo": "https://cdn.sessionize.com/image/edd0-400o400o1-HjLCTB9FzkvwdTs7Mnx4Df.jpg"
+          "photo": "https://cdn.sessionize.com/image/edd0-400o400o1-HjLCTB9FzkvwdTs7Mnx4Df.jpg",
+          "bio": "Marina is a Developer Relations Engineer at Google, focused on building native Android apps. Her mission is to help developers excel in building and growing their apps using Firebase, GCP and our suite of AI tools! Before joining the Firebase team in 2022, Marina worked as a software engineer for 8 years, 5 of which were dedicated to Android app development. She loves all things Jetpack Compose, Firebase and AI!",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/marinacoelho-uk/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -310,7 +393,18 @@
           "name": "Enrique Ramírez",
           "company": "Tesco",
           "title": "Senior Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/e416-400o400o1-5d-1167-4cc1-9974-bc065a077893.a1abe602-5198-4b6d-bea4-3be389382316.jpeg"
+          "photo": "https://cdn.sessionize.com/image/e416-400o400o1-5d-1167-4cc1-9974-bc065a077893.a1abe602-5198-4b6d-bea4-3be389382316.jpeg",
+          "bio": "Android dev old enough to remember ActionBarSherlock",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/kikermo"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/enrique-ramirez-77464342/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -336,7 +430,9 @@
           "name": "Andy Grayson",
           "company": "Zimperium",
           "title": "Mobile App Security Expert",
-          "photo": "https://cdn.sessionize.com/image/7c69-400o400o1-7oPtiFPcx65GqNvsYwtwHF.png"
+          "photo": "https://cdn.sessionize.com/image/7c69-400o400o1-7oPtiFPcx65GqNvsYwtwHF.png",
+          "bio": "Andy is a cybersecurity professional with over 20 years of experience spanning mobile security, threat prevention and enterprise technology. At Zimperium, he helps organisations understand and tackle the evolving threats targeting mobile applications.\r\n\r\nCombining deep technical expertise with real-world security insights, Andy explores how attackers are bypassing traditional defences and how AI is accelerating mobile threats. At Droidcon London, he will challenge developers to rethink their security assumptions and discover what it takes to build more resilient mobile applications.",
+          "links": []
         }
       ],
       "tracks": [
@@ -363,7 +459,18 @@
           "name": "Tom Colvin",
           "company": "Apptaura",
           "title": "CTO",
-          "photo": "https://cdn.sessionize.com/image/e21e-400o400o1-UbVs97PLcfGWSoCh1JGpp5.jpg"
+          "photo": "https://cdn.sessionize.com/image/e21e-400o400o1-UbVs97PLcfGWSoCh1JGpp5.jpg",
+          "bio": "I'm a Google Developer Expert in Android, available either as a freelancer or through Apptaura, the mobile app development agency I co-founded. I build great apps for people, helping them to build great app businesses. I have a commercial focus and a wide knowledge of many technologies (both back- and front-end).\r\n\r\nI'm a regular conference speaker on topics related to Android, and app startups more generally. I also provide mentorship to those looking to start app businesses.\r\n\r\nI have a proven entrepreneurial capability and enjoy the energy of startup culture.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/tdcolvin"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/tdcolvin/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -392,14 +499,28 @@
           "name": "Blanca Garcia Gil",
           "company": "staffplusengineer.com",
           "title": "Professional Coach and Principal Engineer",
-          "photo": "https://cdn.sessionize.com/image/6dab-400o400o1-Q1StXdknLNVeDxJRmshh9J.jpg"
+          "photo": "https://cdn.sessionize.com/image/6dab-400o400o1-Q1StXdknLNVeDxJRmshh9J.jpg",
+          "bio": "Blanca Garcia Gil is a professional coach for Staff+ engineers and an ICF Professional Certified Coach (PCC). She has spent about 20 years in tech as an engineer. Over 7 years at the BBC, first as a senior engineer and later as a Principal Engineer on the Data Platform team, she built large-scale data ingestion pipelines and led teams that improved data warehouse access and data visualisation. She later built a data analytics platform from the ground up as lead analytics engineer at fintech startup topi.\r\n\r\nBlanca founded StaffPlusEngineer.com, where she coaches Staff+ engineers, architects and technical leaders and runs workshops for engineering teams. She is a coach mentor and educator at Coach Masters Academy. She has been on the QCon London programme committee since 2023.\r\n\r\nBlanca grew up in Spain, has lived in the United States and Australia, and is based in London.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/bgarciagil/"
+            }
+          ]
         },
         {
           "id": "1475d9c3-f365-4622-9118-6a5eefbe41b7",
           "name": "Joel Chippindale",
           "company": "Monkey's Thumb",
           "title": "CTO Coach",
-          "photo": "https://cdn.sessionize.com/image/8b38-400o400o1-NVquUj1zJfa2k4nTdGux9C.jpg"
+          "photo": "https://cdn.sessionize.com/image/8b38-400o400o1-NVquUj1zJfa2k4nTdGux9C.jpg",
+          "bio": "Joel is an experienced CTO Coach who supports talented start-up and scale-up CTOs to successfully grow in their roles as their team and company evolves.\r\n\r\nHe has over 20 years experience leading software development teams including roles as CTO and COO at a range of start-ups and scale-ups.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/joelchippindale/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -424,7 +545,14 @@
           "name": "Anna Spysz",
           "company": "Stripe",
           "title": "Developer Advocate",
-          "photo": "https://cdn.sessionize.com/image/caa3-400o400o1-SQBLJPR9sNifexQNsbwRyT.jpg"
+          "photo": "https://cdn.sessionize.com/image/caa3-400o400o1-SQBLJPR9sNifexQNsbwRyT.jpg",
+          "bio": "Anna is a Developer Advocate at Stripe based in Portland, Oregon. Previously, she was a Frontend Engineer at AWS, where she helped build products simplifying serverless development. Before switching careers into tech, she also spent a decade working as a writer, translator, and tech journalist. She is passionate about making modern application development accessible to users at all levels, particularly beginners and those from non-traditional backgrounds.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/annaspysz/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -448,14 +576,23 @@
           "name": "Rob Orgiu",
           "company": "Google",
           "title": "Developer Relations Engineer, Android XR",
-          "photo": "https://cdn.sessionize.com/image/e3a5-400o400o1-Xng3TgUHQGPahwUV2Am3SX.jpg"
+          "photo": "https://cdn.sessionize.com/image/e3a5-400o400o1-Xng3TgUHQGPahwUV2Am3SX.jpg",
+          "bio": "Rob is a Developer Relations Engineer, focusing on Adaptive apps. He loves photography, 3D printing and way too many other things.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://x.com/_tiwiz"
+            }
+          ]
         },
         {
           "id": "b6006c2e-2735-4800-86da-6c56c4b8bf84",
           "name": "Dereck Bridié",
           "company": "Google",
           "title": "Developer Relations Engineer",
-          "photo": "https://cdn.sessionize.com/image/f387-400o400o1-7vLQMfQd9uPCNvSSeMFYfd.jpg"
+          "photo": "https://cdn.sessionize.com/image/f387-400o400o1-7vLQMfQd9uPCNvSSeMFYfd.jpg",
+          "bio": "Dereck works on the developer experience for Android XR, supporting Jetpack XR libraries, XR libraries on Unity, mobile ARCore, and app compatibility.",
+          "links": []
         }
       ],
       "tracks": [
@@ -482,7 +619,18 @@
           "name": "Abhay Sood",
           "company": "measure.sh",
           "title": "Co-founder",
-          "photo": "https://cdn.sessionize.com/image/5934-400o400o1-T3SXfnqLNZH96kZNRRZC5y.jpg"
+          "photo": "https://cdn.sessionize.com/image/5934-400o400o1-T3SXfnqLNZH96kZNRRZC5y.jpg",
+          "bio": "Abhay is the co-founder of Measure, where he is building a new observability tool for mobile developers. He has been building Android apps since 2011. Before Measure, he was a Principal Engineer at Gojek and a Senior Engineering Manager at Groww.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://x.com/abhaysood_"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/abhaysood/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -508,7 +656,18 @@
           "name": "Andrea Della Porta",
           "company": "Capgemini",
           "title": "Mobile Manager",
-          "photo": "https://cdn.sessionize.com/image/a9c9-400o400o1-ifzZGe4m4VaMhi2dFLvRG.png"
+          "photo": "https://cdn.sessionize.com/image/a9c9-400o400o1-ifzZGe4m4VaMhi2dFLvRG.png",
+          "bio": "Born in Rome in 1994, passionate about mobile development since forever. Andrea has been a technology enthusiast for as long as he can remember. He started developing his first Java programs in his early high school years, but with the advent of smartphones, he quickly fell in love with the mobile world. His experience started in Switzerland for an Android project in the medical field and continued for large companies such as NTT Data and Deloitte, until he got to his current Capgemini. Over the years he has developed applications with large user bases for various industries, specializing in native Android development, Flutter and now Kotlin Multiplatform.\r\nHis life is not only programming, but also football, padel and an obsession with Lego!",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://x.com/AndreaDellaPor5"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/andrea-della-porta-01/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -534,7 +693,14 @@
           "name": "Nicolas Schirmer",
           "company": "Licel",
           "title": "Developer Advocate",
-          "photo": "https://cdn.sessionize.com/image/81cc-400o400o1-RcoADi24yTQjFNoZUrR17j.jpg"
+          "photo": "https://cdn.sessionize.com/image/81cc-400o400o1-RcoADi24yTQjFNoZUrR17j.jpg",
+          "bio": "Hi :)  My name is Nicolas and I'm a security/software engineer, security researcher, and Developer Advocate at Licel. I started this tech life when coding magazines were a thing, later graduated to a senior SOOP* framework engineer, and now I vib... use AI responsibly.\r\n\r\nMy main focus today is deploying bugs and fix them in production using Rust, C, C++, Kotlin, Java, Swift, Objective-C, Python, and whatever other language or framework gets the job done.\r\n\r\nIn the meantime, I like to build, reverse engineer and defeat the security of \"unbreakable\" products, such as: RASP, MDM, EDR, SIP, DRM, and Anti-Bot/Cheat systems.\r\n\r\nchar *SOOP = \"StackOverflow Oriented Programming\";",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/nicolasschirmer/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -563,7 +729,14 @@
           "name": "Bessie Jiang",
           "company": "Google",
           "title": "Senior Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/2a56-400o400o1-nvewoo5nD6arT4dR4H6GZM.png"
+          "photo": "https://cdn.sessionize.com/image/2a56-400o400o1-nvewoo5nD6arT4dR4H6GZM.png",
+          "bio": "I've worked in Android Security for the past 7 years from both the application and platform side on teams including Google Play Protect, 3P Android Vulnerability research, and now Android Network Security.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://linkedin.com/in/bessie-jiang"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -590,7 +763,18 @@
           "name": "Tunji Dahunsi",
           "company": "Airbnb",
           "title": "Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/343d-400o400o1-RvSJp3tofZGgq8fq7Q84Aq.jpg"
+          "photo": "https://cdn.sessionize.com/image/343d-400o400o1-RvSJp3tofZGgq8fq7Q84Aq.jpg",
+          "bio": "Tj is a software engineer on the infrastuctre team at AirBnb. He's previously spent time reasearching architecture and testing for Android apps in relation to jetpack compose on the Android Developer Relations team at Google where he wrote the Android Architecture guide. He's also an Android media and motion expert.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/Tunji_D"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/tunji-dahunsi"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -621,7 +805,14 @@
           "name": "Aurimas Liutikas",
           "company": "Google",
           "title": "Senior Staff Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/6654-400o400o1-LgcShEbUowCL42bjfDhD49.jpg"
+          "photo": "https://cdn.sessionize.com/image/6654-400o400o1-LgcShEbUowCL42bjfDhD49.jpg",
+          "bio": "Aurimas is a software engineer at Google working on AndroidX libraries. The need to write efficient code has been instilled in him through his work on Chrome for Android, and later Android OS itself. This drive continued when taking on the build and test infrastructure for AndroidX - one of the largest set of open source libraries built using Gradle. Aurimas enjoys doing talks, blog posts, and generally pushing the Gradle ecosystem forward.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/liutikas"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -649,7 +840,14 @@
           "name": "Allison Farris",
           "company": "Stripe",
           "title": "Developer Advocate",
-          "photo": "https://cdn.sessionize.com/image/2890-400o400o1-vBm5ebWZiNmdQCkMdheiW.jpg"
+          "photo": "https://cdn.sessionize.com/image/2890-400o400o1-vBm5ebWZiNmdQCkMdheiW.jpg",
+          "bio": "Allison Farris is a developer advocate at Stripe, where she helps developers go from idea to production by simplifying how they build with payments and complex systems. With a background spanning software engineering, cloud architecture, and technical strategy across Stripe and Microsoft, she specializes in translating deep technical concepts into clear, practical insights developers can immediately apply.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/allisonfarris/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -673,7 +871,14 @@
           "name": "Julien Salvi",
           "company": "Aircall",
           "title": "Lead Android Engineer",
-          "photo": "https://cdn.sessionize.com/image/c8ba-400o400o1-4NcyaNMS4awH1Zr87u5Gve.png"
+          "photo": "https://cdn.sessionize.com/image/c8ba-400o400o1-4NcyaNMS4awH1Zr87u5Gve.png",
+          "bio": "With over a decade in the Android world, I’ve lived the fast-paced startup life in California before returning to France. Today, I’m leading and managing the Android team at Aircall, where we're building the best phone system for modern businesses.\r\n\r\nBeyond Android, I’m passionate about backend development with Kotlin and exploring the possibilities of AR/VR. In 2021, I was honored to become an Android GDE—continuing my mission to share knowledge and grow alongside the amazing Android community.\r\n\r\nOutside of work, you’ll find me traveling the globe or on the hunt for the perfect IPA.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/salvijulien/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -700,7 +905,14 @@
           "name": "Tiago Bencardino",
           "company": "Zopa",
           "title": "Principal Engineer",
-          "photo": "https://cdn.sessionize.com/image/8b8d-400o400o1-VPb7fuV97n1T7WmfvFP6FK.jpg"
+          "photo": "https://cdn.sessionize.com/image/8b8d-400o400o1-VPb7fuV97n1T7WmfvFP6FK.jpg",
+          "bio": "Tiago Bencardino is a Principal Engineer at Zopa with more than  15 years in mobile. He’s led two big mobile migrations, native to Flutter and React Native to native, and has been on both sides of the engineer/manager pendulum, including time as a Head of Engineering. He loves tinkering with AI agents and says this was his last migration. Probably.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/tiagobencardino/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -727,14 +939,36 @@
           "name": "Márton Braun",
           "company": "JetBrains",
           "title": "Developer Advocate",
-          "photo": "https://cdn.sessionize.com/image/e76e-400o400o1-48Xecw4YZ8eXv2jhaMBiqP.png"
+          "photo": "https://cdn.sessionize.com/image/e76e-400o400o1-48Xecw4YZ8eXv2jhaMBiqP.png",
+          "bio": "Márton is a Kotlin Developer Advocate at JetBrains, working on making Kotlin Multiplatform awesome. Passionate about education, he's a guest lecturer at the Budapest University of Technology and Economics.\r\n\r\nHe’s been contributing to the community through writing, speaking, and open source libraries since his university days. He is a Google Developer Expert for Android, and a co-organizer of Android Budapest.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/zsmb13"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/zsmb13/"
+            }
+          ]
         },
         {
           "id": "a82c6942-6e2b-4d80-9883-0b84b932d6ef",
           "name": "Sebastian Aigner",
           "company": "JetBrains",
           "title": "Developer Advocate",
-          "photo": "https://cdn.sessionize.com/image/2ef9-400o400o1-XGxKBoqZvxxQxosrZHQHTT.png"
+          "photo": "https://cdn.sessionize.com/image/2ef9-400o400o1-XGxKBoqZvxxQxosrZHQHTT.png",
+          "bio": "As a Kotlin and Compose Multiplatform Developer Advocate at JetBrains, Sebastian spends a lot of time thinking about how technology can advance and inspire people. When he first tried Kotlin, it was love at first sight. He is one of the hosts of the Talking Kotlin podcast, and creates videos for the official Kotlin YouTube channel. Sebastian loves to develop networked applications, uses Kotlin on a variety of platforms, and passionately tinkers on his programs until late into the night.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/sebi_io"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/sebastian-aigner/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -766,14 +1000,36 @@
           "name": "Simona Milanovic",
           "company": "Google",
           "title": "Android Developer Relations Engineer",
-          "photo": "https://cdn.sessionize.com/image/ffb6-400o400o1-J2sMoXmDyVkv2JJ6ka71hz.png"
+          "photo": "https://cdn.sessionize.com/image/ffb6-400o400o1-J2sMoXmDyVkv2JJ6ka71hz.png",
+          "bio": "Simona Milanovic works at Google as an Android Developer Relations Engineer, on Jetpack Compose and Android Studio. Before joining Google, Simona worked as an Android Dev in a variety of different industries - retail, transportation, banking, automotive & online dating. Aside from work, she loves to travel, read, organise stuff (😬), play music & video games and spend time with her fluffy pets.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/anomisSi"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/anomis/"
+            }
+          ]
         },
         {
           "id": "578f244d-fe79-4759-a84f-63dfbefbd06d",
           "name": "Jose Alcérreca",
           "company": "Google",
           "title": "Developer Relations Engineer",
-          "photo": "https://cdn.sessionize.com/image/0fef-400o400o1-B8Qyy4FH1Zh2SoU9MrU3eL.jpg"
+          "photo": "https://cdn.sessionize.com/image/0fef-400o400o1-B8Qyy4FH1Zh2SoU9MrU3eL.jpg",
+          "bio": "Jose is a Developer Relations engineer dedicated to boosting developer productivity using AI agents. With over a decade of DevRel experience in testing, Jetpack Compose, and architecture, he's currently focused on empowering Android Studio to act as an expert, Android-native code companion to streamline the app development process.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/ppvi"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/jose-alc%C3%A9rreca-01490bb/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -800,7 +1056,18 @@
           "name": "Atanas Chanev",
           "company": "Bitrise",
           "title": "Staff Solutions Architect",
-          "photo": "https://cdn.sessionize.com/image/ddb9-400o400o1-fbPptu8fm9s8mmB7Zbbnat.jpg"
+          "photo": "https://cdn.sessionize.com/image/ddb9-400o400o1-fbPptu8fm9s8mmB7Zbbnat.jpg",
+          "bio": "Atanas Chanev is a Senior Engineer with a background in academia and 18+ years of commercial experience in consulting, web, mobile, and DevOps. Currently he's a Solutions Architect at Bitrise helping customers based in the UK, Southern Europe, and new markets adopt Bitrise for their mobile CI/CD and overcome their DevOps challenges. He is based in London.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://x.com/AtanasBitrise"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://uk.linkedin.com/in/atanas-chanev-5b6a278"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -829,14 +1096,23 @@
           "name": "Travis Rodriguez",
           "company": "Meta",
           "title": "Software Engineer - Meta VR",
-          "photo": "https://cdn.sessionize.com/image/b7f7-400o400o1-S89JkMy82XhzxvzeETMTX1.png"
+          "photo": "https://cdn.sessionize.com/image/b7f7-400o400o1-S89JkMy82XhzxvzeETMTX1.png",
+          "bio": "Travis Rodriguez leads the engineering team behind the Meta VR SDKs for Android. The team's Meta VR Layout and UI Set SDKs help developers build spatial layouts that feel natural on Meta VR devices and everywhere else Android runs. Travis has worked on Android for over a decade, more than half of it making SDKs. He started out in mobile games at Zynga and GREE, then moved from building for players to building for developers at Meta.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/travis-rodriguez-80692b8a"
+            }
+          ]
         },
         {
           "id": "1d223449-dbc6-472e-9fdc-700da2962a79",
           "name": "Debmalya Sinha",
           "company": "Meta",
           "title": "Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/6aad-400o400o1-9Ki9gXphmDMqNqVCiLanwK.jpg"
+          "photo": "https://cdn.sessionize.com/image/6aad-400o400o1-9Ki9gXphmDMqNqVCiLanwK.jpg",
+          "bio": "Debmalya is a technical lead building Wearables Device Access Toolkit SDK at Meta. His primary focus is Wearables with previous experiences on AR, rendering, and MMO games. He has an MS in Assistive Technology and a PhD in Global Illumination and Light Fields. Debmalya is deeply passionate about accessibility and shaping the inclusive wearables landscape.",
+          "links": []
         }
       ],
       "tracks": [
@@ -866,7 +1142,14 @@
           "name": "Daniele Galluccio",
           "company": "Lloyds Banking Group",
           "title": "Head of Software Engineering",
-          "photo": "https://cdn.sessionize.com/image/8fe6-400o400o1-ntrKioeD9fY1F24StZS7Mk.jpg"
+          "photo": "https://cdn.sessionize.com/image/8fe6-400o400o1-ntrKioeD9fY1F24StZS7Mk.jpg",
+          "bio": "I am a senior software engineering and technology leader who helps businesses move faster by making technology strategy practical, commercially aligned and deliverable. My work sits at the point where business ambition, engineering capability and operating model need to line up, particularly during scale, transition or major modernisation.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/danielegalluccio/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -894,7 +1177,18 @@
           "name": "Erik Hellman",
           "company": "Hellsoft",
           "title": "Boss",
-          "photo": "https://cdn.sessionize.com/image/7b4d-400o400o1-7NAsH2vWJG71Ej1NW4HXEx.jpg"
+          "photo": "https://cdn.sessionize.com/image/7b4d-400o400o1-7NAsH2vWJG71Ej1NW4HXEx.jpg",
+          "bio": "Erik Hellman has been engineering scalable software systems since 1995. Through his independent consultancy, Hellsoft, his track record includes shaping critical features for Spotify, scaling Husqvarna Automower applications, architecting ICA’s self-scanning platform, and consulting for Google’s WebRTC team. Currently working with Eyedentity AI, Erik also maintains an active role in personal software projects, including indie games and developer tools. He is a regular speaker at international technical conferences, delivering practical insights and battle-tested engineering practices.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/ErikHellman"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/erikhelllman/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -919,7 +1213,9 @@
           "name": "Zac Sweers",
           "company": "OpenAI",
           "title": "Metro Conductor",
-          "photo": "https://cdn.sessionize.com/image/6148-400o400o1-Hg7Cz4RYo6Nx34xgZgBUpG.jpg"
+          "photo": "https://cdn.sessionize.com/image/6148-400o400o1-Hg7Cz4RYo6Nx34xgZgBUpG.jpg",
+          "bio": "Zac is a mobile engineer with primary focus areas in Kotlin, OSS, Android, metaprogramming, and avoiding sniffly APIs. He’s the creator of a few open source projects like Circuit, Metro, CatchUp, AutoDispose, and active contributor to several more. Previously @ Slack, Uber, Flipboard",
+          "links": []
         }
       ],
       "tracks": [
@@ -950,7 +1246,18 @@
           "name": "Tony Robalik",
           "company": "Faster Builds, LLC",
           "title": "Build Engineer",
-          "photo": "https://cdn.sessionize.com/image/96d9-400o400o1-3mf4Eg1N2PhXZnNMrhqAxh.jpg"
+          "photo": "https://cdn.sessionize.com/image/96d9-400o400o1-3mf4Eg1N2PhXZnNMrhqAxh.jpg",
+          "bio": "Gradle expert and applied graph theorist. I have managed some of the world's largest Gradle repos, including Square's 7000 module Android build and Cash's 2500 module backend build. I have Seen Things.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/AutonomousApps"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/tonyrobalik/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -976,28 +1283,46 @@
           "name": "David Thomas",
           "company": "Meta",
           "title": "Partner Engineer, Wearables",
-          "photo": "https://cdn.sessionize.com/image/b9a5-400o400o1-sDafPUPXJgCfbjKxyvXJDb.jpg"
+          "photo": "https://cdn.sessionize.com/image/b9a5-400o400o1-sDafPUPXJgCfbjKxyvXJDb.jpg",
+          "bio": "David Thomas is a Wearables Partner Engineer at Meta, based in London. David works with developers and partners to turn ideas into practical experiences for AI-powered smart glasses, helping them navigate SDK integration, prototyping and real-world testing. David brings a hands-on engineering perspective and a focus on making new technology useful and accessible.",
+          "links": []
         },
         {
           "id": "4c0c5a9c-23f5-4a31-a0df-3930deddb28c",
           "name": "Dennis Punjabi",
           "company": "Meta",
           "title": "Partner Engineer, Wearables",
-          "photo": "https://cdn.sessionize.com/image/ed73-400o400o1-TnPoMpT3bbEgnzd4VRQsjA.jpg"
+          "photo": "https://cdn.sessionize.com/image/ed73-400o400o1-TnPoMpT3bbEgnzd4VRQsjA.jpg",
+          "bio": "Dennis Punjabi is a Wearables Partner Engineer at Meta. Dennis works with developers and partners to bring their app experiences to AI-powered smart glasses, from scoping opportunities and developing use cases to SDK development & integration. Dennis combines hands-on engineering with close partner collaboration, helping turn ideas into reliable, useful experiences that fit naturally into everyday life with wearables.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/denpun/"
+            }
+          ]
         },
         {
           "id": "d9592631-a2f7-4ead-9274-6fabfc755c3c",
           "name": "Connor Hack",
           "company": "Meta",
           "title": "Partner Engineer",
-          "photo": "https://cdn.sessionize.com/image/3f9e-400o400o1-Ge2DRXKpCbqAVxLAx2x5ke.png"
+          "photo": "https://cdn.sessionize.com/image/3f9e-400o400o1-Ge2DRXKpCbqAVxLAx2x5ke.png",
+          "bio": "Connor Hack is a Partner Engineer at Meta, with 6.5 years of experience spanning VR and AI.  Connor helps developers bring 2D Android apps to VR, resolving Horizon OS compatibility issues and adapting apps for new input experiences.  Connor also builds AI-assisted testing workflows to simplify porting and validation.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/connorhack/"
+            }
+          ]
         },
         {
           "id": "d54ac84d-23cb-4cd2-bc53-6a2c3674fa92",
           "name": "Jordi Ramon",
           "company": "Meta",
           "title": "Partner Engineer, Devices Platforms",
-          "photo": "https://cdn.sessionize.com/image/ef58-400o400o1-SBf6kadYXFGB8LjJMHJ5Yf.png"
+          "photo": "https://cdn.sessionize.com/image/ef58-400o400o1-SBf6kadYXFGB8LjJMHJ5Yf.png",
+          "bio": "Jordi Ramon has been a Partner Engineer at Meta since 2019. He started in Facebook Gaming, helping partners port their games to the platform, and now helps developers bring their 2D Android apps to Meta Quest. He guides partners from first contact to launch on the Meta Horizon Store, through developer program enrollment, Horizon OS porting issues and store review. He then helps them go further with Meta platform APIs such as the Meta VR Layout SDK. Before Meta, Jordi spent over a decade shipping games on PC, mobile and consoles.",
+          "links": []
         }
       ],
       "tracks": [
@@ -1023,7 +1348,18 @@
           "name": "Edward Harker",
           "company": "BugScreen",
           "title": "Mobile Engineer",
-          "photo": "https://cdn.sessionize.com/image/3f06-400o400o1-wkKqJa5942iq9P8GSFMh9n.jpg"
+          "photo": "https://cdn.sessionize.com/image/3f06-400o400o1-wkKqJa5942iq9P8GSFMh9n.jpg",
+          "bio": "Edward is an Android software engineer at Deliveroo. He cares about building high quality apps, testing and performance.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/edwardharks"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "http://www.linkedin.com/in/edward-harker-83984950"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1052,7 +1388,18 @@
           "name": "Hadi Hariri",
           "company": "Independent",
           "title": "Consultant",
-          "photo": "https://cdn.sessionize.com/image/ddaf-400o400o1-QpNAg45JdbzmgcVgGfNcnj.jpg"
+          "photo": "https://cdn.sessionize.com/image/ddaf-400o400o1-QpNAg45JdbzmgcVgGfNcnj.jpg",
+          "bio": "Hadi Hariri has spent over 35 years in software, as a developer, consultant, and leader.\r\n\r\nHe started out building custom software for businesses ranging from real estate firms to large print companies, automating how they worked and learning that most problems are business problems first. He later spent over a decade at tooling companies and software consultancies before joining JetBrains, where he stayed for nearly 17 years.\r\n\r\nAt JetBrains he started as a Developer Advocate, working with the .NET, JavaScript, Java and Kotlin communities. He built and led the developer advocacy team, created KotlinConf, helped grow the Kotlin community, and served as President of the Kotlin Foundation. Over time his work moved behind the scenes, into communications, crisis response, privacy, governance, cross-department programmes and, finally, operations as SVP.\r\n\r\nHe has been speaking for more than two decades, at events from Google I/O and Devoxx to Gartner and Microsoft conferences. He has created courses for O'Reilly and Pluralsight, hosted a podcast, and wrote Public Speaking Tips.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/hhariri"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/hadi-hariri/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1076,7 +1423,18 @@
           "name": "Alexey Bykov",
           "company": "Reddit",
           "title": "Staff Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/e12e-400o400o1-TNHJiaSSQXeC11Kjyt43eK.jpg"
+          "photo": "https://cdn.sessionize.com/image/e12e-400o400o1-TNHJiaSSQXeC11Kjyt43eK.jpg",
+          "bio": "I’m Alexey, Staff Android Software Engineer & Android GDE based in London.\r\nCurrently I work at Reddit where where I'm improving video experience on the main android app. \r\n\r\nFor most of my career, I have been working with large products with millions of active users. I got into\r\nsoftware development thanks to people who are actively sharing knowledge through blog posts and free\r\ncourses. This is why I spend a lot of my spare time sharing content with the community, and I sincerely enjoy it. \r\nOver these years, I have given dozens of talks and written over 20 articles about Android.\r\n\r\nPassionate about Kotlin, functional programming, Jetpack Compose, UI testing and Gradle.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/nonewsss"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://uk.linkedin.com/in/alexeybykov"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1104,7 +1462,18 @@
           "name": "Ben Kadel",
           "company": "Vay GmbH",
           "title": "Principal Mobile Engineer",
-          "photo": "https://cdn.sessionize.com/image/54f5-400o400o1-31mVG35BLhHT49izHuyZnY.jpg"
+          "photo": "https://cdn.sessionize.com/image/54f5-400o400o1-31mVG35BLhHT49izHuyZnY.jpg",
+          "bio": "Developer, Presenter/Teacher, Open source advocate, Ultimate frisbee player & Board game hoarder.\r\nI love the fact that I get to code for a living, but I am also incredibly passionate about sharing, collaborating and helping others on their dev journey!\r\nI also have a growing YouTube channel (youtube.com/benkadel), where I try to make entertaining & educational content about programming, the tech industry and specific tutorials to breakdown complex topics.\r\nI adore presenting, story-telling and just generally engaging with an audience. If I am able to make life, even just a little brighter for someone then I have succeeded!",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/Ben_Kadel"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://uk.linkedin.com/in/benkadel"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1134,7 +1503,18 @@
           "name": "Renaud Mathieu",
           "company": "Advisely",
           "title": "Founder",
-          "photo": "https://cdn.sessionize.com/image/f3b9-400o400o1-2952bcff-8886-47d8-911d-b70321f9b768.jpg"
+          "photo": "https://cdn.sessionize.com/image/f3b9-400o400o1-2952bcff-8886-47d8-911d-b70321f9b768.jpg",
+          "bio": "Organizer GDG Paris Android.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/renaud_mathieu"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/renaudmathieu1/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1163,7 +1543,14 @@
           "name": "Anton Beloglazov",
           "company": "Google",
           "title": "Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/93b0-400o400o1-3z6EVrcWxXZcSYrxSD4p97.jpg"
+          "photo": "https://cdn.sessionize.com/image/93b0-400o400o1-3z6EVrcWxXZcSYrxSD4p97.jpg",
+          "bio": "I'm a member of the Jetpack Compose team at Google working on a new Jetpack Compose A2UI renderer library.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/beloglazov/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1192,7 +1579,18 @@
           "name": "Giorgos Ampavis",
           "company": "Amplivibes",
           "title": "Fractional Technology Executive",
-          "photo": "https://cdn.sessionize.com/image/b380-400o400o1-N8AxGJGf5xyWGBooSfkSBP.png"
+          "photo": "https://cdn.sessionize.com/image/b380-400o400o1-N8AxGJGf5xyWGBooSfkSBP.png",
+          "bio": "TBA",
+          "links": [
+            {
+              "title": "Twitter",
+              "url": "https://twitter.com/ampav_is"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/ampavis/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1216,28 +1614,72 @@
           "name": "Erik Hellman",
           "company": "Hellsoft",
           "title": "Boss",
-          "photo": "https://cdn.sessionize.com/image/7b4d-400o400o1-7NAsH2vWJG71Ej1NW4HXEx.jpg"
+          "photo": "https://cdn.sessionize.com/image/7b4d-400o400o1-7NAsH2vWJG71Ej1NW4HXEx.jpg",
+          "bio": "Erik Hellman has been engineering scalable software systems since 1995. Through his independent consultancy, Hellsoft, his track record includes shaping critical features for Spotify, scaling Husqvarna Automower applications, architecting ICA’s self-scanning platform, and consulting for Google’s WebRTC team. Currently working with Eyedentity AI, Erik also maintains an active role in personal software projects, including indie games and developer tools. He is a regular speaker at international technical conferences, delivering practical insights and battle-tested engineering practices.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/ErikHellman"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/erikhelllman/"
+            }
+          ]
         },
         {
           "id": "3ff1f933-847b-4e0d-8e01-c2ca21bbab5d",
           "name": "Hadi Hariri",
           "company": "Independent",
           "title": "Consultant",
-          "photo": "https://cdn.sessionize.com/image/ddaf-400o400o1-QpNAg45JdbzmgcVgGfNcnj.jpg"
+          "photo": "https://cdn.sessionize.com/image/ddaf-400o400o1-QpNAg45JdbzmgcVgGfNcnj.jpg",
+          "bio": "Hadi Hariri has spent over 35 years in software, as a developer, consultant, and leader.\r\n\r\nHe started out building custom software for businesses ranging from real estate firms to large print companies, automating how they worked and learning that most problems are business problems first. He later spent over a decade at tooling companies and software consultancies before joining JetBrains, where he stayed for nearly 17 years.\r\n\r\nAt JetBrains he started as a Developer Advocate, working with the .NET, JavaScript, Java and Kotlin communities. He built and led the developer advocacy team, created KotlinConf, helped grow the Kotlin community, and served as President of the Kotlin Foundation. Over time his work moved behind the scenes, into communications, crisis response, privacy, governance, cross-department programmes and, finally, operations as SVP.\r\n\r\nHe has been speaking for more than two decades, at events from Google I/O and Devoxx to Gartner and Microsoft conferences. He has created courses for O'Reilly and Pluralsight, hosted a podcast, and wrote Public Speaking Tips.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/hhariri"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/hadi-hariri/"
+            }
+          ]
         },
         {
           "id": "bc1871d2-d716-487f-a90c-c3fab099d9df",
           "name": "James Gatt",
           "company": "University of Malta",
           "title": "Student",
-          "photo": "https://cdn.sessionize.com/image/b9c1-400o400o1-9TnExjQUDiX9Upf3aaNf38.jpg"
+          "photo": "https://cdn.sessionize.com/image/b9c1-400o400o1-9TnExjQUDiX9Upf3aaNf38.jpg",
+          "bio": "James Gatt is an AOSP Engineer based in Malta, currently pursuing an MSc in Microelectronics and Microsystems. He is the founder of the PixelBuilds custom ROM distribution and has recently expanded his expertise into Android app development using Kotlin and Jetpack Compose. With a BSc in Computer Engineering from the University of Malta, James also specializes in Embedded systems and practical IoT applications.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://www.twitter.com/BootingPixel"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/james-gatt"
+            }
+          ]
         },
         {
           "id": "22a0842d-51da-43e2-a5f2-b48893ae49f4",
           "name": "Joe Birch",
           "company": "Buffer",
           "title": "Staff Engineer",
-          "photo": "https://cdn.sessionize.com/image/a1ad-400o400o1-aWiixxL9d6jXujg7urAeXP.jpg"
+          "photo": "https://cdn.sessionize.com/image/a1ad-400o400o1-aWiixxL9d6jXujg7urAeXP.jpg",
+          "bio": "Hi, my names Joe. I’m an Android Engineer and Google Developer Expert for Android, Google Pay and Flutter based in Brighton, UK working as a Staff Engineer at Buffer. I’m passionate about coding and love creating robust, polished and exciting projects for mobile, the web, TV, wearables and I’ll probably be toying with whatever the new thing is at the time you’re reading this – I love to be constantly learning. I’m also a keen writer as I love to share my learnings and experiences with others.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/hitherejoe"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/j-birch/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1262,7 +1704,18 @@
           "name": "Tom Colvin",
           "company": "Apptaura",
           "title": "CTO",
-          "photo": "https://cdn.sessionize.com/image/e21e-400o400o1-UbVs97PLcfGWSoCh1JGpp5.jpg"
+          "photo": "https://cdn.sessionize.com/image/e21e-400o400o1-UbVs97PLcfGWSoCh1JGpp5.jpg",
+          "bio": "I'm a Google Developer Expert in Android, available either as a freelancer or through Apptaura, the mobile app development agency I co-founded. I build great apps for people, helping them to build great app businesses. I have a commercial focus and a wide knowledge of many technologies (both back- and front-end).\r\n\r\nI'm a regular conference speaker on topics related to Android, and app startups more generally. I also provide mentorship to those looking to start app businesses.\r\n\r\nI have a proven entrepreneurial capability and enjoy the energy of startup culture.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/tdcolvin"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/tdcolvin/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1290,7 +1743,18 @@
           "name": "Chris Banes",
           "company": "The Trade Desk",
           "title": "Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/b880-400o400o1-NZuNuH7UMX9WgxoKEfbu5q.jpeg"
+          "photo": "https://cdn.sessionize.com/image/b880-400o400o1-NZuNuH7UMX9WgxoKEfbu5q.jpeg",
+          "bio": "Chris is an engineer who has worked on Android UIs for 10+ years, last working as the Technical Lead of the Client UI Android team at Twitter. He previously worked in the Android Developer Relations at Google, where he worked on libraries in Android Jetpack, most notably AppCompat, Design and Palette.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/chrisbanes"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/chrisbanes"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1316,7 +1780,18 @@
           "name": "David Blanc",
           "company": "BPCE SI",
           "title": "Mobile security Expert",
-          "photo": "https://cdn.sessionize.com/image/d300-400o400o1-b8-4a80-40bf-923c-2832f3cf5e15.da94121b-e038-460f-a119-24dafd2aa726.png"
+          "photo": "https://cdn.sessionize.com/image/d300-400o400o1-b8-4a80-40bf-923c-2832f3cf5e15.da94121b-e038-460f-a119-24dafd2aa726.png",
+          "bio": "After 8 years as a java engineer in various French IT companies, I moved to iOS and Android development in 2012. In 2015, I decided to focus more on Android as I joined the French banking group BPCE, before moving to the cybersecurity team, in charge of our mobile applications.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/speekha"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/blancdavid"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1343,7 +1818,9 @@
           "name": "Eimear Flynn",
           "company": "Monzo",
           "title": "Android Engineer",
-          "photo": "https://cdn.sessionize.com/image/5f11-400o400o1-fTTitprQdERo54Dvpv3gMg.jpg"
+          "photo": "https://cdn.sessionize.com/image/5f11-400o400o1-fTTitprQdERo54Dvpv3gMg.jpg",
+          "bio": "Eimear Flynn has spent eight years as an Android engineer, at companies ranging from small startups to a bank, and on both sides of the product/platform divide. For the last year and a half Eimear has been on Monzo's EU expansion team, where much of the work has involved discovering the many ways an app designed for UK customers quietly resists being used anywhere else.",
+          "links": []
         }
       ],
       "tracks": [
@@ -1368,7 +1845,18 @@
           "name": "Marco Gomiero",
           "company": "Airalo",
           "title": "Principal Android Engineer",
-          "photo": "https://cdn.sessionize.com/image/0159-400o400o1-JVg7XKCfJ2g8Pi1LyNPMPA.jpg"
+          "photo": "https://cdn.sessionize.com/image/0159-400o400o1-JVg7XKCfJ2g8Pi1LyNPMPA.jpg",
+          "bio": "Marco is a Principal Android Engineer at Airalo and a Google Developer Expert for Android. \r\n\r\nHe builds mobile and desktop apps and the agent tooling that builds them: skills, subagents, scheduled automations, planning workflows, and orchestration systems that take work from first discussion to a shipped pull request. He builds it for his own projects and for engineering teams across Airalo.\r\n\r\nHe also maintains open-source projects, shares what he learns on his blog, and speaks at conferences around the world.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/marcoGomier"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://linkedin.com/in/marco-gomiero"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1393,7 +1881,14 @@
           "name": "Oscar Tigreros",
           "company": "SymTerra",
           "title": "Lead Developer",
-          "photo": "https://cdn.sessionize.com/image/dfc8-400o400o1-s1zYoZWgNMPYPNicKr4WyA.jpg"
+          "photo": "https://cdn.sessionize.com/image/dfc8-400o400o1-s1zYoZWgNMPYPNicKr4WyA.jpg",
+          "bio": "Flutter has been a game-changer for me, allowing me to build beautiful and functional apps even with my (sometimes questionable) coding skills. It's a journey of constant learning, filled with both triumphs and epic debugging sessions. Today, I want to share some of those stories, the wins and the stumbles, in the hope that it resonates with all of you, whether you're a seasoned pro or just starting out",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/oscartigrerosflutter/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1418,7 +1913,14 @@
           "name": "Chiara Chiappini",
           "company": "Google",
           "title": "Developer relation engineer",
-          "photo": "https://cdn.sessionize.com/image/1348-400o400o1-Tm6P4FNo9qFRpYzevaTgia.jpg"
+          "photo": "https://cdn.sessionize.com/image/1348-400o400o1-Tm6P4FNo9qFRpYzevaTgia.jpg",
+          "bio": "Chiara is is an Android Developer Relation Engineer at Google. She is passionate about Wearables. Outside of work she loves running.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/chiarachiappini/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1446,7 +1948,18 @@
           "name": "Nicola De Zolt L.",
           "company": "Zebra",
           "title": "Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/084e-400o400o1-3f3LAjFRTbf7xURHoFuDVb.png"
+          "photo": "https://cdn.sessionize.com/image/084e-400o400o1-3f3LAjFRTbf7xURHoFuDVb.png",
+          "bio": "Father, coder, radio ham as IU2EKC",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/1001110_1000100"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://it.linkedin.com/in/dezolt"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1471,7 +1984,14 @@
           "name": "Kasper Løvborg Jensen",
           "company": "Google",
           "title": "Developer Experience Researcher",
-          "photo": "https://cdn.sessionize.com/image/be98-400o400o1-LYuR4BGbZKsYfDB8mxrRrd.jpg"
+          "photo": "https://cdn.sessionize.com/image/be98-400o400o1-LYuR4BGbZKsYfDB8mxrRrd.jpg",
+          "bio": "Engineer turned researcher. At Google focusing on Human-AI interaction and developer experiences for Android, Compose and Jetpack.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://linkedin.com/in/loevborg"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1498,7 +2018,14 @@
           "name": "Nicolas Schirmer",
           "company": "Licel",
           "title": "Developer Advocate",
-          "photo": "https://cdn.sessionize.com/image/81cc-400o400o1-RcoADi24yTQjFNoZUrR17j.jpg"
+          "photo": "https://cdn.sessionize.com/image/81cc-400o400o1-RcoADi24yTQjFNoZUrR17j.jpg",
+          "bio": "Hi :)  My name is Nicolas and I'm a security/software engineer, security researcher, and Developer Advocate at Licel. I started this tech life when coding magazines were a thing, later graduated to a senior SOOP* framework engineer, and now I vib... use AI responsibly.\r\n\r\nMy main focus today is deploying bugs and fix them in production using Rust, C, C++, Kotlin, Java, Swift, Objective-C, Python, and whatever other language or framework gets the job done.\r\n\r\nIn the meantime, I like to build, reverse engineer and defeat the security of \"unbreakable\" products, such as: RASP, MDM, EDR, SIP, DRM, and Anti-Bot/Cheat systems.\r\n\r\nchar *SOOP = \"StackOverflow Oriented Programming\";",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/nicolasschirmer/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1525,14 +2052,32 @@
           "name": "Miguel Juarez Lopez",
           "company": "bitdrift",
           "title": "Head of Engineering",
-          "photo": "https://cdn.sessionize.com/image/3f4d-400o400o1-abY9E8yRAysm8U5HwJK6nc.jpg"
+          "photo": "https://cdn.sessionize.com/image/3f4d-400o400o1-abY9E8yRAysm8U5HwJK6nc.jpg",
+          "bio": "ex-Lyft, ex-Microsoft, Miguel now leads the engineering team at bitdrift.io, where he is building the next-generation of mobile observability tools. He previously led Lyft's resilience teams and helped scale their infrastructure to support their vast mobile fleet. Miguel has been writing software for 20+ years.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://x.com/bitdriftio"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/migueljuarez/"
+            }
+          ]
         },
         {
           "id": "d1aa0456-5234-481c-b42d-e1412d1034a3",
           "name": "Francisco Aguilera",
           "company": "bitdrift",
           "title": "Staff Android Engineer",
-          "photo": "https://cdn.sessionize.com/image/763f-400o400o1-G4GtXYqk9b8XzTh8rgMqPY.jpg"
+          "photo": "https://cdn.sessionize.com/image/763f-400o400o1-G4GtXYqk9b8XzTh8rgMqPY.jpg",
+          "bio": "Hi there, \r\n\r\nI'm Fran, I've been working on Android for a bit now. I've been focused on performance, shipping reliable apps with massive scale and mobile observability",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/fran-aguilera"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1559,7 +2104,18 @@
           "name": "Ivan Shafran",
           "company": "Flo Health",
           "title": "Android Developer",
-          "photo": "https://cdn.sessionize.com/image/734b-400o400o1-QpqnPK4MoSxMHVijYR6NQY.jpg"
+          "photo": "https://cdn.sessionize.com/image/734b-400o400o1-QpqnPK4MoSxMHVijYR6NQY.jpg",
+          "bio": "Ivan Shafran is an Android Engineer at Flo Health with 10+ years’ experience, an AI enthusiast, and a former university teacher. He specialises in beautiful user-facing apps and high-performance systems, with experience in specialised technologies including WebRTC, camera technologies, OpenGL, and AI/ML.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/NotShafran"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/ivan-shafran/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1586,7 +2142,18 @@
           "name": "Rahul Ravikumar",
           "company": "Google",
           "title": "Staff Software Engineer at Google",
-          "photo": "https://cdn.sessionize.com/image/ef9a-400o400o1-019901dd-fc75-4fef-a9b7-cece6452c414.jpg"
+          "photo": "https://cdn.sessionize.com/image/ef9a-400o400o1-019901dd-fc75-4fef-a9b7-cece6452c414.jpg",
+          "bio": "Software Engineer on the Android Toolkit team.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/tikurahul"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/rahulrav/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1614,14 +2181,28 @@
           "name": "Peng Jiang",
           "company": "Meta",
           "title": "Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/2b91-400o400o1-feiBNZnrgknepS2JnsXnYb.jpg"
+          "photo": "https://cdn.sessionize.com/image/2b91-400o400o1-feiBNZnrgknepS2JnsXnYb.jpg",
+          "bio": "Experienced Software Engineer mostly focus on the Mobile platform (especially Android)",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://uk.linkedin.com/in/pengj1"
+            }
+          ]
         },
         {
           "id": "f1cfd8b3-7db9-4980-8081-5eb1f4448bbd",
           "name": "Fábio Carballo",
           "company": "Meta",
           "title": "Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/6c93-400o400o1-XqsBQbxH3zu3rCR5g4JkMr.png"
+          "photo": "https://cdn.sessionize.com/image/6c93-400o400o1-XqsBQbxH3zu3rCR5g4JkMr.png",
+          "bio": "I have been building Android apps for over ten years, and for the last few I have been working my way down the stack into how UI frameworks actually work. Most of my time now goes into the internals of Litho and Jetpack Compose, and into the harder question underneath both: why a screen is slow, and how you prove it rather than guess.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "http://twitter.com/fabiocarballo"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1649,7 +2230,18 @@
           "name": "Andrei Beriukhov",
           "company": "Wheely",
           "title": "Head of Android",
-          "photo": "https://cdn.sessionize.com/image/f26d-400o400o1-P1kZVxUWzH7C8vfpQpHNQ.jpg"
+          "photo": "https://cdn.sessionize.com/image/f26d-400o400o1-P1kZVxUWzH7C8vfpQpHNQ.jpg",
+          "bio": "Lead Android Engineer @ Wheely with 9+ years of experience in Android.\r\nBuilding beautiful Android apps with Kotlin, Compose & KMP.\r\nSpeaker at conferences, tech writer, and open source enthusiast.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://x.com/phansier"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/beriukhov/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1677,14 +2269,28 @@
           "name": "Meha Garg",
           "company": "Match Group LLC (Tinder)",
           "title": "Staff Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/ad89-400o400o1-LLud6oFaaVWgWMJHcNTMRn.png"
+          "photo": "https://cdn.sessionize.com/image/ad89-400o400o1-LLud6oFaaVWgWMJHcNTMRn.png",
+          "bio": "She has been an Android engineer at Tinder since 2016, as one of the first few engineers and helping scale the app across multiple product verticals.\r\n\r\nShe enjoys mentoring engineers, conducting architectural deep dives, and helping teams reason about trade-offs between correctness, performance, and developer experience.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/mehagarg/"
+            }
+          ]
         },
         {
           "id": "1589c8e2-b607-432c-85ce-224ec6244096",
           "name": "Allen Sun",
           "company": "Tinder",
           "title": "AI/Android Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/30b7-400o400o1-X5nZsEsoT81TMnunbCd5wQ.jpg"
+          "photo": "https://cdn.sessionize.com/image/30b7-400o400o1-X5nZsEsoT81TMnunbCd5wQ.jpg",
+          "bio": "Android developer and passionate builder exploring AI systems, LLM training, and agent loops. Before the days of vibe coding, I built an open-source Kalman filter library in Kotlin. I also maintain an indie app and love entrepreneurship.\r\n\r\nSee link belows:\r\nKoltin Kalman filter: https://github.com/allengotstuff/Kalman-Filter-in-Kotlin\r\nRide Tracker Indie App: https://play.google.com/store/apps/details?id=com.skateboard.tracker&hl=en_US",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/allen-sun-76ab1437"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1711,7 +2317,14 @@
           "name": "Alex Vanyo",
           "company": "Google",
           "title": "Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/b85b-400o400o1-n3DMwB2jY2nA2Kyrorew13.jpg"
+          "photo": "https://cdn.sessionize.com/image/b85b-400o400o1-n3DMwB2jY2nA2Kyrorew13.jpg",
+          "bio": "I'm an Android developer with a love of details. I'm a software engineer working on Jetpack Compose, improving the Android developer experience across form factors. My currently focus areas are input and focus.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/alexvanyo/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1738,7 +2351,18 @@
           "name": "Tomáš Mlynarič",
           "company": "Google",
           "title": "Android DevRel",
-          "photo": "https://cdn.sessionize.com/image/41a1-400o400o1-TYBw6tNjGjraeENLmgC7oE.jpg"
+          "photo": "https://cdn.sessionize.com/image/41a1-400o400o1-TYBw6tNjGjraeENLmgC7oE.jpg",
+          "bio": "Tomáš is on the Android Developer Relations team at Google working on Android Bench, leveraging Android expertise to design tasks that stump AI. Previously worked on KMP, improved Compose app performance, and helped popularize Baseline Profiles.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/mlykotom"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/mlykotom/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1765,7 +2389,14 @@
           "name": "Kate Liu",
           "company": "Slack",
           "title": "Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/9164-400o400o1-Ximtb9tLTLkabY68wE6UsF.jpg"
+          "photo": "https://cdn.sessionize.com/image/9164-400o400o1-Ximtb9tLTLkabY68wE6UsF.jpg",
+          "bio": "Kate Liu is a mobile developer experience engineer at Slack, where she builds tooling and infrastructure that supports all Android engineers at Slack. She joined after 2 consecutive summer internships, during which she created the Android Studio Skate plugin. Her recent work focuses more on agentic-driven development -- like mobile agentic testing, onboarding, and working with Slack Code channels.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://linkedin.com/in/kateliu20"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1793,7 +2424,14 @@
           "name": "Kyriakos Georgiopoulos",
           "company": "Skroutz",
           "title": "Staff Android Engineer",
-          "photo": "https://cdn.sessionize.com/image/018e-400o400o1-TzaKQMGt4y5zBoFBpTddji.jpg"
+          "photo": "https://cdn.sessionize.com/image/018e-400o400o1-TzaKQMGt4y5zBoFBpTddji.jpg",
+          "bio": "Senior Android Engineer at DuckDuckGo and Google Developer Expert on Android",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/kyriakos-georgiopoulos/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1820,7 +2458,14 @@
           "name": "Swapna Alladi",
           "company": "Allica Bank",
           "title": "Head of Platforms",
-          "photo": "https://cdn.sessionize.com/image/dc85-400o400o1-Gwkt9pJEyPmSr6SiCago1S.jpg"
+          "photo": "https://cdn.sessionize.com/image/dc85-400o400o1-Gwkt9pJEyPmSr6SiCago1S.jpg",
+          "bio": "Swapna Alladi is a Head of Platforms with extensive experience leading large-scale digital transformation and platform engineering initiatives. She specialises in shaping modern platform strategies, implementing best-in-class Azure DevOps and cloud practices, and enabling high-performing engineering teams across organisations.\r\n\r\nA recognised thought leader and accomplished public speaker, Swapna regularly presents at internal and external events on platform engineering, DevOps, Azure, and diversity in technology. Her impact in the industry has earned her the *“Engineer of the Year”* award at the WIT Excellence Awards.\r\nA passionate advocate for women in STEM, Swapna serves as a Google Women Techmakers Ambassador, UN Women UK Delegate, and STEM Ambassador, where she actively works to inspire and empower women pursuing careers in technology.\r\n\r\nIn her role as Head of Platforms, and previously as Principal Azure DevOps Consultant at Version 1, Swapna has driven significant advancements in automation, reliability, and operational efficiency for clients, delivering measurable improvements to engineering velocity and cloud maturity.\r\n\r\nHer contributions have also been recognised through finalist positions in the DevOps Excellence Awards and the MK STEM Awards, and her STEM journey has been highlighted in Version 1’s internal news. Swapna continues to shape the future of platform engineering while championing diversity and inclusion across the tech industry.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/swapnaalladi/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1844,7 +2489,9 @@
           "name": "Esther Lloyd",
           "company": "Google",
           "title": "Customer Engineer",
-          "photo": "https://cdn.sessionize.com/image/a774-400o400o1-Q6MZ4rSMzsGP26oVrHRm6p.jpg"
+          "photo": "https://cdn.sessionize.com/image/a774-400o400o1-Q6MZ4rSMzsGP26oVrHRm6p.jpg",
+          "bio": "Esther was a Tester; but I'm now a Customer Engineer focusing on helping deliver modern apps with the power of Google Cloud and Gemini - think AI Developer Tools, Firebase, Cloud Run, and Antigravity. From my roots in consulting and app development and quality control, I bring a passion for making things work better together.\r\n\r\nWhen I'm not thinking of how to commit more puns into my git history, you'll find me on epic cycling adventures.",
+          "links": []
         }
       ],
       "tracks": [
@@ -1873,14 +2520,28 @@
           "name": "Jolanda Verhoef",
           "company": "Google",
           "title": "Developer Relations Engineer",
-          "photo": "https://cdn.sessionize.com/image/9a6d-400o400o1-B2MZe5MYjqGJ4S9FFFkKQo.jpg"
+          "photo": "https://cdn.sessionize.com/image/9a6d-400o400o1-B2MZe5MYjqGJ4S9FFFkKQo.jpg",
+          "bio": "Jolanda is exploring the intersection of AI and mobile. She's particularly excited about the potential of intelligent agents and empowering developers to create powerful on-device experiences with tools like Gemini.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/jolandaverhoef/"
+            }
+          ]
         },
         {
           "id": "0888ac78-8e96-46ef-be4b-290612daed4a",
           "name": "Victoria Lestari",
           "company": "Google",
           "title": "Senior Software Engineer",
-          "photo": "https://cdn.sessionize.com/image/d32e-400o400o1-YL55xhnDpdurhu3rZETioe.jpg"
+          "photo": "https://cdn.sessionize.com/image/d32e-400o400o1-YL55xhnDpdurhu3rZETioe.jpg",
+          "bio": "With seven years of experience specializing in on-device AI integration on Android at Google London, Victoria is deeply passionate about the future of mobile intelligence, focusing on building APIs that leverage small, on-device AI models to execute complex real-world tasks efficiently.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/victorialestari/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1904,7 +2565,14 @@
           "name": "Yury Vlad",
           "company": "—",
           "title": "Senior Engineer",
-          "photo": "https://cdn.sessionize.com/image/18ef-400o400o1-NW9pu8zA6Y619vExZ27rre.jpg"
+          "photo": "https://cdn.sessionize.com/image/18ef-400o400o1-NW9pu8zA6Y619vExZ27rre.jpg",
+          "bio": "I started Android development with Android 4.4 and Eclipse. Since then, I’ve worked on different kinds of Android projects.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/yury-vlad"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1933,7 +2601,14 @@
           "name": "Marina Coelho",
           "company": "Google",
           "title": "Developer Relations Engineer",
-          "photo": "https://cdn.sessionize.com/image/edd0-400o400o1-HjLCTB9FzkvwdTs7Mnx4Df.jpg"
+          "photo": "https://cdn.sessionize.com/image/edd0-400o400o1-HjLCTB9FzkvwdTs7Mnx4Df.jpg",
+          "bio": "Marina is a Developer Relations Engineer at Google, focused on building native Android apps. Her mission is to help developers excel in building and growing their apps using Firebase, GCP and our suite of AI tools! Before joining the Firebase team in 2022, Marina worked as a software engineer for 8 years, 5 of which were dedicated to Android app development. She loves all things Jetpack Compose, Firebase and AI!",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/marinacoelho-uk/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1960,7 +2635,14 @@
           "name": "Quintin Balsdon",
           "company": "Evinced",
           "title": "Technology Advocate",
-          "photo": "https://cdn.sessionize.com/image/325a-400o400o1-pNsDtmq5HagZbRAj1eFJty.png"
+          "photo": "https://cdn.sessionize.com/image/325a-400o400o1-pNsDtmq5HagZbRAj1eFJty.png",
+          "bio": "I am a mobile accessibility engineer with Evinced, who makes automation tools for accessibility checking for Android, iOS and Web. I have has been an Android Engineer since 2011 and have been specialising in accessibility since 2020. I was a contributor to mobile accessibility at Spotify for 2 and half years, and worked on the accessibility of the National Health Service Covid-19 track and trace app.\r\n\r\nI developed and presented Droidcon Academy's \"Accessibility in Jetpack Compose\" course (https://academy.droidcon.com/course/accessibility-in-android-jetpack-compose). I have also developed an Android Accessibility plugin for Android Studio called the \"Android Ally\" (https://plugins.jetbrains.com/plugin/23902-android-ally)",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/qbalsdon/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -1988,7 +2670,18 @@
           "name": "Nicola Corti",
           "company": "Meta",
           "title": "Staff Engineer",
-          "photo": "https://cdn.sessionize.com/image/2c35-400o400o1-0b-3fb7-450d-ab71-08c9dd81a48a.14d46ff0-032b-4678-8d21-f712d4a97457.jpeg"
+          "photo": "https://cdn.sessionize.com/image/2c35-400o400o1-0b-3fb7-450d-ab71-08c9dd81a48a.14d46ff0-032b-4678-8d21-f712d4a97457.jpeg",
+          "bio": "Nicola Corti is a Google Developer Expert for Android. He is the maintainer of Detekt and several other open-source libraries and tools for mobile developers.\r\n\r\nHe's currently working in the React Native Core team at Meta, building one of the most popular cross-platform mobile framework. \r\n\r\nFurthermore, he is an active member of the developer community. \r\nHis involvement goes from speaking at international conferences to being a member of CFP committees and supporting developer communities across Europe.\r\n\r\nIn his free time, he also loves podcasting and running.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/cortinico"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://linkedin.com/in/cortinico"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -2015,7 +2708,9 @@
           "name": "Rachel Saunders",
           "company": "Google, Firebase",
           "title": "Firebase DevRel",
-          "photo": "https://cdn.sessionize.com/image/df41-400o400o1-4UCXL8bEZQhjTkDG3wX4Fs.jpg"
+          "photo": "https://cdn.sessionize.com/image/df41-400o400o1-4UCXL8bEZQhjTkDG3wX4Fs.jpg",
+          "bio": "Rachel is on the DevRel team for Firebase, primarily focused on AI agent experiences, secure genAI features for apps, Firebase Android SDKs, app monitoring, and Firebase's integrations with AdMob, Google Play, Analytics, and Google's AI ecosystem, as well as getting started with Firebase. Rachel comes from a teaching background and loves to help folks succeed at new endeavors!",
+          "links": []
         }
       ],
       "tracks": [
@@ -2047,7 +2742,14 @@
           "name": "Anton Sinitsyn",
           "company": "-",
           "title": "Senior Android Engineer",
-          "photo": "https://cdn.sessionize.com/image/7ba4-400o400o1-PJxEQii1kizjXBYuHVAKth.jpg"
+          "photo": "https://cdn.sessionize.com/image/7ba4-400o400o1-PJxEQii1kizjXBYuHVAKth.jpg",
+          "bio": "I'm a Senior Android Engineer with 10 years of experience shipping native apps to millions of users. At Reddit, I owned the client-side architecture for Collectible Avatars and designed the Android WebView runtime for Custom Posts, enabling interactive experiences - including games and purchases - to run securely inside the app.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/yusif-jabrayilov/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -2073,7 +2775,14 @@
           "name": "Fanny Demey",
           "company": "Tech Ethic Mobile Limited",
           "title": "Senior Mobile Developer - Freelance",
-          "photo": "https://cdn.sessionize.com/image/7187-400o400o1-DtjgVbHsadRahnNd73Pz1D.jpg"
+          "photo": "https://cdn.sessionize.com/image/7187-400o400o1-DtjgVbHsadRahnNd73Pz1D.jpg",
+          "bio": "Fanny is a freelance mobile developer and accessibility expert who loves improving user experience (UX) through an accessibility lens. When she is not coding, she helps companies meet accessibility standards. Over the past few years, she has worked on an application for people with Alzheimer’s disease, as well as another used mostly by blind and low-vision users. These experiences helped her identify common issues, such as screens overloaded with information or lacking essential context, and inspired her to design more intuitive, inclusive interfaces. In 2023, she published a book on Android accessibility and is now recognized as a Google Developer Expert.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/fannydemey"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -2101,7 +2810,14 @@
           "name": "Florian Mierzejewski",
           "company": "Qonto",
           "title": "Staff Engineer",
-          "photo": "https://cdn.sessionize.com/image/58cc-400o400o1-aJQBhMm6XCtLimT9TWLQhQ.jpg"
+          "photo": "https://cdn.sessionize.com/image/58cc-400o400o1-aJQBhMm6XCtLimT9TWLQhQ.jpg",
+          "bio": "Software engineer with 15+ YoE and a strong mobile background. I’ve worked in agencies and startups for widely different clients from various countries, on an even wider range of projects. From greenfield to enormous untested legacy codebases, I’ve seen horror and glory while repeatedly managing to have a positive impact. Eternal learner, you’ll always find me with a book, listening to a podcast, or at a local meetup to improve what I know or discover something I don’t. I aim to always write simple and readable code, apply best practices, share knowledge, pair program, and mentor with a good dose of empathy and compromise.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/florianmski/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -2131,14 +2847,32 @@
           "name": "Ioannis Anifantakis",
           "company": "novibet",
           "title": "Staff Android Engineer",
-          "photo": "https://cdn.sessionize.com/image/4934-400o400o1-JgT99kdc9g1BYoRaUZfZ6V.png"
+          "photo": "https://cdn.sessionize.com/image/4934-400o400o1-JgT99kdc9g1BYoRaUZfZ6V.png",
+          "bio": "Hi, I am Ioannis, a Google Developer Expert for Android and a Software Engineer whose 25-year industry journey began in Windows Desktop Development and Database Design, and it has evolved into mobile engineering, where I developed a strong passion for Android, Kotlin Multiplatform, and modern software architecture.\r\n\r\nSince 2016, I have been an active Technology Events Speaker, frequently speaking at developer conferences in Greece and internationally. My talks focus on Android, Kotlin, Jetpack Compose, Google technologies, and software engineering.\r\n\r\nI am also a dedicated Computer Science Educator and content creator, committed to lifelong learning and knowledge sharing. Through my YouTube channel and Medium.com articles, I create educational content that helps developers better understand Android, Machine Learning, and programming concepts.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://x.com/ioannisa"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/anifantakis"
+            }
+          ]
         },
         {
           "id": "7d40cdca-1599-4351-826c-3199cfae8bee",
           "name": "Kostas Filios",
           "company": "Novibet",
           "title": "Head of Mobile",
-          "photo": "https://cdn.sessionize.com/image/8a81-400o400o1-Eu4EUz5MEKsNbr8oaDsdRo.png"
+          "photo": "https://cdn.sessionize.com/image/8a81-400o400o1-Eu4EUz5MEKsNbr8oaDsdRo.png",
+          "bio": "Hi, I am Kostas! I build and lead teams that deliver mobile products used by millions of people every day. I am driven by applying computer science to real-world challenges, turning complex ideas into reliable, scalable mobile experiences.\r\n\r\nMy background includes award-winning research publications, as well as hands-on work in mobile, distributed and embedded systems. From large-scale mobile ecosystems like Novibet to national fintech and loyalty platforms, I focus on building technology that has real impact for users.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/konstantinos-filios-5ba3235a/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -2163,7 +2897,18 @@
           "name": "Melinda Seckington",
           "company": "Learn Build Share",
           "title": "Founder",
-          "photo": "https://cdn.sessionize.com/image/70cb-400o400o1-MfpmrG1ULLCMnc3ymUA2MK.jpg"
+          "photo": "https://cdn.sessionize.com/image/70cb-400o400o1-MfpmrG1ULLCMnc3ymUA2MK.jpg",
+          "bio": "Melinda is an engineering leader and conference speaker with over 10 years experience of working with and managing teams of developers & managers and conference speaking. Since 2014, she has helped engineers, designers and product managers with their public speaking skills, through speaker coaching, workshops and talks about public speaking. She also works together with engineering leaders and engineering managers on how to build up internal employee evangelism & culture within their teams.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/mseckington"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/mseckington/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -2190,14 +2935,32 @@
           "name": "Manuel Vivo",
           "company": "Super Technologies",
           "title": "Senior Staff Mobile Engineer",
-          "photo": "https://cdn.sessionize.com/image/c568-400o400o1-pun5BjFshWsmNmcKhu66je.jpg"
+          "photo": "https://cdn.sessionize.com/image/c568-400o400o1-pun5BjFshWsmNmcKhu66je.jpg",
+          "bio": "Manuel Vivo is a Staff Mobile Architect and seasoned Android engineer with experience at leading companies including Capital One, Google,  Bumble Inc., and Super Technologies. Beyond his technical expertise, Manuel is a dedicated mentor, accomplished public speaker, and prolific writer whose work has reached and inspired millions around the world.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/manuelvicnt"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/manuel-vicente-vivo-54498653"
+            }
+          ]
         },
         {
           "id": "a5bacf34-7e77-4ba0-a806-0b1963efad73",
           "name": "Andrej Kovař",
           "company": "Super Technologies",
           "title": "Android Engineer",
-          "photo": "https://cdn.sessionize.com/image/b294-400o400o1-9G4apWjyXzbRhLyJpcNyk2.jpg"
+          "photo": "https://cdn.sessionize.com/image/b294-400o400o1-9G4apWjyXzbRhLyJpcNyk2.jpg",
+          "bio": "Andrej Kovař has been an Android Engineer at Super Technologies (part of Superbet) since 2020, where he works across a multi-app portfolio spanning Android and iOS products in multiple markets. For most of his career, he focused on product-facing feature development. Recently, his focus has shifted toward the non-functional side of mobile engineering — performance optimization, regression detection, and observability.\r\n\r\nAndrej has been building Android apps since 2018, with a previous role at AGENCY04. He holds a Bachelor's and Master's in Software Engineering and Information Systems from the Faculty of Electrical Engineering and Computing (FER) in Zagreb.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/andrej-kovař-060494164"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -2222,7 +2985,18 @@
           "name": "Tadeas Kriz",
           "company": "Touchlab",
           "title": "Staff Mobile Developer",
-          "photo": "https://cdn.sessionize.com/image/8dd1-400o400o1-RW6sTdV194VWGAsCKa7PYE.jpg"
+          "photo": "https://cdn.sessionize.com/image/8dd1-400o400o1-RW6sTdV194VWGAsCKa7PYE.jpg",
+          "bio": "Tadeas is a Senior Mobile Developer at Touchlab, experimenting with Kotlin compiler plugins. Began as a PHP developer, moving to .NET desktop apps later on. Finally landing in mobile development with Android first and then falling in love with iOS. Fortunately, Kotlin Multiplatform happened, opening the path to doing both mobile platforms.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://twitter.com/TadeasKriz"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/tadeaskriz/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -2250,7 +3024,14 @@
           "name": "Alex Louis Angelini",
           "company": "Limrun",
           "title": "Founding Engineer",
-          "photo": "https://cdn.sessionize.com/image/2670-400o400o1-pWsEZoTtumTzGjZkva9dEM.jpg"
+          "photo": "https://cdn.sessionize.com/image/2670-400o400o1-pWsEZoTtumTzGjZkva9dEM.jpg",
+          "bio": "Alex is an infrastructure engineer who has been scaling platforms for over a decade and a half for companies like Shopify, Hello Fresh and now Limrun. With a recent focus on sandboxed developer environments, Alex is building out Limrun's push to run mobile simulators as cheap as possible.",
+          "links": [
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/alex-angelini-b244a329/"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -2280,7 +3061,18 @@
           "name": "James Gatt",
           "company": "University of Malta",
           "title": "Student",
-          "photo": "https://cdn.sessionize.com/image/b9c1-400o400o1-9TnExjQUDiX9Upf3aaNf38.jpg"
+          "photo": "https://cdn.sessionize.com/image/b9c1-400o400o1-9TnExjQUDiX9Upf3aaNf38.jpg",
+          "bio": "James Gatt is an AOSP Engineer based in Malta, currently pursuing an MSc in Microelectronics and Microsystems. He is the founder of the PixelBuilds custom ROM distribution and has recently expanded his expertise into Android app development using Kotlin and Jetpack Compose. With a BSc in Computer Engineering from the University of Malta, James also specializes in Embedded systems and practical IoT applications.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://www.twitter.com/BootingPixel"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/james-gatt"
+            }
+          ]
         }
       ],
       "tracks": [
@@ -2316,7 +3108,18 @@
           "name": "Oliver Binns",
           "company": "Deloitte Digital",
           "title": "Associate Director",
-          "photo": "https://cdn.sessionize.com/image/3500-400o400o1-4bA9xb1fcUPYQ1DRmhJmnP.jpg"
+          "photo": "https://cdn.sessionize.com/image/3500-400o400o1-4bA9xb1fcUPYQ1DRmhJmnP.jpg",
+          "bio": "Oliver leads teams of mobile developers to build highly-rated mobile apps (from File -> New Project to peak at #1 on App Store) for airlines, healthcare organisations and even government departments. Oliver was shortlisted as British Computer Society’s (BCS) Engineer of the Year 2024.",
+          "links": [
+            {
+              "title": "X (Twitter)",
+              "url": "https://www.twitter.com/oliver_binns"
+            },
+            {
+              "title": "LinkedIn",
+              "url": "https://www.linkedin.com/in/obinns/"
+            }
+          ]
         }
       ],
       "tracks": [

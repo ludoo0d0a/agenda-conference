@@ -1,9 +1,16 @@
+export type SpeakerLink = {
+  title: string
+  url: string
+}
+
 export type Speaker = {
   id: string
   name: string
   company: string
   title: string
   photo: string | null
+  bio?: string
+  links?: SpeakerLink[]
 }
 
 export type Session = {
