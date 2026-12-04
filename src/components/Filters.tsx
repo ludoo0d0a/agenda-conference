@@ -6,6 +6,7 @@ import { Chip, ChipRow } from './Chip'
 type Props = {
   conferenceName: string
   conferenceLogoUrl?: string
+  conferenceWebsite?: string
   query: string
   onQueryChange: (value: string) => void
   selectedDays: string[]
@@ -30,6 +31,7 @@ type Props = {
 export function Filters({
   conferenceName,
   conferenceLogoUrl,
+  conferenceWebsite,
   query,
   onQueryChange,
   selectedDays,
@@ -80,25 +82,48 @@ export function Filters({
         style={{ paddingTop: 'max(0.35rem, env(safe-area-inset-top))' }}
       >
         <div className="mx-auto w-full max-w-6xl min-w-0 space-y-2 px-3 pb-2.5 sm:px-6 lg:px-8">
-          <Link
-            to={VIEW_PATHS.timeline}
-            className="flex min-w-0 items-center gap-2.5 pt-1 rounded-lg outline-none transition active:opacity-80 focus-visible:ring-2 focus-visible:ring-leaf/40"
-            aria-label="Home"
-          >
-            {conferenceLogoUrl ? (
-              <img
-                src={conferenceLogoUrl}
-                alt=""
-                width={40}
-                height={40}
-                className="size-9 shrink-0 rounded-lg object-contain sm:size-10"
-                decoding="async"
-              />
+          <div className="flex min-w-0 items-center justify-between gap-3 pt-1">
+            <Link
+              to={VIEW_PATHS.timeline}
+              className="flex min-w-0 items-center gap-2.5 rounded-lg outline-none transition active:opacity-80 focus-visible:ring-2 focus-visible:ring-leaf/40"
+              aria-label="Home"
+            >
+              {conferenceLogoUrl ? (
+                <img
+                  src={conferenceLogoUrl}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="size-9 shrink-0 rounded-lg object-contain sm:size-10"
+                  decoding="async"
+                />
+              ) : null}
+              <h1 className="font-display min-w-0 truncate text-xl leading-tight font-bold text-ink sm:text-2xl">
+                {conferenceName}
+              </h1>
+            </Link>
+
+            {conferenceWebsite ? (
+              <a
+                href={conferenceWebsite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg px-1.5 py-1 text-sm font-medium text-ink/55 outline-none transition hover:text-ink focus-visible:ring-2 focus-visible:ring-leaf/40"
+                aria-label="Official website"
+              >
+                <span className="hidden sm:inline">Official website</span>
+                <svg viewBox="0 0 24 24" className="size-4" fill="none" aria-hidden="true">
+                  <path
+                    d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
             ) : null}
-            <h1 className="font-display min-w-0 truncate text-xl leading-tight font-bold text-ink sm:text-2xl">
-              {conferenceName}
-            </h1>
-          </Link>
+          </div>
 
           <label className="relative block min-w-0">
             <span className="sr-only">{speakersMode ? 'Search speakers' : 'Search sessions'}</span>

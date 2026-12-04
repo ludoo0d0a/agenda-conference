@@ -216,6 +216,7 @@ function AgendaApp() {
         <Filters
           conferenceName={conference.shortName}
           conferenceLogoUrl={conference.logoUrl}
+          conferenceWebsite={conference.website}
           query={query}
           onQueryChange={setQuery}
           selectedDays={selectedDays}
