@@ -126,7 +126,12 @@ export function AgendaViews({
                 <span className="inline-flex min-h-7 shrink-0 items-center rounded-full border border-ink bg-ink px-3 text-xs font-medium text-leaf tabular-nums sm:text-sm">
                   {formatTime(group.start, timezone)}
                 </span>
-                <div className="h-px flex-1 bg-line" />
+                <div className="h-px min-w-0 flex-1 bg-line" />
+                <p className="shrink-0 text-[10px] font-normal tracking-wide text-ink/40 tabular-nums">
+                  {group.sessions.length === 1
+                    ? '1 session'
+                    : `${group.sessions.length} sessions`}
+                </p>
               </div>
             </header>
             <div className="grid gap-2.5">

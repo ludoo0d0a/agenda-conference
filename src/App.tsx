@@ -266,8 +266,20 @@ function AgendaApp() {
       </main>
 
       <footer className="border-t border-line/80 px-4 py-4 text-center text-xs text-ink/45">
-        {liveMode ? 'Live agenda · ' : ''}
-        Times in {timezone} · Favorites on this device
+        <p>
+          {liveMode ? 'Live agenda · ' : ''}
+          Times in {timezone} · Favorites on this device
+        </p>
+        <p className="mt-1.5">
+          <a
+            href="https://geoking.fr"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-2 transition hover:text-ink/70 hover:underline"
+          >
+            Build by Ludo - geoking.fr
+          </a>
+        </p>
       </footer>
 
       <BottomNav view={view} />
