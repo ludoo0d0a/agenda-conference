@@ -214,7 +214,7 @@ function AgendaApp() {
     <div className="min-h-dvh overflow-x-clip pb-[calc(5rem+env(safe-area-inset-bottom))]">
       <main className="mx-auto w-full max-w-6xl min-w-0">
         <Filters
-          conferenceName={conference.shortName}
+          conferenceName={conference.name}
           conferenceLogoUrl={conference.logoUrl}
           conferenceWebsite={conference.website}
           query={query}

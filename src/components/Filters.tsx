@@ -78,10 +78,12 @@ export function Filters({
     <>
       <header
         ref={headerRef}
-        className="sticky top-0 z-20 overflow-x-clip border-b border-line/70 bg-paper/95 backdrop-blur-xl"
+        className={`sticky top-0 z-20 overflow-x-clip bg-paper/95 backdrop-blur-xl${speakersMode ? ' border-b border-line/70' : ''}`}
         style={{ paddingTop: 'max(0.35rem, env(safe-area-inset-top))' }}
       >
-        <div className="mx-auto w-full max-w-6xl min-w-0 space-y-2 px-3 pb-2.5 sm:px-6 lg:px-8">
+        <div
+          className={`mx-auto w-full max-w-6xl min-w-0 space-y-2 px-3 sm:px-6 lg:px-8${speakersMode ? ' pb-2.5' : ' pb-1'}`}
+        >
           <div className="flex min-w-0 items-center justify-between gap-3 pt-1">
             <Link
               to={VIEW_PATHS.timeline}
@@ -189,30 +191,30 @@ export function Filters({
                 </ChipRow>
               )}
 
+              <ChipRow>
+                <Chip
+                  size="xs"
+                  active={selectedRooms.length === 0}
+                  onClick={onClearRooms}
+                >
+                  All rooms
+                </Chip>
+                {rooms.map((name) => (
+                  <Chip
+                    key={name}
+                    size="xs"
+                    active={selectedRooms.includes(name)}
+                    onClick={() => onToggleRoom(name)}
+                  >
+                    {name}
+                  </Chip>
+                ))}
+              </ChipRow>
+
               <div className="flex items-center gap-2 pb-0.5">
-                <div className="min-w-0 flex-1">
-                  <ChipRow>
-                    <Chip
-                      size="xs"
-                      active={selectedRooms.length === 0}
-                      onClick={onClearRooms}
-                    >
-                      All rooms
-                    </Chip>
-                    {rooms.map((name) => (
-                      <Chip
-                        key={name}
-                        size="xs"
-                        active={selectedRooms.includes(name)}
-                        onClick={() => onToggleRoom(name)}
-                      >
-                        {name}
-                      </Chip>
-                    ))}
-                  </ChipRow>
-                </div>
-                <p className="flex min-h-5 shrink-0 items-center rounded-full border border-line bg-white px-1.5 text-[9px] font-medium leading-none text-ink/60">
-                  <span className="font-semibold text-ink">{resultCount}</span>
+                <div className="h-px min-w-0 flex-1 bg-line" />
+                <p className="shrink-0 text-[10px] font-normal tracking-wide text-ink/40 tabular-nums">
+                  {resultCount === 1 ? '1 session' : `${resultCount} sessions`}
                 </p>
               </div>
             </div>

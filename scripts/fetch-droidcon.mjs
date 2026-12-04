@@ -25,7 +25,7 @@ const CONCURRENCY = 10
 const FALLBACK_CONFERENCE = {
   id: 'droidcon-london-2026',
   name: 'droidcon London 2026',
-  shortName: 'droidcon London',
+  shortName: 'droidcon London 2026',
   tagline:
     'Searchable schedule across every room — star the talks you want, filter by day or room, and keep your plan on this device.',
   venue: 'Business Design Centre',
