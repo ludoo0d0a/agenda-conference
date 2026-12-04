@@ -14,6 +14,12 @@ npm install
 npm run dev
 ```
 
+Production: [https://droidcon2026.geoking.fr](https://droidcon2026.geoking.fr)
+
+```bash
+npm run deploy
+```
+
 Routable pages (bookmark / reload safe):
 
 - `/timeline`, `/rooms`, `/speakers`, `/favorites`

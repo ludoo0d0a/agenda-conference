@@ -186,11 +186,10 @@ export function SessionCard({
                   return (
                     <Chip
                       key={track}
-                      size="sm"
+                      variant="tag"
                       active={selected}
                       disabled={past && !selected}
                       onClick={() => onTrackFilter(track)}
-                      className="relative z-[1]"
                     >
                       {track}
                     </Chip>
@@ -198,7 +197,12 @@ export function SessionCard({
                 }
 
                 return (
-                  <Chip key={track} size="sm" active={selected} disabled={past && !selected}>
+                  <Chip
+                    key={track}
+                    variant="tag"
+                    active={selected}
+                    disabled={past && !selected}
+                  >
                     {track}
                   </Chip>
                 )

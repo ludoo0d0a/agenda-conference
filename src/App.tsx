@@ -200,7 +200,7 @@ function AgendaApp() {
   }
 
   return (
-    <div className="min-h-dvh pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
+    <div className="min-h-dvh pb-[calc(5rem+env(safe-area-inset-bottom))]">
       <main className="mx-auto max-w-6xl">
         <Filters
           conferenceName={conference.shortName}
