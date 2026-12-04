@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AgendaViews } from './components/AgendaViews'
 import { BottomNav } from './components/BottomNav'
-import { ConfigPanel } from './components/ConfigPanel'
 import { Filters } from './components/Filters'
 import { SpeakerDetailSheet } from './components/SpeakerDetailSheet'
 import { useAgendaStore } from './hooks/useAgendaStore'
@@ -15,26 +14,14 @@ import type { ViewMode } from './types'
 const LIVE_TICK_MS = 60_000
 
 export default function App() {
-  const {
-    agenda,
-    speakers,
-    dirty,
-    updateConference,
-    updateSpeaker,
-    addSpeaker,
-    deleteSpeaker,
-    resetToDefaults,
-    exportJson,
-    importJson,
-  } = useAgendaStore()
-  const { favoriteIds, isFavorite, toggleFavorite, count } = useFavorites(agenda.conference.id)
+  const { agenda } = useAgendaStore()
+  const { favoriteIds, isFavorite, toggleFavorite } = useFavorites(agenda.conference.id)
 
   const [query, setQuery] = useState('')
   const [day, setDay] = useState<string | 'all'>('all')
   const [room, setRoom] = useState<string | 'all'>('all')
   const [track, setTrack] = useState<string | 'all'>('all')
   const [view, setView] = useState<ViewMode>('timeline')
-  const [configOpen, setConfigOpen] = useState(false)
   const [speakerId, setSpeakerId] = useState<string | null>(null)
   const [nowMs, setNowMs] = useState(() => Date.now())
   const [showPastSessions, setShowPastSessions] = useState(false)
@@ -170,13 +157,7 @@ export default function App() {
         Times in {timezone} · Favorites on this device
       </footer>
 
-      <BottomNav
-        view={view}
-        onViewChange={setView}
-        favoriteCount={count}
-        onOpenConfig={() => setConfigOpen(true)}
-        dirty={dirty}
-      />
+      <BottomNav view={view} onViewChange={setView} />
 
       <SpeakerDetailSheet
         open={speakerId !== null && Boolean(selectedSpeaker)}
@@ -189,22 +170,6 @@ export default function App() {
         onToggleFavorite={toggleFavorite}
       />
 
-      <ConfigPanel
-        open={configOpen}
-        onClose={() => setConfigOpen(false)}
-        conference={conference}
-        speakers={speakers}
-        dirty={dirty}
-        onUpdateConference={updateConference}
-        onUpdateSpeaker={updateSpeaker}
-        onAddSpeaker={() => {
-          addSpeaker({ name: 'New speaker', company: '', title: '' })
-        }}
-        onDeleteSpeaker={deleteSpeaker}
-        onReset={resetToDefaults}
-        onExport={exportJson}
-        onImport={importJson}
-      />
     </div>
   )
 }
