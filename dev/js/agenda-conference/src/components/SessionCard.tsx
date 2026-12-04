@@ -20,7 +20,7 @@ export function SessionCard({
 }: Props) {
   const [expanded, setExpanded] = useState(false)
   const mins = durationMinutes(session.startsAt, session.endsAt)
-  const hasDetails = Boolean(session.description) || session.tracks.length > 0
+  const hasDescription = Boolean(session.description)
 
   return (
     <article className="relative overflow-hidden rounded-2xl border border-line/80 bg-white/90 p-3.5 shadow-[0_10px_30px_-24px_rgba(11,15,12,0.55)] active:border-leaf-deep/50 sm:p-4">
@@ -75,35 +75,33 @@ export function SessionCard({
             </ul>
           )}
 
-          {hasDetails && (
-            <button
-              type="button"
-              className="mt-2.5 text-sm font-medium text-leaf-deep"
-              onClick={() => setExpanded((value) => !value)}
-              aria-expanded={expanded}
-            >
-              {expanded ? 'Hide details' : 'More details'}
-            </button>
+          {session.tracks.length > 0 && (
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {session.tracks.map((track) => (
+                <span
+                  key={track}
+                  className="rounded-full border border-line bg-paper px-2.5 py-1 text-[11px] font-medium text-ink/65"
+                >
+                  {track}
+                </span>
+              ))}
+            </div>
           )}
 
-          {expanded && (
-            <div className="mt-2 space-y-2">
-              {session.tracks.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {session.tracks.map((track) => (
-                    <span
-                      key={track}
-                      className="rounded-full border border-line bg-paper px-2.5 py-1 text-[11px] font-medium text-ink/65"
-                    >
-                      {track}
-                    </span>
-                  ))}
-                </div>
+          {hasDescription && (
+            <>
+              <button
+                type="button"
+                className="mt-2.5 text-sm font-medium text-leaf-deep"
+                onClick={() => setExpanded((value) => !value)}
+                aria-expanded={expanded}
+              >
+                {expanded ? 'Hide description' : 'More details'}
+              </button>
+              {expanded && (
+                <p className="mt-2 text-sm leading-relaxed text-ink/65">{session.description}</p>
               )}
-              {session.description && (
-                <p className="text-sm leading-relaxed text-ink/65">{session.description}</p>
-              )}
-            </div>
+            </>
           )}
         </div>
 
