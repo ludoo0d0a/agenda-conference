@@ -19,24 +19,41 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100dvh;
   font-family: var(--font-sans);
   color: var(--color-ink);
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(125, 255, 179, 0.28), transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, rgba(31, 154, 90, 0.12), transparent 50%),
-    linear-gradient(180deg, #f7fcf8 0%, var(--color-paper) 40%, #eef6f1 100%);
-  background-attachment: fixed;
+    radial-gradient(900px 480px at 8% -8%, rgba(125, 255, 179, 0.26), transparent 55%),
+    radial-gradient(700px 420px at 100% 0%, rgba(31, 154, 90, 0.1), transparent 50%),
+    linear-gradient(180deg, #f7fcf8 0%, var(--color-paper) 42%, #eef6f1 100%);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (min-width: 768px) {
+  body {
+    background-attachment: fixed;
+  }
 }
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
+}
+
+/* Prevent iOS zoom on focus while keeping readable controls. */
+input,
+select,
+textarea {
+  font-size: 16px;
 }
 
 ::selection {
@@ -46,7 +63,7 @@ select {
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -59,7 +76,7 @@ select {
     transform: scale(1);
   }
   40% {
-    transform: scale(1.25);
+    transform: scale(1.2);
   }
   100% {
     transform: scale(1);
@@ -76,14 +93,26 @@ select {
 }
 
 .rise-in {
-  animation: rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .pop-once {
-  animation: pop 320ms ease;
+  animation: pop 300ms ease;
 }
 
 .brand-sheen {
   background-size: 200% 200%;
   animation: shimmer 8s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise-in,
+  .pop-once,
+  .brand-sheen {
+    animation: none !important;
+  }
 }

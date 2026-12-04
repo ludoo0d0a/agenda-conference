@@ -1,7 +1,9 @@
 {
   "conference": {
+    "id": "droidcon-london-2026",
     "name": "droidcon London 2026",
     "shortName": "droidcon London",
+    "tagline": "Searchable schedule across every room — star the talks you want, filter by day or room, and keep your plan on this device.",
     "venue": "Business Design Centre",
     "city": "London",
     "timezone": "Europe/London",
@@ -10,7 +12,8 @@
       "2026-12-11"
     ],
     "website": "https://london.droidcon.com/",
-    "source": "https://sessionize.com/api/v2/quzwtqk1/view/All"
+    "source": "https://sessionize.com/api/v2/quzwtqk1/view/All",
+    "sessionizeEndpoint": "quzwtqk1"
   },
   "rooms": [
     {

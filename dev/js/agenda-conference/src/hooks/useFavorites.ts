@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
+import { favoritesKeyFor } from '../lib/agendaDefaults'
 
-const STORAGE_KEY = 'droidcon-london-2026-favorites'
-
-function readFavorites(): Set<string> {
+function readFavorites(storageKey: string): Set<string> {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(storageKey)
     if (!raw) return new Set()
     const parsed = JSON.parse(raw) as unknown
     if (!Array.isArray(parsed)) return new Set()
@@ -14,14 +13,19 @@ function readFavorites(): Set<string> {
   }
 }
 
-export function useFavorites() {
+export function useFavorites(conferenceId: string) {
+  const storageKey = favoritesKeyFor(conferenceId)
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(() =>
-    typeof window === 'undefined' ? new Set() : readFavorites(),
+    typeof window === 'undefined' ? new Set() : readFavorites(storageKey),
   )
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...favoriteIds]))
-  }, [favoriteIds])
+    setFavoriteIds(readFavorites(storageKey))
+  }, [storageKey])
+
+  useEffect(() => {
+    localStorage.setItem(storageKey, JSON.stringify([...favoriteIds]))
+  }, [favoriteIds, storageKey])
 
   const isFavorite = useCallback((id: string) => favoriteIds.has(id), [favoriteIds])
 

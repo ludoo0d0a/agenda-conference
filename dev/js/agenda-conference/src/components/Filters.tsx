@@ -1,6 +1,5 @@
-import type { ViewMode } from '../types'
-
 type Props = {
+  conferenceName: string
   query: string
   onQueryChange: (value: string) => void
   day: string | 'all'
@@ -9,19 +8,11 @@ type Props = {
   room: string | 'all'
   rooms: string[]
   onRoomChange: (value: string | 'all') => void
-  view: ViewMode
-  onViewChange: (value: ViewMode) => void
-  favoriteCount: number
   resultCount: number
 }
 
-const views: Array<{ id: ViewMode; label: string }> = [
-  { id: 'timeline', label: 'By time' },
-  { id: 'rooms', label: 'By room' },
-  { id: 'favorites', label: 'Favorites' },
-]
-
 export function Filters({
+  conferenceName,
   query,
   onQueryChange,
   day,
@@ -30,19 +21,23 @@ export function Filters({
   room,
   rooms,
   onRoomChange,
-  view,
-  onViewChange,
-  favoriteCount,
   resultCount,
 }: Props) {
   return (
-    <section className="sticky top-0 z-20 -mx-4 border-b border-line/70 bg-paper/85 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-          <label className="relative block min-w-0 flex-1">
+    <>
+      <header
+        className="sticky top-0 z-20 border-b border-line/70 bg-paper/95 backdrop-blur-xl"
+        style={{ paddingTop: 'max(0.35rem, env(safe-area-inset-top))' }}
+      >
+        <div className="mx-auto max-w-6xl space-y-2 px-3 pb-2.5 sm:px-6 lg:px-8">
+          <h1 className="font-display truncate pt-1 text-xl leading-tight font-bold text-ink sm:text-2xl">
+            {conferenceName}
+          </h1>
+
+          <label className="relative block min-w-0">
             <span className="sr-only">Search sessions</span>
-            <span className="pointer-events-none absolute inset-y-0 left-3 grid place-items-center text-ink/40">
-              <svg viewBox="0 0 24 24" className="size-4.5" fill="none" aria-hidden="true">
+            <span className="pointer-events-none absolute inset-y-0 left-3.5 grid place-items-center text-ink/40">
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" aria-hidden="true">
                 <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
                 <path d="m16 16 4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
               </svg>
@@ -50,31 +45,35 @@ export function Filters({
             <input
               value={query}
               onChange={(event) => onQueryChange(event.target.value)}
-              placeholder="Search talks, speakers, companies, rooms…"
-              className="w-full rounded-2xl border border-line bg-white/90 py-3 pr-4 pl-10 text-sm outline-none transition focus:border-leaf-deep focus:ring-4 focus:ring-leaf/30"
+              placeholder="Search talks, people, rooms…"
+              enterKeyHint="search"
+              autoCapitalize="off"
+              autoCorrect="off"
+              className="min-h-11 w-full rounded-2xl border border-line bg-white pr-4 pl-11 text-base outline-none transition focus:border-leaf-deep focus:ring-4 focus:ring-leaf/30"
             />
           </label>
+        </div>
+      </header>
 
-          <div className="flex flex-wrap gap-2">
-            <select
-              value={day}
-              onChange={(event) => onDayChange(event.target.value as string | 'all')}
-              className="rounded-2xl border border-line bg-white/90 px-3 py-3 text-sm outline-none focus:border-leaf-deep"
-              aria-label="Filter by day"
-            >
-              <option value="all">All days</option>
-              {days.map((item) => (
-                <option key={item.key} value={item.key}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-3 py-2.5 sm:px-6 lg:px-8">
+        <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <Chip active={day === 'all'} onClick={() => onDayChange('all')}>
+            All days
+          </Chip>
+          {days.map((item) => (
+            <Chip key={item.key} active={day === item.key} onClick={() => onDayChange(item.key)}>
+              {item.label}
+            </Chip>
+          ))}
+        </div>
 
+        <div className="flex items-center gap-2">
+          <label className="relative min-w-0 flex-1">
+            <span className="sr-only">Filter by room</span>
             <select
               value={room}
               onChange={(event) => onRoomChange(event.target.value as string | 'all')}
-              className="max-w-[14rem] rounded-2xl border border-line bg-white/90 px-3 py-3 text-sm outline-none focus:border-leaf-deep"
-              aria-label="Filter by room"
+              className="min-h-11 w-full appearance-none rounded-2xl border border-line bg-white px-3.5 pr-10 text-base outline-none focus:border-leaf-deep"
             >
               <option value="all">All rooms</option>
               {rooms.map((name) => (
@@ -83,35 +82,41 @@ export function Filters({
                 </option>
               ))}
             </select>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-2xl border border-line bg-white/80 p-1">
-            {views.map((item) => {
-              const active = view === item.id
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onViewChange(item.id)}
-                  className={`rounded-xl px-3.5 py-2 text-sm font-medium transition ${
-                    active ? 'bg-ink text-leaf' : 'text-ink/60 hover:text-ink'
-                  }`}
-                >
-                  {item.label}
-                  {item.id === 'favorites' && favoriteCount > 0 ? ` (${favoriteCount})` : ''}
-                </button>
-              )
-            })}
-          </div>
-
-          <p className="text-sm text-ink/55">
-            <span className="font-semibold text-ink">{resultCount}</span> session
-            {resultCount === 1 ? '' : 's'}
+            <span className="pointer-events-none absolute inset-y-0 right-3 grid place-items-center text-ink/40">
+              <svg viewBox="0 0 24 24" className="size-4" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </span>
+          </label>
+          <p className="shrink-0 rounded-2xl border border-line bg-white px-3 py-2.5 text-sm text-ink/60">
+            <span className="font-semibold text-ink">{resultCount}</span>
           </p>
         </div>
       </div>
-    </section>
+    </>
+  )
+}
+
+function Chip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean
+  onClick: () => void
+  children: string
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`min-h-9 shrink-0 rounded-full px-3.5 text-sm font-medium whitespace-nowrap transition ${
+        active
+          ? 'bg-ink text-leaf'
+          : 'border border-line bg-white text-ink/70 active:bg-mist'
+      }`}
+    >
+      {children}
+    </button>
   )
 }

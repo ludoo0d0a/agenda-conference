@@ -1,44 +1,100 @@
-const londonDate = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/London',
-  weekday: 'short',
-  day: 'numeric',
-  month: 'short',
-})
+const formatterCache = new Map<string, Intl.DateTimeFormat>()
 
-const londonDayLong = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/London',
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-})
+function formatter(timezone: string, options: Intl.DateTimeFormatOptions) {
+  const key = `${timezone}:${JSON.stringify(options)}`
+  let cached = formatterCache.get(key)
+  if (!cached) {
+    cached = new Intl.DateTimeFormat('en-GB', { timeZone: timezone, ...options })
+    formatterCache.set(key, cached)
+  }
+  return cached
+}
 
-const londonTime = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/London',
-  hour: '2-digit',
-  minute: '2-digit',
-  hour12: false,
-})
+function asDate(iso: string): Date | null {
+  const date = new Date(iso)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
+export function isValidDateKey(value: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && asDate(`${value}T12:00:00`) !== null
+}
 
 export function dayKey(iso: string): string {
   return iso.slice(0, 10)
 }
 
-export function formatDayShort(iso: string): string {
-  return londonDate.format(new Date(iso))
+export function formatDayShort(iso: string, timezone: string): string {
+  const date = asDate(iso)
+  if (!date) return iso.slice(0, 10) || '—'
+  return formatter(timezone, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }).format(date)
 }
 
-export function formatDayLong(iso: string): string {
-  return londonDayLong.format(new Date(iso))
+export function formatDayLong(iso: string, timezone: string): string {
+  const date = asDate(iso)
+  if (!date) return iso.slice(0, 10) || '—'
+  return formatter(timezone, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  }).format(date)
 }
 
-export function formatTime(iso: string): string {
-  return londonTime.format(new Date(iso))
+export function formatTime(iso: string, timezone: string): string {
+  const date = asDate(iso)
+  if (!date) return '--:--'
+  return formatter(timezone, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(date)
 }
 
-export function formatRange(start: string, end: string): string {
-  return `${formatTime(start)}–${formatTime(end)}`
+export function formatRange(start: string, end: string, timezone: string): string {
+  return `${formatTime(start, timezone)}–${formatTime(end, timezone)}`
 }
 
 export function durationMinutes(start: string, end: string): number {
-  return Math.round((new Date(end).getTime() - new Date(start).getTime()) / 60000)
+  const a = asDate(start)
+  const b = asDate(end)
+  if (!a || !b) return 0
+  return Math.round((b.getTime() - a.getTime()) / 60000)
+}
+
+export function formatDateSpan(dates: string[], timezone: string): string {
+  const valid = dates.filter(isValidDateKey)
+  if (valid.length === 0) return dates.join(', ') || 'Dates TBD'
+  if (valid.length === 1) {
+    return formatter(timezone, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    }).format(new Date(`${valid[0]}T12:00:00`))
+  }
+
+  const first = new Date(`${valid[0]}T12:00:00`)
+  const last = new Date(`${valid[valid.length - 1]}T12:00:00`)
+  const sameMonth =
+    first.getUTCFullYear() === last.getUTCFullYear() && first.getUTCMonth() === last.getUTCMonth()
+
+  if (sameMonth) {
+    const monthYear = formatter(timezone, { month: 'short', year: 'numeric' }).format(first)
+    const startDay = formatter(timezone, { day: 'numeric' }).format(first)
+    const endDay = formatter(timezone, { day: 'numeric' }).format(last)
+    return `${startDay}–${endDay} ${monthYear}`
+  }
+
+  const startLabel = formatter(timezone, {
+    day: 'numeric',
+    month: 'short',
+  }).format(first)
+  const endLabel = formatter(timezone, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(last)
+  return `${startLabel} – ${endLabel}`
 }

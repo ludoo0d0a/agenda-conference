@@ -27,20 +27,40 @@ export type Room = {
 }
 
 export type Conference = {
+  id: string
   name: string
   shortName: string
+  tagline: string
   venue: string
   city: string
   timezone: string
   dates: string[]
   website: string
   source: string
+  sessionizeEndpoint?: string
 }
 
 export type Agenda = {
   conference: Conference
   rooms: Room[]
+  /** Optional editable roster; merged with speakers embedded on sessions. */
+  speakers?: Speaker[]
   sessions: Session[]
+}
+
+export type ConferenceConfig = {
+  id: string
+  name: string
+  shortName: string
+  tagline: string
+  venue: string
+  city: string
+  timezone: string
+  dates: string[]
+  website: string
+  sessionizeEndpoint: string
+  companyQuestionId?: number
+  jobTitleQuestionId?: number
 }
 
 export type ViewMode = 'timeline' | 'rooms' | 'favorites'

@@ -14,10 +14,10 @@ export function FavoriteButton({ active, onToggle, label }: Props) {
         event.stopPropagation()
         onToggle()
       }}
-      className={`grid size-10 shrink-0 place-items-center rounded-full border transition duration-200 ${
+      className={`grid size-11 shrink-0 place-items-center rounded-full border transition duration-200 active:scale-95 sm:size-10 ${
         active
           ? 'border-leaf-deep bg-leaf text-ink pop-once'
-          : 'border-line bg-white/70 text-ink/45 hover:border-leaf-deep hover:text-leaf-deep'
+          : 'border-line bg-white text-ink/45 active:border-leaf-deep active:text-leaf-deep'
       }`}
     >
       <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">

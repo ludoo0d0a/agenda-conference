@@ -1,22 +1,29 @@
-import { formatDayLong, formatTime } from '../lib/format'
 import { groupByRoom, groupByTime } from '../lib/filter'
+import { formatDayLong, formatTime } from '../lib/format'
 import type { Session, ViewMode } from '../types'
 import { SessionCard } from './SessionCard'
 
 type Props = {
   sessions: Session[]
+  timezone: string
   view: ViewMode
   isFavorite: (id: string) => boolean
   onToggleFavorite: (id: string) => void
 }
 
-export function AgendaViews({ sessions, view, isFavorite, onToggleFavorite }: Props) {
+export function AgendaViews({
+  sessions,
+  timezone,
+  view,
+  isFavorite,
+  onToggleFavorite,
+}: Props) {
   if (sessions.length === 0) {
     return (
-      <div className="rise-in rounded-3xl border border-dashed border-fog bg-white/50 px-6 py-16 text-center">
-        <p className="font-display text-2xl font-bold text-ink">No sessions match</p>
+      <div className="rise-in rounded-3xl border border-dashed border-fog bg-white/60 px-5 py-12 text-center">
+        <p className="font-display text-xl font-bold text-ink sm:text-2xl">No sessions match</p>
         <p className="mt-2 text-sm text-ink/55">
-          Try another room, day, or clear the search. Favorites stay saved on this device.
+          Try another room, day, or clear search. Favorites stay on this device.
         </p>
       </div>
     )
@@ -25,21 +32,26 @@ export function AgendaViews({ sessions, view, isFavorite, onToggleFavorite }: Pr
   if (view === 'rooms') {
     const groups = groupByRoom(sessions)
     return (
-      <div className="space-y-10">
+      <div className="space-y-8">
         {groups.map((group, index) => (
           <section key={group.room} className="rise-in" style={{ animationDelay: `${index * 40}ms` }}>
-            <header className="mb-4 flex items-end justify-between gap-3 border-b border-line pb-3">
-              <div>
-                <p className="text-xs font-semibold tracking-[0.18em] text-leaf-deep uppercase">Room</p>
-                <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">{group.room}</h2>
+            <header className="mb-3 flex items-end justify-between gap-3 border-b border-line pb-2.5">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold tracking-[0.16em] text-leaf-deep uppercase">
+                  Room
+                </p>
+                <h2 className="font-display truncate text-xl font-bold text-ink sm:text-2xl">
+                  {group.room}
+                </h2>
               </div>
-              <p className="text-sm text-ink/50">{group.sessions.length} talks</p>
+              <p className="shrink-0 text-sm text-ink/50">{group.sessions.length}</p>
             </header>
-            <div className="grid gap-3">
+            <div className="grid gap-2.5">
               {group.sessions.map((session) => (
                 <SessionCard
                   key={session.id}
                   session={session}
+                  timezone={timezone}
                   favorite={isFavorite(session.id)}
                   onToggleFavorite={() => onToggleFavorite(session.id)}
                 />
@@ -55,33 +67,47 @@ export function AgendaViews({ sessions, view, isFavorite, onToggleFavorite }: Pr
   let lastDay = ''
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {groups.map((group, index) => {
         const day = group.start.slice(0, 10)
         const showDay = day !== lastDay
         lastDay = day
 
         return (
-          <div key={group.start} className="rise-in" style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}>
+          <div
+            key={group.start}
+            className="rise-in"
+            style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
+          >
             {showDay && (
-              <h2 className="mb-4 font-display text-2xl font-bold text-ink sm:text-3xl">
-                {formatDayLong(group.start)}
+              <h2 className="mb-3 font-display text-xl font-bold text-ink sm:text-2xl">
+                {formatDayLong(group.start, timezone)}
               </h2>
             )}
-            <div className="grid gap-3 md:grid-cols-[5.5rem_1fr]">
-              <div className="pt-1">
-                <p className="sticky top-36 font-display text-xl font-bold text-leaf-deep tabular-nums">
-                  {formatTime(group.start)}
+
+            {/* Mobile: time as a sticky chip above the slot */}
+            <div className="mb-2 flex items-center gap-2 md:hidden">
+              <p className="rounded-full bg-mist px-3 py-1 font-display text-sm font-bold text-leaf-deep tabular-nums">
+                {formatTime(group.start, timezone)}
+              </p>
+              <div className="h-px flex-1 bg-line" />
+            </div>
+
+            <div className="grid gap-2.5 md:grid-cols-[4.75rem_1fr]">
+              <div className="hidden pt-1 md:block">
+                <p className="sticky top-36 font-display text-lg font-bold text-leaf-deep tabular-nums">
+                  {formatTime(group.start, timezone)}
                 </p>
               </div>
-              <div className="grid gap-3">
+              <div className="grid gap-2.5">
                 {group.sessions.map((session) => (
                   <SessionCard
                     key={session.id}
                     session={session}
+                    timezone={timezone}
                     favorite={isFavorite(session.id)}
                     onToggleFavorite={() => onToggleFavorite(session.id)}
-                    compact={group.sessions.length > 1}
+                    showTime={false}
                   />
                 ))}
               </div>
