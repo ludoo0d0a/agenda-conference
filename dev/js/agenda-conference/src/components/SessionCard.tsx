@@ -40,9 +40,20 @@ export function SessionCard({
             )}
           </div>
 
-          <h3 className="font-display text-[1.05rem] leading-snug font-bold text-ink sm:text-lg">
-            {session.title}
-          </h3>
+          {hasDescription ? (
+            <button
+              type="button"
+              className="font-display w-full text-left text-[1.05rem] leading-snug font-bold text-ink active:text-leaf-deep sm:text-lg"
+              onClick={() => setExpanded((value) => !value)}
+              aria-expanded={expanded}
+            >
+              {session.title}
+            </button>
+          ) : (
+            <h3 className="font-display text-[1.05rem] leading-snug font-bold text-ink sm:text-lg">
+              {session.title}
+            </h3>
+          )}
 
           {session.speakers.length > 0 && (
             <ul className="mt-2.5 space-y-1.5">
@@ -88,20 +99,8 @@ export function SessionCard({
             </div>
           )}
 
-          {hasDescription && (
-            <>
-              <button
-                type="button"
-                className="mt-2.5 text-sm font-medium text-leaf-deep"
-                onClick={() => setExpanded((value) => !value)}
-                aria-expanded={expanded}
-              >
-                {expanded ? 'Hide description' : 'More details'}
-              </button>
-              {expanded && (
-                <p className="mt-2 text-sm leading-relaxed text-ink/65">{session.description}</p>
-              )}
-            </>
+          {hasDescription && expanded && (
+            <p className="mt-2.5 text-sm leading-relaxed text-ink/65">{session.description}</p>
           )}
         </div>
 
