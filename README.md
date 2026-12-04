@@ -22,9 +22,5 @@ chmod +x scripts/push-to-github.sh
 ./scripts/push-to-github.sh
 ```
 
-Change place, dates, and speakers in:
-
-- `dev/js/agenda-conference/src/config/conference.json`
-- `dev/js/agenda-conference/src/data/droidcon-london-2026.json`
-
-Details: [`dev/js/agenda-conference/README.md`](dev/js/agenda-conference/README.md).
+Each conference lives in one JSON file under `src/data/` (default:
+`src/data/droidcon-london-2026.json`).

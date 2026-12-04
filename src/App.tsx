@@ -3,13 +3,21 @@ import { AgendaViews } from './components/AgendaViews'
 import { BottomNav } from './components/BottomNav'
 import { Filters } from './components/Filters'
 import { SpeakerDetailSheet } from './components/SpeakerDetailSheet'
+import { SpeakersView } from './components/SpeakersView'
 import { useAgendaStore } from './hooks/useAgendaStore'
 import { useFavorites } from './hooks/useFavorites'
 import { filterSessions } from './lib/filter'
-import { sessionsForSpeaker, speakerById } from './lib/speakers'
 import { formatDayShort } from './lib/format'
 import { isConferenceDay, isPastSession } from './lib/liveSchedule'
-import type { ViewMode } from './types'
+import {
+  collectSpeakers,
+  groupSpeakers,
+  matchesSpeakerQuery,
+  sessionsForSpeaker,
+  skillsForSpeaker,
+  speakerById,
+} from './lib/speakers'
+import type { SpeakerGroupBy, ViewMode } from './types'
 
 const LIVE_TICK_MS = 60_000
 
@@ -22,12 +30,14 @@ export default function App() {
   const [room, setRoom] = useState<string | 'all'>('all')
   const [track, setTrack] = useState<string | 'all'>('all')
   const [view, setView] = useState<ViewMode>('timeline')
+  const [speakerGroupBy, setSpeakerGroupBy] = useState<SpeakerGroupBy>('company')
   const [speakerId, setSpeakerId] = useState<string | null>(null)
   const [nowMs, setNowMs] = useState(() => Date.now())
   const [showPastSessions, setShowPastSessions] = useState(false)
 
   const { conference } = agenda
   const timezone = conference.timezone || 'UTC'
+  const speakersMode = view === 'speakers'
 
   useEffect(() => {
     document.title = `${conference.shortName} Agenda`
@@ -40,7 +50,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
-  }, [view, day, room, track])
+  }, [view, day, room, track, speakerGroupBy])
 
   const sessionDays = useMemo(
     () =>
@@ -95,6 +105,29 @@ export default function App() {
     }))
   }, [agenda.sessions, timezone])
 
+  const allSpeakers = useMemo(() => collectSpeakers(agenda), [agenda])
+
+  const skillsById = useMemo(() => {
+    const map = new Map<string, string[]>()
+    for (const speaker of allSpeakers) {
+      map.set(speaker.id, skillsForSpeaker(agenda, speaker.id))
+    }
+    return map
+  }, [agenda, allSpeakers])
+
+  const filteredSpeakers = useMemo(
+    () =>
+      allSpeakers.filter((speaker) =>
+        matchesSpeakerQuery(speaker, query, skillsById.get(speaker.id) ?? []),
+      ),
+    [allSpeakers, query, skillsById],
+  )
+
+  const speakerGroups = useMemo(
+    () => groupSpeakers(filteredSpeakers, speakerGroupBy, skillsById),
+    [filteredSpeakers, speakerGroupBy, skillsById],
+  )
+
   const selectedSpeaker = useMemo(
     () => (speakerId ? speakerById(agenda, speakerId) : undefined),
     [agenda, speakerId],
@@ -129,7 +162,8 @@ export default function App() {
           onRoomChange={setRoom}
           track={track}
           onTrackChange={setTrack}
-          resultCount={filtered.length}
+          resultCount={speakersMode ? filteredSpeakers.length : filtered.length}
+          speakersMode={speakersMode}
           liveMode={liveMode}
           showPastSessions={showPastSessions}
           pastHiddenCount={pastHiddenCount}
@@ -137,18 +171,29 @@ export default function App() {
         />
 
         <div className="px-3 pt-3 pb-6 sm:px-6 sm:pt-4 lg:px-8">
-          <AgendaViews
-            sessions={filtered}
-            timezone={timezone}
-            nowMs={nowMs}
-            view={view}
-            isFavorite={isFavorite}
-            onToggleFavorite={toggleFavorite}
-            liveMode={liveMode}
-            activeTrack={track}
-            onTrackFilter={(name) => setTrack((current) => (current === name ? 'all' : name))}
-            onSpeakerSelect={setSpeakerId}
-          />
+          {speakersMode ? (
+            <SpeakersView
+              groups={speakerGroups}
+              groupBy={speakerGroupBy}
+              onGroupByChange={setSpeakerGroupBy}
+              speakerCount={filteredSpeakers.length}
+              onSpeakerSelect={setSpeakerId}
+              skillsById={skillsById}
+            />
+          ) : (
+            <AgendaViews
+              sessions={filtered}
+              timezone={timezone}
+              nowMs={nowMs}
+              view={view}
+              isFavorite={isFavorite}
+              onToggleFavorite={toggleFavorite}
+              liveMode={liveMode}
+              activeTrack={track}
+              onTrackFilter={(name) => setTrack((current) => (current === name ? 'all' : name))}
+              onSpeakerSelect={setSpeakerId}
+            />
+          )}
         </div>
       </main>
 
@@ -169,7 +214,6 @@ export default function App() {
         isFavorite={isFavorite}
         onToggleFavorite={toggleFavorite}
       />
-
     </div>
   )
 }

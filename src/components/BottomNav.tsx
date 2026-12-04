@@ -5,13 +5,14 @@ type Props = {
   onViewChange: (view: ViewMode) => void
 }
 
-const items: Array<{ id: ViewMode; label: string; icon: 'time' | 'room' | 'star' }> = [
+const items: Array<{ id: ViewMode; label: string; icon: 'time' | 'room' | 'people' | 'star' }> = [
   { id: 'timeline', label: 'Time', icon: 'time' },
   { id: 'rooms', label: 'Rooms', icon: 'room' },
+  { id: 'speakers', label: 'Speakers', icon: 'people' },
   { id: 'favorites', label: 'Favorites', icon: 'star' },
 ]
 
-function Icon({ name, active }: { name: 'time' | 'room' | 'star'; active?: boolean }) {
+function Icon({ name, active }: { name: 'time' | 'room' | 'people' | 'star'; active?: boolean }) {
   const stroke = active ? 'currentColor' : 'currentColor'
   if (name === 'time') {
     return (
@@ -31,6 +32,26 @@ function Icon({ name, active }: { name: 'time' | 'room' | 'star'; active?: boole
           strokeLinejoin="round"
         />
         <path d="M9 19v-6h6v6" stroke={stroke} strokeWidth="1.8" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+  if (name === 'people') {
+    return (
+      <svg viewBox="0 0 24 24" className="size-5" fill="none" aria-hidden="true">
+        <circle cx="9" cy="8" r="3.2" stroke={stroke} strokeWidth="1.8" />
+        <path
+          d="M3.5 18.5c.8-2.8 2.9-4.2 5.5-4.2s4.7 1.4 5.5 4.2"
+          stroke={stroke}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <circle cx="16.5" cy="9" r="2.4" stroke={stroke} strokeWidth="1.8" />
+        <path
+          d="M15.2 14.2c1.9.3 3.5 1.4 4.3 3.3"
+          stroke={stroke}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
       </svg>
     )
   }
@@ -54,7 +75,7 @@ export function BottomNav({ view, onViewChange }: Props) {
       style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
       aria-label="Primary"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-3 gap-1 px-2 pt-2">
+      <div className="mx-auto grid max-w-6xl grid-cols-4 gap-1 px-2 pt-2">
         {items.map((item) => {
           const active = view === item.id
           return (

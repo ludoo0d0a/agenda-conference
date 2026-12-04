@@ -1,12 +1,18 @@
-import conferenceConfig from '../config/conference.json' with { type: 'json' }
 import bundled from '../data/droidcon-london-2026.json' with { type: 'json' }
-import type { Agenda, Conference, ConferenceConfig, Speaker, Session } from '../types'
+import type { Agenda, Conference, Speaker, Session } from '../types'
 
-const config = conferenceConfig as ConferenceConfig
-
-type DroidconBundle = {
-  meta: { sessionize: { views: { all: string } } }
-  conference: Omit<Conference, 'source'>
+type ConferenceBundle = {
+  meta?: {
+    sessionize?: {
+      views?: { all?: string }
+      endpoint?: string
+    }
+  }
+  conference: Omit<Conference, 'source'> & {
+    sessionizeEndpoint?: string
+    companyQuestionId?: number
+    jobTitleQuestionId?: number
+  }
   rooms: Agenda['rooms']
   speakers: Speaker[]
   sessions: Array<
@@ -17,16 +23,18 @@ type DroidconBundle = {
   >
 }
 
-const bundle = bundled as DroidconBundle
+const bundle = bundled as ConferenceBundle
 
 export function buildDefaultAgenda(): Agenda {
-  const sessionizeAll = bundle.meta?.sessionize?.views?.all
+  const endpoint = bundle.conference.sessionizeEndpoint
+  const sessionizeAll =
+    bundle.meta?.sessionize?.views?.all ||
+    (endpoint ? `https://sessionize.com/api/v2/${endpoint}/view/All` : '')
 
   const conference: Conference = {
     ...bundle.conference,
-    logoUrl: bundle.conference.logoUrl ?? config.logoUrl,
-    source: sessionizeAll || `https://sessionize.com/api/v2/${config.sessionizeEndpoint}/view/All`,
-    sessionizeEndpoint: bundle.conference.sessionizeEndpoint ?? config.sessionizeEndpoint,
+    source: sessionizeAll,
+    sessionizeEndpoint: endpoint,
   }
 
   return {
@@ -53,5 +61,4 @@ export function favoritesKeyFor(conferenceId: string): string {
   return `agenda-conference:${conferenceId}:favorites`
 }
 
-export { config as bundledConferenceConfig }
-export { bundle as droidconBundle }
+export { bundle as conferenceBundle }

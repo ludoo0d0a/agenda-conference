@@ -32,7 +32,9 @@
     ],
     "website": "https://london.droidcon.com/",
     "logoUrl": "/logos/droidcon-icon.png",
-    "sessionizeEndpoint": "quzwtqk1"
+    "sessionizeEndpoint": "quzwtqk1",
+    "companyQuestionId": 131548,
+    "jobTitleQuestionId": 131550
   },
   "sessionize": {
     "categories": [

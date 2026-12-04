@@ -1,4 +1,19 @@
-import type { Agenda, Session, Speaker } from '../types'
+import type { Agenda, Session, Speaker, SpeakerGroupBy } from '../types'
+
+/** Session format / level labels — not useful as “skills” for grouping. */
+const NON_SKILL_TRACKS = new Set(
+  [
+    'session',
+    'lightning talk',
+    'workshop',
+    'panel discussion',
+    'unconference-roundtable',
+    'introductory and overview',
+    'intermediate',
+    'advanced',
+    'expert',
+  ].map((value) => value.toLowerCase()),
+)
 
 function mergeSpeaker(existing: Speaker | undefined, next: Speaker): Speaker {
   if (!existing) return { ...next }
@@ -28,6 +43,85 @@ export function collectSpeakers(agenda: Agenda): Speaker[] {
     }
   }
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name))
+}
+
+export function normalizeCompany(company: string | undefined): string {
+  const value = company?.trim() || ''
+  if (!value || value === '-' || value === '—' || value === '–') return 'Independent'
+  return value
+}
+
+export function skillsForSpeaker(agenda: Agenda, speakerId: string): string[] {
+  const skills = new Set<string>()
+  for (const session of agenda.sessions) {
+    if (session.isService) continue
+    if (!session.speakers.some((speaker) => speaker.id === speakerId)) continue
+    for (const track of session.tracks) {
+      if (!track || NON_SKILL_TRACKS.has(track.toLowerCase())) continue
+      skills.add(track)
+    }
+  }
+  return [...skills].sort((a, b) => a.localeCompare(b))
+}
+
+export function matchesSpeakerQuery(
+  speaker: Speaker,
+  query: string,
+  skills: string[],
+): boolean {
+  const q = query.trim().toLowerCase()
+  if (!q) return true
+  const haystack = [
+    speaker.name,
+    speaker.company,
+    speaker.title,
+    speaker.tagLine,
+    speaker.bio,
+    ...skills,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase()
+  return q.split(/\s+/).every((token) => haystack.includes(token))
+}
+
+export function groupSpeakers(
+  speakers: Speaker[],
+  groupBy: SpeakerGroupBy,
+  skillsById: Map<string, string[]>,
+): Array<{ key: string; label: string; speakers: Speaker[] }> {
+  const map = new Map<string, Speaker[]>()
+
+  for (const speaker of speakers) {
+    const keys =
+      groupBy === 'company'
+        ? [normalizeCompany(speaker.company)]
+        : skillsById.get(speaker.id)?.length
+          ? (skillsById.get(speaker.id) as string[])
+          : ['Other']
+
+    for (const key of keys) {
+      const list = map.get(key) ?? []
+      if (!list.some((item) => item.id === speaker.id)) list.push(speaker)
+      map.set(key, list)
+    }
+  }
+
+  const trailer = new Set(['Other', 'Independent'])
+
+  return [...map.entries()]
+    .sort(([a], [b]) => {
+      const aTrail = trailer.has(a)
+      const bTrail = trailer.has(b)
+      if (aTrail !== bTrail) return aTrail ? 1 : -1
+      const byCount = map.get(b)!.length - map.get(a)!.length
+      return byCount || a.localeCompare(b)
+    })
+    .map(([key, group]) => ({
+      key,
+      label: key,
+      speakers: group.sort((a, b) => a.name.localeCompare(b.name)),
+    }))
 }
 
 export function speakerById(agenda: Agenda, speakerId: string): Speaker | undefined {

@@ -51,6 +51,9 @@ export type Conference = {
   logoUrl?: string
   source: string
   sessionizeEndpoint?: string
+  /** Sessionize question ids used when fetching/enriching speaker profiles. */
+  companyQuestionId?: number
+  jobTitleQuestionId?: number
 }
 
 export type Agenda = {
@@ -61,20 +64,6 @@ export type Agenda = {
   sessions: Session[]
 }
 
-export type ConferenceConfig = {
-  id: string
-  name: string
-  shortName: string
-  tagline: string
-  venue: string
-  city: string
-  timezone: string
-  dates: string[]
-  website: string
-  logoUrl?: string
-  sessionizeEndpoint: string
-  companyQuestionId?: number
-  jobTitleQuestionId?: number
-}
+export type ViewMode = 'timeline' | 'rooms' | 'speakers' | 'favorites'
 
-export type ViewMode = 'timeline' | 'rooms' | 'favorites'
+export type SpeakerGroupBy = 'company' | 'skills'
