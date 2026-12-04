@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { VIEW_PATHS } from '../lib/routes'
 import { Chip, ChipRow } from './Chip'
@@ -49,9 +50,32 @@ export function Filters({
   pastHiddenCount = 0,
   onToggleShowPast,
 }: Props) {
+  const headerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+
+    const syncOffset = () => {
+      document.documentElement.style.setProperty(
+        '--filters-sticky-offset',
+        `${el.offsetHeight}px`,
+      )
+    }
+
+    syncOffset()
+    const observer = new ResizeObserver(syncOffset)
+    observer.observe(el)
+    return () => {
+      observer.disconnect()
+      document.documentElement.style.removeProperty('--filters-sticky-offset')
+    }
+  }, [])
+
   return (
     <>
       <header
+        ref={headerRef}
         className="sticky top-0 z-20 overflow-x-clip border-b border-line/70 bg-paper/95 backdrop-blur-xl"
         style={{ paddingTop: 'max(0.35rem, env(safe-area-inset-top))' }}
       >

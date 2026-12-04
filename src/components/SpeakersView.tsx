@@ -58,21 +58,24 @@ export function SpeakersView({
               className="rise-in"
               style={{ animationDelay: `${Math.min(index, 10) * 35}ms` }}
             >
-              <header className="mb-3 flex items-end justify-between gap-3 border-b border-line pb-2.5">
+              <header
+                className="sticky z-10 -mx-3 mb-2 flex items-end justify-between gap-3 border-b border-line/70 bg-paper/95 px-3 py-2 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+                style={{ top: 'var(--filters-sticky-offset, 0px)' }}
+              >
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold tracking-[0.16em] text-leaf-deep uppercase">
+                  <p className="text-[10px] font-semibold tracking-[0.16em] text-leaf-deep uppercase">
                     {groupBy === 'company' ? 'Company' : 'Skill'}
                   </p>
                   {groupBy === 'company' && onCompanySelect ? (
                     <button
                       type="button"
                       onClick={() => onCompanySelect(group.label)}
-                      className="font-display truncate text-left text-xl font-bold text-ink underline-offset-2 hover:text-leaf-deep hover:underline sm:text-2xl"
+                      className="font-display truncate text-left text-lg font-bold text-ink underline-offset-2 hover:text-leaf-deep hover:underline sm:text-xl"
                     >
                       {group.label}
                     </button>
                   ) : (
-                    <h2 className="font-display truncate text-xl font-bold text-ink sm:text-2xl">
+                    <h2 className="font-display truncate text-lg font-bold text-ink sm:text-xl">
                       {group.label}
                     </h2>
                   )}
