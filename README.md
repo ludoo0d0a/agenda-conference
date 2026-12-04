@@ -1,34 +1,57 @@
 # Conference agenda
 
-Configurable searchable agenda web app (default data: droidcon London 2026).
+Searchable conference agenda (default data: **droidcon London 2026**).
 
-**Remote:** [github.com/ludoo0d0a/agenda-conference](https://github.com/ludoo0d0a/agenda-conference)
+- **Live:** [droidcon2026.geoking.fr](https://droidcon2026.geoking.fr)
+- **Repo:** [github.com/ludoo0d0a/agenda-conference](https://github.com/ludoo0d0a/agenda-conference)
+
+## Features
+
+- Timeline, rooms, speakers, and favorites views
+- Multi-select day / room / track filters (URL query params)
+- Sticky group headers while scrolling
+- Speaker & company detail sheets
+- PWA (installable, offline app shell)
+- Favorites stored on-device (`localStorage`)
+- Times displayed in **UTC**
+
+## Develop
 
 ```bash
 npm install
 npm run dev
 ```
 
-Production: [https://droidcon2026.geoking.fr](https://droidcon2026.geoking.fr)
+## Deploy
 
-Pushes to `main` deploy via GitHub Actions (`.github/workflows/deploy.yml`). Required repo secrets:
+Pushes to `main` deploy via GitHub Actions (`.github/workflows/deploy.yml`).
 
-- `CLOUDFLARE_API_TOKEN` — Workers edit token
-- `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account id
+Repo secrets:
+
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+
+Manual deploy:
 
 ```bash
 npm run deploy
 ```
 
-Routable pages (bookmark / reload safe):
+Also available at [droidcon2026.ludovic-valente.workers.dev](https://droidcon2026.ludovic-valente.workers.dev).
+
+## Routes
 
 - `/timeline`, `/rooms`, `/speakers`, `/favorites`
 - `/speakers/:speakerId`
 - `/companies/:companyName`
 
-Filters live in the query string (`q`, `day`, `room`, `track`, `group`, `past`).
+Filters live in the query string: `q`, `day`, `room`, `track`, `group`, `past` (comma-separated for multi-select).
 
-Refresh Sessionize + all website speaker profiles into one JSON:
+## Data
+
+Each conference is one JSON file under `src/data/` (default: `src/data/droidcon-london-2026.json`). Speakers store `company` and `title` directly.
+
+Refresh Sessionize + website speaker profiles:
 
 ```bash
 npm run fetch-droidcon
@@ -41,12 +64,9 @@ npm run fetch-website-speaker -- https://london.droidcon.com/droidcon-new26-spea
 npm run fetch-website-speaker -- connor-hack
 ```
 
-Each conference lives in one JSON file under `src/data/` (default:
-`src/data/droidcon-london-2026.json`).
+## TODO
 
-Push `main` to GitHub (requires `gh auth login` or `GITHUB_TOKEN` with `repo` scope):
-
-```bash
-chmod +x scripts/push-to-github.sh
-./scripts/push-to-github.sh
-```
+- **Support other conferences** — pick / switch among multiple JSON bundles under `src/data/` (not only droidcon London 2026)
+- Generic Sessionize fetch (conference config: endpoint, timezone, branding) without droidcon-specific website scraping
+- Optional conference switcher in the UI (and deep link / subdomain per event)
+- Keep favorites scoped per `conference.id` when switching
