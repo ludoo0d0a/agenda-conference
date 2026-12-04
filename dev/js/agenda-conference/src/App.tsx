@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import agenda from './data/agenda.json' with { type: 'json' }
 import { AgendaViews } from './components/AgendaViews'
 import { Filters } from './components/Filters'
@@ -15,6 +15,10 @@ export default function App() {
   const [room, setRoom] = useState<string | 'all'>('all')
   const [view, setView] = useState<ViewMode>('timeline')
   const { favoriteIds, isFavorite, toggleFavorite, count } = useFavorites()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
+  }, [view, day, room])
 
   const days = useMemo(() => {
     const keys = [...new Set(data.sessions.map((session) => session.startsAt.slice(0, 10)))].sort()
