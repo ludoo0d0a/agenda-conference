@@ -1,4 +1,5 @@
 import type { Session } from '../types'
+import { asDate } from './format'
 
 export function todayKeyInTimezone(timezone: string, when = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
@@ -22,11 +23,11 @@ export function isConferenceDay(
 }
 
 export function sessionEndMs(session: Session): number {
-  return new Date(session.endsAt).getTime()
+  return asDate(session.endsAt)?.getTime() ?? Number.NaN
 }
 
 export function sessionStartMs(session: Session): number {
-  return new Date(session.startsAt).getTime()
+  return asDate(session.startsAt)?.getTime() ?? Number.NaN
 }
 
 /** Session has fully ended. */

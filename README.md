@@ -2,12 +2,7 @@
 
 Configurable searchable agenda web app (default data: droidcon London 2026).
 
-**Remotes**
-
-| Remote | URL |
-| --- | --- |
-| Origin (Cursor) | `https://origin.cursor.com/ludovic-valente/agenda-conference.git` |
-| GitHub | `https://github.com/ludoo0d0a/agenda-conference.git` |
+**Remote:** [github.com/ludoo0d0a/agenda-conference](https://github.com/ludoo0d0a/agenda-conference)
 
 ```bash
 npm install
@@ -15,6 +10,11 @@ npm run dev
 ```
 
 Production: [https://droidcon2026.geoking.fr](https://droidcon2026.geoking.fr)
+
+Pushes to `main` deploy via GitHub Actions (`.github/workflows/deploy.yml`). Required repo secrets:
+
+- `CLOUDFLARE_API_TOKEN` — Workers edit token
+- `CLOUDFLARE_ACCOUNT_ID` — Cloudflare account id
 
 ```bash
 npm run deploy

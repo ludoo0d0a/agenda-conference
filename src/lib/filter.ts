@@ -1,5 +1,5 @@
 import type { Session } from '../types'
-import { dayKey } from './format'
+import { asDate, dayKey } from './format'
 
 export function matchesQuery(session: Session, query: string): boolean {
   const q = query.trim().toLowerCase()
@@ -35,7 +35,8 @@ export function filterSessions(
   return sessions.filter((session) => {
     if (opts.hideService && session.isService) return false
     if (opts.hidePast && opts.nowMs !== undefined) {
-      if (new Date(session.endsAt).getTime() < opts.nowMs) return false
+      const ends = asDate(session.endsAt)
+      if (ends && ends.getTime() < opts.nowMs) return false
     }
     if (opts.days.length > 0 && !opts.days.includes(dayKey(session.startsAt))) return false
     if (opts.rooms.length > 0 && !opts.rooms.includes(session.room)) return false

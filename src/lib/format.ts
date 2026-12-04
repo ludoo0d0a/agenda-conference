@@ -10,8 +10,13 @@ function formatter(timezone: string, options: Intl.DateTimeFormatOptions) {
   return cached
 }
 
-function asDate(iso: string): Date | null {
-  const date = new Date(iso)
+/** Sessionize wall times arrive without offset — treat those as UTC. */
+export function asDate(iso: string): Date | null {
+  const raw = iso.trim()
+  if (!raw) return null
+  const normalized =
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(raw) ? `${raw}Z` : raw
+  const date = new Date(normalized)
   return Number.isNaN(date.getTime()) ? null : date
 }
 

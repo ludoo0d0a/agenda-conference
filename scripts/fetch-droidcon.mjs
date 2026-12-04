@@ -30,7 +30,7 @@ const FALLBACK_CONFERENCE = {
     'Searchable schedule across every room — star the talks you want, filter by day or room, and keep your plan on this device.',
   venue: 'Business Design Centre',
   city: 'London',
-  timezone: 'Europe/London',
+  timezone: 'UTC',
   dates: ['2026-12-10', '2026-12-11'],
   website: 'https://london.droidcon.com/',
   logoUrl: '/logos/droidcon-icon.png',
