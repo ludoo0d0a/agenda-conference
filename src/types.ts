@@ -51,9 +51,6 @@ export type Conference = {
   logoUrl?: string
   source: string
   sessionizeEndpoint?: string
-  /** Sessionize question ids used when fetching/enriching speaker profiles. */
-  companyQuestionId?: number
-  jobTitleQuestionId?: number
 }
 
 export type Agenda = {

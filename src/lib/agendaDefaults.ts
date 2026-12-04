@@ -10,8 +10,6 @@ type ConferenceBundle = {
   }
   conference: Omit<Conference, 'source'> & {
     sessionizeEndpoint?: string
-    companyQuestionId?: number
-    jobTitleQuestionId?: number
   }
   rooms: Agenda['rooms']
   speakers: Speaker[]

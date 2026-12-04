@@ -52,7 +52,6 @@ export function parseWebsiteSpeaker(html, pageUrl) {
     links: mapLinks(row.links),
     isTopSpeaker: Boolean(row.isTopSpeaker),
     categories: row.categories ?? row.category ?? undefined,
-    questionAnswers: row.questionAnswers ?? undefined,
     websiteSessions,
   }
 }

@@ -35,9 +35,11 @@ const FALLBACK_CONFERENCE = {
   website: 'https://london.droidcon.com/',
   logoUrl: '/logos/droidcon-icon.png',
   sessionizeEndpoint: 'quzwtqk1',
-  companyQuestionId: 131548,
-  jobTitleQuestionId: 131550,
 }
+
+/** Sessionize custom questions mapped once at fetch time into company/title. */
+const SESSIONIZE_COMPANY_QUESTION_ID = 131548
+const SESSIONIZE_JOB_TITLE_QUESTION_ID = 131550
 
 async function loadConference() {
   try {
@@ -48,12 +50,18 @@ async function loadConference() {
   }
 }
 
-function companyOf(speaker, companyQuestionId) {
+function answerFor(speaker, questionId) {
   for (const answer of speaker.questionAnswers || []) {
-    if (answer.questionId === companyQuestionId && answer.answerValue) {
+    if (answer.questionId === questionId && answer.answerValue) {
       return String(answer.answerValue).trim()
     }
   }
+  return ''
+}
+
+function companyOf(speaker) {
+  const fromQuestions = answerFor(speaker, SESSIONIZE_COMPANY_QUESTION_ID)
+  if (fromQuestions) return fromQuestions
   const tag = String(speaker.tagLine || '').trim()
   for (const sep of [' at ', ' @ ', ' – ', ' — ']) {
     if (tag.includes(sep)) return tag.split(sep).at(-1).split('&')[0].trim()
@@ -65,13 +73,11 @@ function companyOf(speaker, companyQuestionId) {
   return tag
 }
 
-function titleOf(speaker, jobTitleQuestionId) {
-  for (const answer of speaker.questionAnswers || []) {
-    if (answer.questionId === jobTitleQuestionId && answer.answerValue) {
-      return String(answer.answerValue).trim()
-    }
-  }
-  return String(speaker.jobTitle || speaker.tagLine || '').trim()
+function titleOf(speaker) {
+  return (
+    answerFor(speaker, SESSIONIZE_JOB_TITLE_QUESTION_ID) ||
+    String(speaker.jobTitle || speaker.tagLine || '').trim()
+  )
 }
 
 async function fetchText(url) {
@@ -149,10 +155,8 @@ function buildSpeaker(sessionizeSpeaker) {
     (website?.bio && website.bio.length > (sessionizeSpeaker.bio || '').length
       ? website.bio
       : String(sessionizeSpeaker.bio || '').trim()) || undefined
-  const company =
-    companyOf(sessionizeSpeaker, config.companyQuestionId) || website?.company || ''
-  const title =
-    titleOf(sessionizeSpeaker, config.jobTitleQuestionId) || website?.jobTitle || ''
+  const company = companyOf(sessionizeSpeaker) || website?.company || ''
+  const title = titleOf(sessionizeSpeaker) || website?.jobTitle || ''
 
   return {
     id: sessionizeSpeaker.id,
@@ -171,7 +175,6 @@ function buildSpeaker(sessionizeSpeaker) {
     websiteProfileUrl: website?.websiteProfileUrl,
     websiteSlug: website?.websiteSlug,
     categories: website?.categories,
-    questionAnswers: sessionizeSpeaker.questionAnswers ?? website?.questionAnswers,
     websiteSessions: website?.websiteSessions?.length ? website.websiteSessions : undefined,
     sessionIds: (() => {
       const ids = sessionIdsFromSessionize(sessionizeSpeaker.sessions)
@@ -240,12 +243,6 @@ const bundle = {
     website: config.website,
     ...(config.logoUrl ? { logoUrl: config.logoUrl } : {}),
     sessionizeEndpoint: endpoint,
-    ...(config.companyQuestionId != null
-      ? { companyQuestionId: config.companyQuestionId }
-      : {}),
-    ...(config.jobTitleQuestionId != null
-      ? { jobTitleQuestionId: config.jobTitleQuestionId }
-      : {}),
   },
   sessionize: {
     categories: sessionizePayload.categories ?? [],
