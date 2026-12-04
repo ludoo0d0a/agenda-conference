@@ -37,8 +37,6 @@ Manual deploy:
 npm run deploy
 ```
 
-Also available at [droidcon2026.ludovic-valente.workers.dev](https://droidcon2026.ludovic-valente.workers.dev).
-
 ## Routes
 
 - `/timeline`, `/rooms`, `/speakers`, `/favorites`
@@ -70,3 +68,7 @@ npm run fetch-website-speaker -- connor-hack
 - Generic Sessionize fetch (conference config: endpoint, timezone, branding) without droidcon-specific website scraping
 - Optional conference switcher in the UI (and deep link / subdomain per event)
 - Keep favorites scoped per `conference.id` when switching
+- Question / vote system per session (public → speaker and speaker → public)
+- Remotely saved favorite sessions
+- Remotely saved favorite speakers
+- OAuth2 sign-in
