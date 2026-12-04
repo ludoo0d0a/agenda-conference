@@ -74,11 +74,25 @@ export function SessionCard({
           {hasDescription ? (
             <button
               type="button"
-              className="font-display w-full text-left text-[1.05rem] leading-snug font-bold text-ink active:text-leaf-deep sm:text-lg"
+              className="font-display flex w-full items-start gap-2 text-left text-[1.05rem] leading-snug font-bold text-ink active:text-leaf-deep sm:text-lg"
               onClick={() => setExpanded((value) => !value)}
               aria-expanded={expanded}
             >
-              {session.title}
+              <span className="min-w-0 flex-1">{session.title}</span>
+              <svg
+                viewBox="0 0 24 24"
+                className={`mt-0.5 size-5 shrink-0 text-ink/35 transition-transform ${expanded ? 'rotate-180' : ''}`}
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="m6 9 6 6 6-6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
           ) : (
             <h3

@@ -304,34 +304,35 @@ export function ConfigPanel({
                 {filteredSpeakers.map((speaker) => (
                   <div
                     key={speaker.id}
-                    className="grid gap-2 rounded-2xl border border-line bg-white/90 p-3"
+                    className="grid gap-2.5 rounded-2xl border border-line bg-white/90 p-3"
                   >
-                    <input
-                      className={inputClass}
-                      aria-label="Speaker name"
-                      value={speaker.name}
-                      onChange={(event) =>
-                        onUpdateSpeaker({ ...speaker, name: event.target.value })
-                      }
-                    />
-                    <input
-                      className={inputClass}
-                      aria-label="Company"
-                      placeholder="Company"
-                      value={speaker.company}
-                      onChange={(event) =>
-                        onUpdateSpeaker({ ...speaker, company: event.target.value })
-                      }
-                    />
-                    <input
-                      className={inputClass}
-                      aria-label="Title"
-                      placeholder="Title"
-                      value={speaker.title}
-                      onChange={(event) =>
-                        onUpdateSpeaker({ ...speaker, title: event.target.value })
-                      }
-                    />
+                    <Field label="Name">
+                      <input
+                        className={inputClass}
+                        value={speaker.name}
+                        onChange={(event) =>
+                          onUpdateSpeaker({ ...speaker, name: event.target.value })
+                        }
+                      />
+                    </Field>
+                    <Field label="Company">
+                      <input
+                        className={inputClass}
+                        value={speaker.company}
+                        onChange={(event) =>
+                          onUpdateSpeaker({ ...speaker, company: event.target.value })
+                        }
+                      />
+                    </Field>
+                    <Field label="Title">
+                      <input
+                        className={inputClass}
+                        value={speaker.title}
+                        onChange={(event) =>
+                          onUpdateSpeaker({ ...speaker, title: event.target.value })
+                        }
+                      />
+                    </Field>
                     <button
                       type="button"
                       onClick={() => onDeleteSpeaker(speaker.id)}
