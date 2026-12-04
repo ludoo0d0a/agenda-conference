@@ -27,10 +27,15 @@ export function filterSessions(
     favoritesOnly: boolean
     favoriteIds: Set<string>
     hideService: boolean
+    nowMs?: number
+    hidePast?: boolean
   },
 ): Session[] {
   return sessions.filter((session) => {
     if (opts.hideService && session.isService) return false
+    if (opts.hidePast && opts.nowMs !== undefined) {
+      if (new Date(session.endsAt).getTime() < opts.nowMs) return false
+    }
     if (opts.day !== 'all' && dayKey(session.startsAt) !== opts.day) return false
     if (opts.room !== 'all' && session.room !== opts.room) return false
     if (opts.favoritesOnly && !opts.favoriteIds.has(session.id)) return false

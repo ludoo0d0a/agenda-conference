@@ -9,6 +9,8 @@ type Props = {
   favorite: boolean
   onToggleFavorite: () => void
   showTime?: boolean
+  past?: boolean
+  live?: boolean
 }
 
 export function SessionCard({
@@ -17,25 +19,48 @@ export function SessionCard({
   favorite,
   onToggleFavorite,
   showTime = true,
+  past = false,
+  live = false,
 }: Props) {
   const [expanded, setExpanded] = useState(false)
   const mins = durationMinutes(session.startsAt, session.endsAt)
-  const hasDescription = Boolean(session.description)
+  const hasDescription = Boolean(session.description) && !past
 
   return (
-    <article className="relative overflow-hidden rounded-2xl border border-line/80 bg-white/90 p-3.5 shadow-[0_10px_30px_-24px_rgba(11,15,12,0.55)] active:border-leaf-deep/50 sm:p-4">
+    <article
+      className={`relative overflow-hidden rounded-2xl border p-3.5 shadow-[0_10px_30px_-24px_rgba(11,15,12,0.55)] sm:p-4 ${
+        past
+          ? 'border-line/60 bg-white/50 opacity-70'
+          : live
+            ? 'border-leaf-deep bg-white ring-2 ring-leaf/45'
+            : 'border-line/80 bg-white/90 active:border-leaf-deep/50'
+      }`}
+      aria-disabled={past || undefined}
+    >
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-ink/55 sm:text-xs">
+            {live && (
+              <span className="rounded-md bg-leaf-deep px-2 py-0.5 font-semibold text-white">
+                Now
+              </span>
+            )}
+            {past && (
+              <span className="rounded-md bg-mist px-2 py-0.5 text-ink/45">Ended</span>
+            )}
             {showTime && (
-              <span className="rounded-md bg-ink px-2 py-0.5 text-leaf tabular-nums">
+              <span
+                className={`rounded-md px-2 py-0.5 tabular-nums ${
+                  past ? 'bg-mist text-ink/45' : 'bg-ink text-leaf'
+                }`}
+              >
                 {formatRange(session.startsAt, session.endsAt, timezone)}
               </span>
             )}
             <span className="truncate">{session.room}</span>
             <span aria-hidden="true">·</span>
             <span>{mins}m</span>
-            {session.isPlenum && (
+            {session.isPlenum && !past && (
               <span className="rounded-md bg-mist px-2 py-0.5 text-leaf-deep">Keynote</span>
             )}
           </div>
@@ -50,7 +75,11 @@ export function SessionCard({
               {session.title}
             </button>
           ) : (
-            <h3 className="font-display text-[1.05rem] leading-snug font-bold text-ink sm:text-lg">
+            <h3
+              className={`font-display text-[1.05rem] leading-snug font-bold sm:text-lg ${
+                past ? 'text-ink/45' : 'text-ink'
+              }`}
+            >
               {session.title}
             </h3>
           )}
@@ -63,7 +92,8 @@ export function SessionCard({
                     <img
                       src={speaker.photo}
                       alt=""
-                      className="size-9 rounded-full object-cover ring-2 ring-mist sm:size-8"
+                      className={`size-9 rounded-full object-cover ring-2 ring-mist sm:size-8 ${past ? 'grayscale' : ''}`}
+                      style={{ opacity: past ? 0.65 : 1 }}
                       loading="lazy"
                     />
                   ) : (
@@ -76,8 +106,12 @@ export function SessionCard({
                     </span>
                   )}
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink">{speaker.name}</p>
-                    <p className="truncate text-xs text-ink/55">
+                    <p
+                      className={`truncate text-sm font-semibold ${past ? 'text-ink/45' : 'text-ink'}`}
+                    >
+                      {speaker.name}
+                    </p>
+                    <p className="truncate text-xs text-ink/45">
                       {[speaker.title, speaker.company].filter(Boolean).join(' · ')}
                     </p>
                   </div>
@@ -91,7 +125,11 @@ export function SessionCard({
               {session.tracks.map((track) => (
                 <span
                   key={track}
-                  className="rounded-full border border-line bg-paper px-2.5 py-1 text-[11px] font-medium text-ink/65"
+                  className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+                    past
+                      ? 'border-line/60 bg-mist/80 text-ink/40'
+                      : 'border-line bg-paper text-ink/65'
+                  }`}
                 >
                   {track}
                 </span>
@@ -104,7 +142,9 @@ export function SessionCard({
           )}
         </div>
 
-        <FavoriteButton active={favorite} onToggle={onToggleFavorite} label={session.title} />
+        {!past && (
+          <FavoriteButton active={favorite} onToggle={onToggleFavorite} label={session.title} />
+        )}
       </div>
     </article>
   )

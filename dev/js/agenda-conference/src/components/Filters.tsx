@@ -9,6 +9,10 @@ type Props = {
   rooms: string[]
   onRoomChange: (value: string | 'all') => void
   resultCount: number
+  liveMode?: boolean
+  showPastSessions?: boolean
+  pastHiddenCount?: number
+  onToggleShowPast?: () => void
 }
 
 export function Filters({
@@ -22,6 +26,10 @@ export function Filters({
   rooms,
   onRoomChange,
   resultCount,
+  liveMode = false,
+  showPastSessions = false,
+  pastHiddenCount = 0,
+  onToggleShowPast,
 }: Props) {
   return (
     <>
@@ -56,6 +64,22 @@ export function Filters({
       </header>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-3 py-2.5 sm:px-6 lg:px-8">
+        {liveMode && onToggleShowPast && (pastHiddenCount > 0 || showPastSessions) && (
+          <button
+            type="button"
+            onClick={onToggleShowPast}
+            className={`min-h-10 rounded-2xl border px-3.5 text-left text-sm font-medium transition ${
+              showPastSessions
+                ? 'border-leaf-deep bg-mist text-leaf-deep'
+                : 'border-line bg-white text-ink/70 active:bg-mist'
+            }`}
+          >
+            {showPastSessions
+              ? 'Hide past sessions'
+              : `Show past sessions (${pastHiddenCount})`}
+          </button>
+        )}
+
         <div className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Chip active={day === 'all'} onClick={() => onDayChange('all')}>
             All days

@@ -7,7 +7,10 @@ import { useAgendaStore } from './hooks/useAgendaStore'
 import { useFavorites } from './hooks/useFavorites'
 import { filterSessions } from './lib/filter'
 import { formatDayShort } from './lib/format'
+import { isConferenceDay, isPastSession } from './lib/liveSchedule'
 import type { ViewMode } from './types'
+
+const LIVE_TICK_MS = 60_000
 
 export default function App() {
   const {
@@ -29,6 +32,8 @@ export default function App() {
   const [room, setRoom] = useState<string | 'all'>('all')
   const [view, setView] = useState<ViewMode>('timeline')
   const [configOpen, setConfigOpen] = useState(false)
+  const [nowMs, setNowMs] = useState(() => Date.now())
+  const [showPastSessions, setShowPastSessions] = useState(false)
 
   const { conference } = agenda
   const timezone = conference.timezone || 'UTC'
@@ -38,8 +43,55 @@ export default function App() {
   }, [conference.shortName])
 
   useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), LIVE_TICK_MS)
+    return () => window.clearInterval(id)
+  }, [])
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
   }, [view, day, room])
+
+  const sessionDays = useMemo(
+    () =>
+      [...new Set(agenda.sessions.map((session) => session.startsAt.slice(0, 10)))]
+        .filter(Boolean)
+        .sort(),
+    [agenda.sessions],
+  )
+
+  const liveMode = useMemo(
+    () => isConferenceDay(conference.dates, sessionDays, timezone, new Date(nowMs)),
+    [conference.dates, sessionDays, timezone, nowMs],
+  )
+
+  const filterBase = useMemo(
+    () => ({
+      query,
+      day,
+      room,
+      favoritesOnly: view === 'favorites',
+      favoriteIds,
+      hideService: false,
+      nowMs,
+    }),
+    [query, day, room, view, favoriteIds, nowMs],
+  )
+
+  const filtered = useMemo(
+    () =>
+      filterSessions(agenda.sessions, {
+        ...filterBase,
+        hidePast: liveMode && !showPastSessions,
+      }),
+    [agenda.sessions, filterBase, liveMode, showPastSessions],
+  )
+
+  const pastHiddenCount = useMemo(() => {
+    if (!liveMode || showPastSessions) return 0
+    return filterSessions(agenda.sessions, filterBase).filter((session) =>
+      isPastSession(session, nowMs),
+    ).length
+  }, [agenda.sessions, filterBase, liveMode, showPastSessions, nowMs])
 
   const days = useMemo(() => {
     const keys = [...new Set(agenda.sessions.map((session) => session.startsAt.slice(0, 10)))]
@@ -59,19 +111,6 @@ export default function App() {
     [agenda.sessions],
   )
 
-  const filtered = useMemo(
-    () =>
-      filterSessions(agenda.sessions, {
-        query,
-        day,
-        room,
-        favoritesOnly: view === 'favorites',
-        favoriteIds,
-        hideService: false,
-      }),
-    [agenda.sessions, query, day, room, view, favoriteIds],
-  )
-
   return (
     <div className="min-h-dvh pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
       <main className="mx-auto max-w-6xl">
@@ -86,20 +125,27 @@ export default function App() {
           rooms={rooms}
           onRoomChange={setRoom}
           resultCount={filtered.length}
+          liveMode={liveMode}
+          showPastSessions={showPastSessions}
+          pastHiddenCount={pastHiddenCount}
+          onToggleShowPast={() => setShowPastSessions((value) => !value)}
         />
 
         <div className="px-3 pt-3 pb-6 sm:px-6 sm:pt-4 lg:px-8">
           <AgendaViews
             sessions={filtered}
             timezone={timezone}
+            nowMs={nowMs}
             view={view}
             isFavorite={isFavorite}
             onToggleFavorite={toggleFavorite}
+            liveMode={liveMode}
           />
         </div>
       </main>
 
       <footer className="border-t border-line/80 px-4 py-4 text-center text-xs text-ink/45">
+        {liveMode ? 'Live agenda · ' : ''}
         Times in {timezone} · Favorites on this device
       </footer>
 
